@@ -1,0 +1,75 @@
+/* Game Guild chrome: side panel + guide menu */
+.gg-site-root .gg-panel {
+  margin-bottom: 8px;
+  overflow-x: clip;
+  border-radius: 2px;
+  background: var(--gg-surface);
+  box-shadow: var(--gg-shadow);
+}
+
+.gg-site-root .gg-panel-title {
+  padding: 12px 10px;
+  background: var(--gg-heading);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.gg-site-root .gg-panel-title__icon,
+.gg-site-root .gg-panel-title__text {
+  vertical-align: middle;
+}
+
+.gg-site-root .gg-panel-title__icon {
+  margin-right: 5px;
+}
+
+.gg-site-root .i-tips-head-menu {
+  display: inline-block;
+  width: 14px;
+  height: 12px;
+  margin-right: 6px;
+  vertical-align: middle;
+  background:
+    linear-gradient(#fff, #fff) 0 0 / 100% 2px,
+    linear-gradient(#fff, #fff) 0 5px / 100% 2px,
+    linear-gradient(#fff, #fff) 0 10px / 100% 2px;
+  background-repeat: no-repeat;
+}
+
+.gg-site-root .gg-side-menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gg-site-root .gg-side-menu__title {
+  margin-top: 6px;
+}
+
+.gg-site-root .gg-side-menu__title.is-m {
+  padding: 10px;
+  border-bottom: 1px solid var(--gg-line-mid);
+  background: var(--gg-line-soft);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.gg-site-root .gg-side-menu__title.is-s {
+  padding: 8px 10px;
+  border-top: 1px solid var(--gg-line-soft);
+  border-bottom: 1px solid var(--gg-line-mid);
+  border-left: 2px solid var(--gg-heading);
+  font-weight: 700;
+}
+
+.gg-site-root .gg-side-menu__item {
+  display: block;
+  padding: 8px 10px;
+  border-top: 1px solid var(--gg-line-soft);
+  color: var(--gg-accent);
+}
+
+.gg-site-root .gg-side-menu__item.is-selected {
+  color: var(--gg-ink-soft);
+}

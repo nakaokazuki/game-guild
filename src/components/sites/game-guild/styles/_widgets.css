@@ -1,0 +1,1123 @@
+/* Game Guild widgets: toc, score, recipe, roles */
+.gg-site-root .gg-toc {
+  --gg-toc-accent: var(--gg-toc);
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 1.25em 0 1.5em;
+  padding: 0.25rem 1rem 0.35rem;
+  overflow: visible;
+  border: 1px solid #e0e0e0;
+  background: var(--gg-surface);
+  text-align: center;
+}
+
+.gg-site-root .gg-toc::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: block;
+  border-top: 3px solid var(--gg-toc-accent);
+}
+
+.gg-site-root .gg-toc .toc_title {
+  margin: 1rem 0 0.65rem !important;
+  padding-bottom: 0.35rem !important;
+  color: var(--gg-toc-accent) !important;
+  font-size: 1.15rem !important;
+  font-weight: 700;
+}
+
+.gg-site-root .gg-toc .toc_toggle a,
+.gg-site-root .gg-toc .toc_brackets {
+  color: var(--gg-toc-accent) !important;
+  font-size: 0.9rem;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.gg-site-root .gg-toc .toc_list {
+  margin: 0;
+  padding: 0 0 1rem 0.5rem;
+  color: var(--gg-toc-accent);
+  list-style: none;
+  text-align: left;
+  counter-reset: gg-toc;
+}
+
+.gg-site-root .gg-toc .toc_list > li {
+  position: relative;
+  margin: 0.15rem 0;
+  padding-left: 1.75rem;
+  color: var(--gg-toc-accent) !important;
+  line-height: 1.7;
+  counter-increment: gg-toc;
+}
+
+.gg-site-root .gg-toc .toc_list > li::before {
+  position: absolute;
+  left: 0;
+  color: var(--gg-toc-accent);
+  content: counter(gg-toc) ". ";
+  font-weight: 700;
+}
+
+.gg-site-root .gg-toc .toc_list a {
+  display: inline;
+  color: #404040 !important;
+  font-size: 0.92rem !important;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+}
+
+.gg-site-root .gg-toc .toc_list a:hover {
+  color: var(--gg-toc-accent) !important;
+  text-decoration: underline;
+}
+
+.gg-site-root .gg-score-panel {
+  margin: 12px 0 4px;
+  padding: 10px 12px 8px;
+  border: 1px solid #d7e2ea;
+  background: #f7fafc;
+}
+
+.gg-site-root .gg-meta-table {
+  width: 100%;
+  margin: 0 0 14px;
+  border-collapse: collapse;
+}
+
+.gg-site-root .gg-meta-table th,
+.gg-site-root .gg-meta-table td {
+  padding: 10px 12px !important;
+  border: 1px solid #d7e2ea !important;
+  font-size: 15px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.gg-site-root .gg-meta-table th {
+  width: 30%;
+  background: #eef4f8;
+  color: #334;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.gg-site-root .gg-tier-badge {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.gg-site-root .gg-tier-badge--ss { color: #e60012; }
+.gg-site-root .gg-tier-badge--s { color: #c000c0; }
+.gg-site-root .gg-tier-badge--a { color: #e67e00; }
+.gg-site-root .gg-tier-badge--b { color: #2e7d32; }
+.gg-site-root .gg-tier-badge--c { color: #616161; }
+
+.gg-site-root .gg-score-panel__table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+}
+
+.gg-site-root .gg-score-panel__table th,
+.gg-site-root .gg-score-panel__table td {
+  padding: 4px 6px !important;
+  border: none !important;
+  font-size: 13px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.gg-site-root .gg-score-panel__table th {
+  width: 6.5em;
+  color: #334;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.gg-site-root .gg-score-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gg-site-root .gg-score-bar__track {
+  flex: 1;
+  min-width: 0;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e6eef3;
+}
+
+.gg-site-root .gg-score-bar__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #59b0db, #3b7ea8);
+}
+
+.gg-site-root .gg-score-bar__num {
+  min-width: 1.2em;
+  color: #1a3a4a;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.gg-site-root .gg-score-bar__max {
+  color: #789;
+  font-size: 12px;
+}
+
+.gg-site-root .gg-recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  gap: 8px 6px;
+  margin: 8px 0 4px;
+}
+
+.gg-site-root .gg-recipe-card {
+  min-width: 0;
+  text-align: center;
+}
+
+.gg-site-root .gg-recipe-card img,
+.gg-site-root .gg-recipe-card .gg-card-zoom,
+.gg-site-root .gg-recipe-card .gg-card-zoom img,
+.gg-site-root .gg-recipe-card__placeholder {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  border-radius: 6px;
+  background: #eef2f5;
+}
+
+.gg-site-root .gg-recipe-card__placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 63 / 88;
+  padding: 6px;
+  color: #456;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.gg-site-root .gg-howto-summary {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 16px;
+  padding: 12px;
+  list-style: none;
+  border: 1px solid #d7e2ea;
+  border-radius: 8px;
+  background: #f4f9fc;
+}
+
+.gg-site-root .gg-howto-summary > li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 10px;
+  align-items: center;
+  margin: 0;
+  padding: 8px 10px;
+  list-style: none;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid #e3edf4;
+}
+
+.gg-site-root .gg-howto-summary > li::marker {
+  content: none;
+}
+
+.gg-site-root .gg-howto-summary__num {
+  display: block;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--gg-heading, #2a6ea8);
+  color: #fff;
+  font-family: Arial, Helvetica, "Helvetica Neue", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 28px;
+  text-align: center;
+  letter-spacing: 0;
+}
+
+.gg-site-root .gg-howto-summary__text {
+  color: #223;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.gg-site-root .gg-howto-steps {
+  display: grid;
+  gap: 16px;
+  margin: 8px 0 16px;
+  padding-left: 0;
+  list-style: none;
+}
+
+.gg-site-root .gg-howto-steps > li {
+  margin: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e6eef4;
+}
+
+.gg-site-root .gg-howto-steps > li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.gg-site-root .gg-howto-steps h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.gg-site-root .gg-howto-steps p {
+  margin: 0;
+  color: #333;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.gg-site-root .gg-howto-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 10px;
+}
+
+.gg-site-root .gg-howto-card {
+  width: 72px;
+  text-align: center;
+}
+
+.gg-site-root .gg-howto-card img,
+.gg-site-root .gg-howto-card .gg-recipe-card__placeholder,
+.gg-site-root .gg-howto-card .gg-card-zoom,
+.gg-site-root .gg-howto-card .gg-card-zoom img {
+  display: block;
+  width: 72px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 6px;
+}
+
+.gg-site-root .gg-card-zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  line-height: 0;
+}
+
+.gg-site-root .gg-card-zoom img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
+.gg-site-root .gg-card-zoom:focus-visible {
+  outline: 2px solid #2a6ea8;
+  outline-offset: 2px;
+}
+
+.gg-site-root .gg-card-zoom__thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
+.gg-site-root .gg-card-zoom__thumb.is-open {
+  opacity: 0;
+}
+
+@keyframes gg-card-lightbox-fade {
+  from {
+    background-color: rgba(0, 0, 0, 0);
+  }
+  to {
+    background-color: rgba(0, 0, 0, 0.72);
+  }
+}
+
+.gg-card-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background: rgba(0, 0, 0, 0.72);
+  animation: gg-card-lightbox-fade 0.28s ease-out;
+}
+
+.gg-card-lightbox__panel {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  max-width: min(420px, 100%);
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.gg-card-lightbox__img {
+  display: block;
+  width: min(320px, 72vw);
+  height: auto;
+  border-radius: 10px;
+  will-change: transform;
+}
+
+.gg-card-lightbox__links {
+  display: grid;
+  gap: 8px;
+  width: min(320px, 72vw);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.22s ease-out, transform 0.22s ease-out;
+  pointer-events: none;
+}
+
+.gg-card-lightbox__links.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gg-card-lightbox {
+    animation: none;
+  }
+
+  .gg-card-lightbox__links {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    pointer-events: auto;
+  }
+}
+
+.gg-card-lightbox__links > li {
+  margin: 0;
+  padding: 0;
+}
+
+.gg-card-lightbox .gg-guide-links a {
+  display: block;
+  padding: 12px 14px;
+  border: 1px solid #2a6ea8;
+  border-radius: 10px;
+  background: #fff;
+  color: #1a6bb5;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+}
+
+.gg-card-lightbox .gg-guide-links a:hover {
+  background: #f4f9fc;
+  color: #0f4f8a;
+}
+
+.gg-site-root .gg-howto-card .gg-recipe-card__placeholder {
+  min-height: 100px;
+  padding: 6px;
+  font-size: 10px;
+}
+
+.gg-site-root .gg-counter-decks {
+  display: grid;
+  gap: 18px;
+  margin: 8px 0 16px;
+}
+
+.gg-site-root .gg-counter-deck {
+  padding: 12px;
+  border: 1px solid #d7e2ea;
+  border-radius: 8px;
+  background: #f8fbfd;
+}
+
+.gg-site-root .gg-counter-deck h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+
+.gg-site-root .gg-counter-deck h4 {
+  margin: 12px 0 6px;
+  font-size: 14px;
+}
+
+.gg-site-root .gg-article-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 8px 0 16px;
+}
+
+.gg-site-root .gg-article-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #d7e2ea;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gg-site-root .gg-article-card:hover {
+  border-color: #b7cfe0;
+  box-shadow: 0 2px 8px rgba(26, 79, 122, 0.08);
+}
+
+.gg-site-root .gg-article-card__thumb {
+  aspect-ratio: 16 / 10;
+  background: #eef4f8;
+  overflow: hidden;
+}
+
+.gg-site-root .gg-article-card__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gg-site-root .gg-article-card__body {
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+}
+
+.gg-site-root .gg-article-card__title {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: #1a4f7a;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.gg-site-root .gg-article-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0 14px;
+}
+
+.gg-site-root .gg-article-pager__arrow,
+.gg-site-root .gg-article-pager__page {
+  appearance: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid #2a6ea8;
+  border-radius: 4px;
+  background: #fff;
+  color: #1a4f7a;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.gg-site-root .gg-article-pager__arrow:hover:not(:disabled),
+.gg-site-root .gg-article-pager__page:hover {
+  background: #eaf3fa;
+}
+
+.gg-site-root .gg-article-pager__page.is-active {
+  background: #2a6ea8;
+  color: #fff;
+  cursor: default;
+}
+
+.gg-site-root .gg-article-pager__arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (max-width: 860px) {
+  .gg-site-root .gg-article-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .gg-site-root .gg-article-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gg-site-root .gg-key-roles {
+  display: grid;
+  gap: 12px;
+  margin: 8px 0 16px;
+}
+
+.gg-site-root .gg-key-role {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid #d7e2ea;
+  border-radius: 8px;
+}
+
+.gg-site-root .gg-key-role__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.gg-site-root .gg-key-role__media img,
+.gg-site-root .gg-key-role__media .gg-card-zoom,
+.gg-site-root .gg-key-role__media .gg-card-zoom img,
+.gg-site-root .gg-key-role__media .gg-recipe-card__placeholder {
+  display: block;
+  width: 72px;
+  max-width: none;
+  margin: 0 auto;
+  border-radius: 6px;
+}
+
+.gg-site-root .gg-key-role__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.gg-site-root .gg-key-role__tag {
+  display: inline-block;
+  align-self: flex-start;
+  width: fit-content;
+  margin-bottom: 6px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #e8f4fb;
+  color: #246;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.gg-site-root .gg-key-role__body p {
+  margin: 0;
+  color: #333;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.gg-site-root .gg-guide-badge {
+  display: inline-block;
+  width: fit-content;
+  margin: 12px 0 6px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: #246ea8;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.gg-site-root #gg-article-body ul.gg-guide-bullet-blocks {
+  margin: 8px 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.gg-site-root #gg-article-body ul.gg-guide-bullet-blocks > li {
+  position: static;
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.gg-site-root #gg-article-body ul.gg-guide-bullet-blocks > li:last-child {
+  margin-bottom: 0;
+}
+
+.gg-site-root #gg-article-body ul.gg-guide-bullet-blocks > li::before {
+  content: none;
+}
+
+.gg-site-root .gg-guide-bullet-blocks__text {
+  margin: 0 0 8px;
+  color: #223;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.gg-site-root .gg-guide-bullet-blocks__detail {
+  margin: 0;
+  color: #334;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.75;
+}
+
+.gg-site-root .gg-guide-bullet-blocks__detail + .gg-guide-swaps,
+.gg-site-root .gg-guide-bullet-blocks__detail + .gg-guide-card-row,
+.gg-site-root .gg-guide-bullet-blocks__detail + .gg-guide-point-examples {
+  margin-top: 10px;
+}
+
+.gg-site-root .gg-guide-point-examples .gg-guide-swaps {
+  margin: 0;
+}
+
+.gg-site-root .gg-guide-card-row {
+  margin: 10px 0 0;
+}
+
+.gg-site-root .gg-guide-point-examples {
+  margin: 10px 0 0;
+  padding: 12px;
+  border: 1px solid #d7e2ea;
+  border-radius: 8px;
+  background: #f7fafc;
+}
+
+.gg-site-root .gg-guide-point-examples__caption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  color: #445;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.gg-site-root .gg-guide-point-examples__badge {
+  display: inline-block;
+  min-width: 28px;
+  padding: 2px 8px;
+  border: 1px solid #2a6ea8;
+  border-radius: 4px;
+  background: #fff;
+  color: #1a6bb5;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.gg-site-root .gg-guide-point-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin: 0;
+}
+
+.gg-site-root .gg-guide-point-card {
+  width: 84px;
+  text-align: center;
+}
+
+.gg-site-root .gg-guide-point-card .gg-card-zoom,
+.gg-site-root .gg-guide-point-card .gg-card-zoom img,
+.gg-site-root .gg-guide-point-card .gg-recipe-card__placeholder {
+  display: block;
+  width: 72px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 6px;
+}
+
+.gg-site-root .gg-guide-point-card__label {
+  display: block;
+  margin-top: 6px;
+  color: #1a6bb5;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.gg-site-root .gg-guide-swaps {
+  display: grid;
+  gap: 12px;
+}
+
+.gg-site-root .gg-guide-swap {
+  display: grid;
+  grid-template-columns: 72px 28px 72px 1fr;
+  gap: 8px 10px;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.gg-site-root .gg-guide-swap:has(.gg-guide-swap__keep) {
+  grid-template-columns: 72px auto 1fr;
+}
+
+.gg-site-root .gg-guide-swap__card {
+  width: 72px;
+  text-align: center;
+}
+
+.gg-site-root .gg-guide-swap__card img,
+.gg-site-root .gg-guide-swap__card .gg-card-zoom,
+.gg-site-root .gg-guide-swap__card .gg-card-zoom img,
+.gg-site-root .gg-guide-swap__card .gg-recipe-card__placeholder {
+  display: block;
+  width: 72px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 6px;
+}
+
+.gg-site-root .gg-guide-swap__card .gg-recipe-card__placeholder {
+  min-height: 100px;
+  padding: 6px;
+  font-size: 10px;
+}
+
+.gg-site-root .gg-guide-swap__name {
+  display: block;
+  margin-top: 4px;
+  color: #456;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.gg-site-root .gg-usage-rank {
+  margin: 8px 0 16px;
+  padding: 12px;
+  border: 1px solid #d7e2ea;
+  border-radius: 8px;
+  background: #f7fafc;
+}
+
+.gg-site-root .gg-usage-rank__title {
+  margin: 0 0 12px;
+  color: #223;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.gg-site-root .gg-usage-rank__list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gg-site-root #gg-article-body .gg-usage-rank__list > li {
+  position: static;
+  display: grid;
+  grid-template-columns: 32px 48px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #e3edf4;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.gg-site-root #gg-article-body .gg-usage-rank__list > li::before {
+  content: none;
+}
+
+.gg-site-root .gg-usage-rank__num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #2a6ea8;
+  color: #fff;
+  font-family: Arial, Helvetica, "Helvetica Neue", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.gg-site-root .gg-usage-rank__num--1 {
+  background: #c9a227;
+}
+
+.gg-site-root .gg-usage-rank__num--2 {
+  background: #7a8794;
+}
+
+.gg-site-root .gg-usage-rank__num--3 {
+  background: #b87333;
+}
+
+.gg-site-root .gg-usage-rank__thumb {
+  display: block;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #f4f9fc;
+}
+
+.gg-site-root .gg-usage-rank__body {
+  min-width: 0;
+}
+
+.gg-site-root .gg-usage-rank__name {
+  color: #223;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.gg-site-root .gg-usage-rank__link,
+.gg-site-root #gg-article-body .gg-usage-rank__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 1px solid #2a6ea8;
+  border-radius: 6px;
+  background: #fff;
+  color: #1a6bb5;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.gg-site-root .gg-usage-rank__link:hover,
+.gg-site-root #gg-article-body .gg-usage-rank__link:hover {
+  background: #f4f9fc;
+  color: #0f4f8a;
+}
+
+@media (max-width: 640px) {
+  .gg-site-root #gg-article-body .gg-usage-rank__list > li {
+    grid-template-columns: 28px 40px minmax(0, 1fr);
+    grid-template-areas:
+      "num thumb body"
+      "link link link";
+  }
+
+  .gg-site-root .gg-usage-rank__num {
+    grid-area: num;
+  }
+
+  .gg-site-root .gg-usage-rank__thumb {
+    grid-area: thumb;
+    width: 40px;
+    height: 40px;
+  }
+
+  .gg-site-root .gg-usage-rank__body {
+    grid-area: body;
+  }
+
+  .gg-site-root .gg-usage-rank__link,
+  .gg-site-root #gg-article-body .gg-usage-rank__link {
+    grid-area: link;
+    width: 100%;
+  }
+}
+
+.gg-site-root .gg-guide-swap__arrow {
+  color: #2a6ea8;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.gg-site-root .gg-guide-swap__keep {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #e8f4fb;
+  color: #246;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.gg-site-root .gg-guide-swap__note {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #456;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.gg-site-root .gg-guide-swap__note-label {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: #e8f4fb;
+  color: #246;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  vertical-align: baseline;
+}
+
+@media (max-width: 640px) {
+  .gg-site-root .gg-guide-swap {
+    grid-template-columns: 64px 24px 64px;
+  }
+
+  .gg-site-root .gg-guide-swap:has(.gg-guide-swap__keep) {
+    grid-template-columns: 64px auto;
+  }
+
+  .gg-site-root .gg-guide-swap__card,
+  .gg-site-root .gg-guide-swap__card img,
+  .gg-site-root .gg-guide-swap__card .gg-recipe-card__placeholder {
+    width: 64px;
+  }
+
+  .gg-site-root .gg-guide-swap__note {
+    grid-column: 1 / -1;
+  }
+}
+
+.gg-site-root .gg-guide-table {
+  margin: 10px 0 18px;
+}
+
+.gg-site-root .gg-guide-table__caption {
+  margin: 0 0 6px;
+  color: #246;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.gg-site-root #gg-article-body .gg-guide-table table {
+  table-layout: auto;
+  text-align: left;
+  font-weight: 400;
+  font-size: 13px;
+}
+
+.gg-site-root #gg-article-body .gg-guide-table th,
+.gg-site-root #gg-article-body .gg-guide-table td {
+  padding: 8px 10px;
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.gg-site-root #gg-article-body .gg-guide-table th {
+  white-space: nowrap;
+  background: #e8f1f8;
+  color: #234;
+}
+
+.gg-site-root #gg-article-body .gg-guide-table td:first-child {
+  font-weight: 700;
+  color: #223;
+  background: #f7fafc;
+}
+
+.gg-site-root .gg-guide-links {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.gg-site-root .gg-guide-links > li {
+  margin: 0;
+  padding: 0;
+}
+
+.gg-site-root .gg-guide-links a,
+.gg-site-root #gg-article-body .gg-guide-links a {
+  display: block;
+  padding: 12px 14px;
+  border: 1px solid #2a6ea8;
+  border-radius: 0;
+  background: #fff;
+  color: #1a6bb5;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+}
+
+.gg-site-root .gg-guide-links a:hover,
+.gg-site-root #gg-article-body .gg-guide-links a:hover {
+  background: #f4f9fc;
+  color: #0f4f8a;
+}
+
+.gg-site-root #gg-article-body .gg-guide-related .gg-guide-links {
+  margin-bottom: 0;
+}
+
+.gg-site-root #gg-article-body .gg-guide-related {
+  padding-bottom: 10px;
+}

@@ -1,0 +1,62 @@
+/* Game Guild reset — scoped to SSR root (.gg-site-root), no body-class flash */
+body:has(.gg-site-root) {
+  margin: 0;
+  padding: 0;
+  min-width: var(--gg-rail);
+  background: var(--gg-canvas);
+  color: var(--gg-ink);
+  font-family: var(--gg-font);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.gg-site-root {
+  min-width: var(--gg-rail);
+  background: var(--gg-canvas);
+  color: var(--gg-ink);
+  font-family: var(--gg-font);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.gg-site-root *,
+.gg-site-root *::before,
+.gg-site-root *::after {
+  box-sizing: border-box;
+}
+
+.gg-site-root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.gg-site-root img {
+  border: 0;
+  max-width: none;
+  height: auto;
+}
+
+.gg-site-root ul,
+.gg-site-root ol {
+  margin: 0;
+  padding: 0;
+}
+
+.gg-site-root table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+.gg-site-root .cf::after {
+  clear: both;
+  content: "";
+  display: block;
+}
+
+.gg-site-root .contents {
+  display: contents;
+}
+
+.gg-site-root .header:not(.gg-header) {
+  display: none !important;
+}

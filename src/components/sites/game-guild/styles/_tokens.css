@@ -1,0 +1,23 @@
+/* Game Guild design tokens */
+.gg-site-root,
+body:has(.gg-site-root) {
+  --gg-canvas: #f0f4f3;
+  --gg-surface: #fff;
+  --gg-ink: #333;
+  --gg-ink-soft: #444;
+  --gg-ink-mute: #808080;
+  --gg-line: #e2e2e2;
+  --gg-line-soft: #f2f2f2;
+  --gg-line-mid: #dadada;
+  --gg-accent: #0074e0;
+  --gg-toc: #59b0db;
+  --gg-heading: #444;
+  --gg-rail: 980px;
+  --gg-side: 220px;
+  --gg-main: 750px;
+  --gg-gap: 10px;
+  --gg-shadow: 0 0 2px 0 rgb(0 0 0 / 12%), 0 1px 2px 0 rgb(0 0 0 / 24%);
+  --gg-font: "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  --gg-display: "Exo 2", "Hiragino Sans", sans-serif;
+  --gg-label: "Noto Sans JP", "Hiragino Sans", sans-serif;
+}

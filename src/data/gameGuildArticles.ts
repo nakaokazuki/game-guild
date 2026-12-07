@@ -1,0 +1,114 @@
+import {
+  buildCounterSeoTitle,
+  counterTargetSlugList,
+} from "./gameGuildDeckCounterAccess";
+import { gameGuildDecks } from "./gameGuildDecks";
+import { gameGuildGuides } from "./gameGuildGuides";
+
+export type SiteArticleKind = "deck" | "counter" | "guide";
+
+export type SiteArticle = {
+  kind: SiteArticleKind;
+  href: string;
+  title: string;
+  description: string;
+  thumbnail: string;
+  publishedAt: string;
+  updatedAt: string;
+  tier?: "SS" | "S" | "A" | "B" | "C";
+};
+
+const DEFAULT_THUMB = "/images/decks/sazandora.svg";
+const SITE_LAUNCH = "2026-12-05";
+
+const SITE_INFO_ARTICLES: SiteArticle[] = [
+  {
+    kind: "guide",
+    href: "/pokemon-tcg-pocket",
+    title: "ポケポケ攻略TOP｜最強デッキランキング",
+    description: "最新環境のTier表とおすすめデッキへの導線。",
+    thumbnail: DEFAULT_THUMB,
+    publishedAt: SITE_LAUNCH,
+    updatedAt: SITE_LAUNCH,
+  },
+  {
+    kind: "guide",
+    href: "/pokemon-tcg-pocket/about",
+    title: "運営者情報",
+    description: "Game Guild（ポケポケ攻略）の運営情報。",
+    thumbnail: "/images/decks/mega-altaria.svg",
+    publishedAt: SITE_LAUNCH,
+    updatedAt: SITE_LAUNCH,
+  },
+  {
+    kind: "guide",
+    href: "/pokemon-tcg-pocket/privacy",
+    title: "プライバシーポリシー",
+    description: "個人情報の取り扱いに関する方針。",
+    thumbnail: "/images/decks/hoopa-ex.svg",
+    publishedAt: SITE_LAUNCH,
+    updatedAt: SITE_LAUNCH,
+  },
+  {
+    kind: "guide",
+    href: "/pokemon-tcg-pocket/contact",
+    title: "お問い合わせ",
+    description: "サイトへの連絡先・問い合わせ方法。",
+    thumbnail: "/images/decks/entei-ex.svg",
+    publishedAt: SITE_LAUNCH,
+    updatedAt: SITE_LAUNCH,
+  },
+];
+
+const TIER_ORDER: Record<string, number> = { SS: 0, S: 1, A: 2, B: 3, C: 4 };
+
+export function getAllSiteArticles(): SiteArticle[] {
+  const longTailGuides: SiteArticle[] = gameGuildGuides.map((guide) => ({
+    kind: "guide",
+    href: `/pokemon-tcg-pocket/guides/${guide.slug}`,
+    title: guide.title,
+    description: guide.description,
+    thumbnail: guide.thumbnail,
+    publishedAt: guide.updatedAt,
+    updatedAt: guide.updatedAt,
+  }));
+
+  const decks: SiteArticle[] = gameGuildDecks.map((deck) => ({
+    kind: "deck",
+    href: `/pokemon-tcg-pocket/decks/${deck.slug}`,
+    title: deck.seoTitle.replace(/^【ポケポケ】/, ""),
+    description: deck.summary,
+    thumbnail: deck.image,
+    publishedAt: deck.updatedAt,
+    updatedAt: deck.updatedAt,
+    tier: deck.tier,
+  }));
+
+  const counters: SiteArticle[] = [];
+  for (const slug of counterTargetSlugList) {
+    const deck = gameGuildDecks.find((d) => d.slug === slug);
+    if (!deck) continue;
+    counters.push({
+      kind: "counter",
+      href: `/pokemon-tcg-pocket/decks/${slug}/counter`,
+      title: buildCounterSeoTitle(deck).replace(/^【ポケポケ】/, ""),
+      description: `${deck.shortName}に勝つための対策デッキ・崩し方・立ち回り。`,
+      thumbnail: deck.image,
+      publishedAt: deck.updatedAt,
+      updatedAt: deck.updatedAt,
+      tier: deck.tier,
+    });
+  }
+
+  const byTier = (a: SiteArticle, b: SiteArticle) =>
+    (TIER_ORDER[a.tier ?? "C"] ?? 9) - (TIER_ORDER[b.tier ?? "C"] ?? 9);
+
+  return [
+    ...longTailGuides,
+    ...decks.sort(byTier),
+    ...counters.sort(byTier),
+    ...SITE_INFO_ARTICLES,
+  ];
+}
+
+export const ARTICLES_PAGE_SIZE = 15;
