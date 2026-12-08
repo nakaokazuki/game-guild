@@ -168,6 +168,8 @@ function draw() {
   ctx.clearRect(0, 0, W, H);
   ctx.fillStyle = "#0e0e14";
   ctx.fillRect(0, 0, W, H);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
 
   drawCoverImage(
     leftImg,
