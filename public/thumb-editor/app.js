@@ -16,11 +16,11 @@ const DEFAULTS = {
   rightOffsetY: 0,
 };
 
-/** @typedef {{slug:string,name:string,shortName:string,leftName:string,rightName:string,left:string,right:string}} Deck */
+/** @typedef {{id:string,name:string,src:string,pokemon:boolean}} Card */
 
 const els = {
-  deckSelect: document.getElementById("deckSelect"),
-  cardNames: document.getElementById("cardNames"),
+  leftCardSelect: document.getElementById("leftCardSelect"),
+  rightCardSelect: document.getElementById("rightCardSelect"),
   titleText: document.getElementById("titleText"),
   bandHeight: document.getElementById("bandHeight"),
   bandOpacity: document.getElementById("bandOpacity"),
@@ -40,12 +40,18 @@ const els = {
 };
 
 const ctx = els.preview.getContext("2d");
-/** @type {Deck[]} */
-let decks = [];
+/** @type {Card[]} */
+let cards = [];
 /** @type {HTMLImageElement | null} */
 let leftImg = null;
 /** @type {HTMLImageElement | null} */
 let rightImg = null;
+/** @type {string} */
+let leftCardId = "";
+/** @type {string} */
+let rightCardId = "";
+/** keep title in sync with card picks until the user edits it */
+let titleTouched = false;
 
 const pose = {
   leftOffsetX: DEFAULTS.leftOffsetX,
@@ -108,6 +114,23 @@ function loadImage(src) {
     img.onerror = () => reject(new Error(`画像の読み込みに失敗: ${src}`));
     img.src = src;
   });
+}
+
+function findCard(id) {
+  return cards.find((c) => c.id === id) ?? null;
+}
+
+function suggestedTitle() {
+  const left = findCard(leftCardId);
+  const right = findCard(rightCardId);
+  if (!left && !right) return "デッキ名";
+  if (!right || left?.id === right?.id) return `${left?.name ?? right?.name}デッキ`;
+  return `${left.name}デッキ`;
+}
+
+function syncTitleFromCards() {
+  if (titleTouched) return;
+  els.titleText.value = suggestedTitle();
 }
 
 function drawCoverImage(img, center, zoom, offsetX, offsetY, clipPath) {
@@ -210,22 +233,68 @@ function applyDefaults() {
   updateLabels();
 }
 
-async function selectDeck(slug) {
-  const deck = decks.find((d) => d.slug === slug) ?? decks[0];
-  if (!deck) return;
-  els.deckSelect.value = deck.slug;
-  els.titleText.value = deck.name;
-  els.cardNames.textContent = `${deck.leftName}  /  ${deck.rightName}`;
-  const [l, r] = await Promise.all([
-    loadImage(deck.left),
-    loadImage(deck.right),
-  ]);
-  leftImg = l;
-  rightImg = r;
-  pose.leftOffsetX = 0;
-  pose.leftOffsetY = 0;
-  pose.rightOffsetX = 0;
-  pose.rightOffsetY = 0;
+function fillCardSelects() {
+  const pokemon = cards.filter((c) => c.pokemon);
+  const others = cards.filter((c) => !c.pokemon);
+  const options = [
+    ...pokemon.map(
+      (c) => `<option value="${c.id}">${escapeHtml(c.name)}</option>`,
+    ),
+    ...(others.length
+      ? [
+          `<optgroup label="その他">`,
+          ...others.map(
+            (c) => `<option value="${c.id}">${escapeHtml(c.name)}</option>`,
+          ),
+          `</optgroup>`,
+        ]
+      : []),
+  ].join("");
+  els.leftCardSelect.innerHTML = options;
+  els.rightCardSelect.innerHTML = options;
+}
+
+function escapeHtml(text) {
+  return text
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function defaultCardPair() {
+  const byName = (name) => cards.find((c) => c.name === name);
+  const left = byName("サザンドラ") ?? cards.find((c) => c.pokemon) ?? cards[0];
+  const right =
+    byName("モノズ") ??
+    cards.find((c) => c.pokemon && c.id !== left?.id) ??
+    cards[1] ??
+    left;
+  return { left, right };
+}
+
+async function setSideCard(side, id, { resetPose = true } = {}) {
+  const card = findCard(id);
+  if (!card) return;
+  const img = await loadImage(card.src);
+  if (side === "left") {
+    leftCardId = card.id;
+    leftImg = img;
+    els.leftCardSelect.value = card.id;
+    if (resetPose) {
+      pose.leftOffsetX = 0;
+      pose.leftOffsetY = 0;
+    }
+  } else {
+    rightCardId = card.id;
+    rightImg = img;
+    els.rightCardSelect.value = card.id;
+    if (resetPose) {
+      pose.rightOffsetX = 0;
+      pose.rightOffsetY = 0;
+    }
+  }
+  syncTitleFromCards();
   draw();
 }
 
@@ -241,7 +310,6 @@ function canvasPoint(evt) {
 
 function sideAtX(x) {
   const { topX, bottomX } = slashAxis();
-  // approximate mid-height axis
   const axis = (topX + bottomX) / 2;
   return x < axis ? "left" : "right";
 }
@@ -296,8 +364,8 @@ function setTab(side) {
 }
 
 function downloadPng() {
-  const deck = decks.find((d) => d.slug === els.deckSelect.value);
-  const slug = deck?.slug ?? "deck";
+  const left = findCard(leftCardId);
+  const slug = left?.id ?? "deck";
   const a = document.createElement("a");
   a.href = els.preview.toDataURL("image/png");
   a.download = `${slug}-thumb.png`;
@@ -306,7 +374,6 @@ function downloadPng() {
 
 function bind() {
   for (const el of [
-    els.titleText,
     els.bandHeight,
     els.bandOpacity,
     els.fontRatio,
@@ -320,8 +387,16 @@ function bind() {
     });
   }
 
-  els.deckSelect.addEventListener("change", () => {
-    void selectDeck(els.deckSelect.value);
+  els.titleText.addEventListener("input", () => {
+    titleTouched = true;
+    draw();
+  });
+
+  els.leftCardSelect.addEventListener("change", () => {
+    void setSideCard("left", els.leftCardSelect.value);
+  });
+  els.rightCardSelect.addEventListener("change", () => {
+    void setSideCard("right", els.rightCardSelect.value);
   });
 
   document.querySelectorAll(".tab").forEach((btn) => {
@@ -347,8 +422,8 @@ function bind() {
   });
 
   els.resetBtn.addEventListener("click", () => {
-    const deck = decks.find((d) => d.slug === els.deckSelect.value);
-    if (deck) els.titleText.value = deck.name;
+    titleTouched = false;
+    syncTitleFromCards();
     applyDefaults();
     draw();
   });
@@ -361,15 +436,18 @@ function bind() {
 }
 
 async function main() {
-  const res = await fetch("./decks.json");
-  decks = await res.json();
-  els.deckSelect.innerHTML = decks
-    .map((d) => `<option value="${d.slug}">${d.name}</option>`)
-    .join("");
+  const res = await fetch("./cards.json");
+  cards = await res.json();
+  if (!cards.length) throw new Error("カード一覧が空です");
+  fillCardSelects();
   applyDefaults();
   setTab("left");
   bind();
-  await selectDeck(decks[0]?.slug);
+  const pair = defaultCardPair();
+  await Promise.all([
+    setSideCard("left", pair.left.id, { resetPose: true }),
+    setSideCard("right", pair.right.id, { resetPose: true }),
+  ]);
 }
 
 main().catch((err) => {

@@ -58,18 +58,17 @@ body {
   border-radius: 12px;
 }
 
+.picker {
+  display: grid;
+  gap: 12px;
+}
+
 .picker label,
 .controls label {
   display: grid;
   gap: 6px;
   font-size: 0.85rem;
   color: var(--muted);
-}
-
-.card-names {
-  margin: 8px 0 0;
-  color: var(--text);
-  font-size: 0.9rem;
 }
 
 .picker select,
