@@ -111,6 +111,7 @@ function loadImage(src) {
 }
 
 function drawCoverImage(img, center, zoom, offsetX, offsetY, clipPath) {
+  if (zoom <= 0) return;
   const size = Math.max(W, H) * zoom;
   const x = center.x - size / 2 + offsetX;
   const y = center.y - size / 2 + offsetY;
