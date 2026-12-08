@@ -8,18 +8,40 @@
     />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="theme-color" content="#111218" />
-    <title>デッキサムネ編集</title>
+    <title>サムネ編集</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <header class="top">
-      <h1>デッキサムネ編集</h1>
-      <p class="sub">
-        デッキを選び、左右に入れるポケモンを選んでPNG保存
-      </p>
+      <h1>サムネ編集</h1>
+      <p class="sub">テンプレートを選び、文字やカードを調整してPNG保存</p>
     </header>
 
-    <section class="picker" aria-label="デッキとカード選択">
+    <section class="template-switch" aria-label="テンプレート選択">
+      <h2 class="picker-title">サムネの種類</h2>
+      <div class="template-tabs" role="tablist">
+        <button
+          type="button"
+          class="template-tab is-active"
+          data-template="deck"
+          role="tab"
+          aria-selected="true"
+        >
+          デッキ
+        </button>
+        <button
+          type="button"
+          class="template-tab"
+          data-template="guide"
+          role="tab"
+          aria-selected="false"
+        >
+          攻略記事
+        </button>
+      </div>
+    </section>
+
+    <section class="picker mode-deck" aria-label="デッキとカード選択">
       <div class="picker-block">
         <h2 class="picker-title">デッキを選ぶ</h2>
         <label for="deckSelect">デッキ</label>
@@ -36,16 +58,16 @@
 
     <section class="preview-wrap" aria-label="プレビュー">
       <canvas id="preview" width="640" height="360"></canvas>
-      <p class="drag-hint">左半分 / 右半分をドラッグで位置調整</p>
+      <p class="drag-hint" id="dragHint">左半分 / 右半分をドラッグで位置調整</p>
     </section>
 
-    <section class="side-tabs" role="tablist" aria-label="編集対象">
+    <section class="side-tabs mode-deck" role="tablist" aria-label="編集対象">
       <button type="button" class="tab is-active" data-side="left">左カード</button>
       <button type="button" class="tab" data-side="right">右カード</button>
       <button type="button" class="tab" data-side="title">タイトル帯</button>
     </section>
 
-    <section class="controls" data-panel="left" aria-label="左カード">
+    <section class="controls mode-deck" data-panel="left" aria-label="左カード">
       <label>
         左ズーム <span id="leftZoomVal"></span>
         <input id="leftZoom" type="range" min="0" max="220" step="1" value="163" />
@@ -80,7 +102,7 @@
       </div>
     </section>
 
-    <section class="controls is-hidden" data-panel="right" aria-label="右カード">
+    <section class="controls mode-deck is-hidden" data-panel="right" aria-label="右カード">
       <label>
         右ズーム <span id="rightZoomVal"></span>
         <input id="rightZoom" type="range" min="0" max="220" step="1" value="163" />
@@ -115,7 +137,7 @@
       </div>
     </section>
 
-    <section class="controls is-hidden" data-panel="title" aria-label="タイトル帯">
+    <section class="controls mode-deck is-hidden" data-panel="title" aria-label="タイトル帯">
       <label>
         デッキ名
         <input id="titleText" type="text" inputmode="text" autocomplete="off" />
@@ -136,6 +158,105 @@
         文字の太さ <span id="weightVal"></span>
         <input id="fontWeight" type="range" min="400" max="800" step="100" />
       </label>
+    </section>
+
+    <section class="side-tabs mode-guide is-hidden" role="tablist" aria-label="攻略記事の行">
+      <button type="button" class="tab is-active" data-guide-line="1">1行目（黄）</button>
+      <button type="button" class="tab" data-guide-line="2">2行目（白）</button>
+    </section>
+
+    <section class="controls mode-guide" data-guide-panel="1" aria-label="1行目">
+      <label>
+        1行目の文字
+        <input
+          id="guideLine1Text"
+          type="text"
+          inputmode="text"
+          autocomplete="off"
+          value="βテスト攻略"
+        />
+      </label>
+      <label>
+        文字サイズ <span id="guideLine1SizeVal"></span>
+        <input id="guideLine1Size" type="range" min="24" max="110" step="1" value="72" />
+      </label>
+      <div class="offset-grid">
+        <label>
+          横位置
+          <input
+            id="guideLine1X"
+            type="number"
+            inputmode="numeric"
+            step="1"
+            value="0"
+          />
+        </label>
+        <label>
+          縦位置
+          <input
+            id="guideLine1Y"
+            type="number"
+            inputmode="numeric"
+            step="1"
+            value="0"
+          />
+        </label>
+      </div>
+      <div class="nudge">
+        <button type="button" data-guide-nudge="1:-12,0">←</button>
+        <button type="button" data-guide-nudge="1:0,-12">↑</button>
+        <button type="button" data-guide-nudge="1:0,12">↓</button>
+        <button type="button" data-guide-nudge="1:12,0">→</button>
+      </div>
+    </section>
+
+    <section
+      class="controls mode-guide is-hidden"
+      data-guide-panel="2"
+      aria-label="2行目"
+    >
+      <label>
+        2行目の文字
+        <input
+          id="guideLine2Text"
+          type="text"
+          inputmode="text"
+          autocomplete="off"
+          value="日程・ランキング・デッキ・参加条件"
+        />
+      </label>
+      <label>
+        文字サイズ <span id="guideLine2SizeVal"></span>
+        <input id="guideLine2Size" type="range" min="14" max="56" step="1" value="26" />
+      </label>
+      <div class="offset-grid">
+        <label>
+          横位置
+          <input
+            id="guideLine2X"
+            type="number"
+            inputmode="numeric"
+            step="1"
+            value="0"
+          />
+        </label>
+        <label>
+          縦位置
+          <input
+            id="guideLine2Y"
+            type="number"
+            inputmode="numeric"
+            step="1"
+            value="0"
+          />
+        </label>
+      </div>
+      <div class="nudge">
+        <button type="button" data-guide-nudge="2:-12,0">←</button>
+        <button type="button" data-guide-nudge="2:0,-12">↑</button>
+        <button type="button" data-guide-nudge="2:0,12">↓</button>
+        <button type="button" data-guide-nudge="2:12,0">→</button>
+      </div>
     </section>
 
     <section class="actions">

@@ -16,8 +16,27 @@ const DEFAULTS = {
   rightOffsetY: 0,
 };
 
+const GUIDE_DEFAULTS = {
+  line1Text: "βテスト攻略",
+  line1Size: 72,
+  line1X: 0,
+  line1Y: 0,
+  line2Text: "日程・ランキング・デッキ・参加条件",
+  line2Size: 26,
+  line2X: 0,
+  line2Y: 0,
+};
+
+const GUIDE_BASE = {
+  line1X: W / 2,
+  line1Y: 145,
+  line2X: W / 2,
+  line2Y: 255,
+};
+
 /** @typedef {{id:string,name:string,src:string}} Card */
 /** @typedef {{slug:string,name:string,shortName:string,defaultLeft:string,defaultRight:string,pokemon:Card[]}} Deck */
+/** @typedef {"deck"|"guide"} TemplateId */
 
 const els = {
   deckSelect: document.getElementById("deckSelect"),
@@ -40,6 +59,17 @@ const els = {
   weightVal: document.getElementById("weightVal"),
   leftZoomVal: document.getElementById("leftZoomVal"),
   rightZoomVal: document.getElementById("rightZoomVal"),
+  guideLine1Text: /** @type {HTMLInputElement} */ (document.getElementById("guideLine1Text")),
+  guideLine1Size: /** @type {HTMLInputElement} */ (document.getElementById("guideLine1Size")),
+  guideLine1SizeVal: document.getElementById("guideLine1SizeVal"),
+  guideLine1X: /** @type {HTMLInputElement} */ (document.getElementById("guideLine1X")),
+  guideLine1Y: /** @type {HTMLInputElement} */ (document.getElementById("guideLine1Y")),
+  guideLine2Text: /** @type {HTMLInputElement} */ (document.getElementById("guideLine2Text")),
+  guideLine2Size: /** @type {HTMLInputElement} */ (document.getElementById("guideLine2Size")),
+  guideLine2SizeVal: document.getElementById("guideLine2SizeVal"),
+  guideLine2X: /** @type {HTMLInputElement} */ (document.getElementById("guideLine2X")),
+  guideLine2Y: /** @type {HTMLInputElement} */ (document.getElementById("guideLine2Y")),
+  dragHint: document.getElementById("dragHint"),
   resetBtn: document.getElementById("resetBtn"),
   downloadBtn: document.getElementById("downloadBtn"),
   preview: /** @type {HTMLCanvasElement} */ (document.getElementById("preview")),
@@ -54,12 +84,16 @@ let currentDeck = null;
 let leftImg = null;
 /** @type {HTMLImageElement | null} */
 let rightImg = null;
+/** @type {HTMLImageElement | null} */
+let guideBgImg = null;
 /** @type {string} */
 let leftCardId = "";
 /** @type {string} */
 let rightCardId = "";
 /** keep title in sync with deck until the user edits it */
 let titleTouched = false;
+/** @type {TemplateId} */
+let template = "deck";
 
 const pose = {
   leftOffsetX: DEFAULTS.leftOffsetX,
@@ -68,8 +102,16 @@ const pose = {
   rightOffsetY: DEFAULTS.rightOffsetY,
 };
 
+const guidePose = {
+  line1X: GUIDE_DEFAULTS.line1X,
+  line1Y: GUIDE_DEFAULTS.line1Y,
+  line2X: GUIDE_DEFAULTS.line2X,
+  line2Y: GUIDE_DEFAULTS.line2Y,
+};
+
 let activeSide = "left";
-/** @type {{side:"left"|"right", startX:number, startY:number, originX:number, originY:number} | null} */
+let activeGuideLine = 1;
+/** @type {{kind:"deck", side:"left"|"right", startX:number, startY:number, originX:number, originY:number} | {kind:"guide", line:1|2, startX:number, startY:number, originX:number, originY:number} | null} */
 let drag = null;
 
 function slashAxis() {
@@ -106,6 +148,15 @@ function stateFromControls() {
   };
 }
 
+function guideStateFromControls() {
+  return {
+    line1Text: els.guideLine1Text.value.trim() || GUIDE_DEFAULTS.line1Text,
+    line1Size: Number(els.guideLine1Size.value),
+    line2Text: els.guideLine2Text.value.trim() || GUIDE_DEFAULTS.line2Text,
+    line2Size: Number(els.guideLine2Size.value),
+  };
+}
+
 function updateLabels() {
   els.bandVal.textContent = `${els.bandHeight.value}px`;
   els.opacityVal.textContent = `${els.bandOpacity.value}%`;
@@ -113,6 +164,8 @@ function updateLabels() {
   els.weightVal.textContent = String(els.fontWeight.value);
   els.leftZoomVal.textContent = `${els.leftZoom.value}%`;
   els.rightZoomVal.textContent = `${els.rightZoom.value}%`;
+  els.guideLine1SizeVal.textContent = `${els.guideLine1Size.value}px`;
+  els.guideLine2SizeVal.textContent = `${els.guideLine2Size.value}px`;
 }
 
 function syncOffsetInputs() {
@@ -120,6 +173,13 @@ function syncOffsetInputs() {
   els.leftOffsetY.value = String(Math.round(pose.leftOffsetY));
   els.rightOffsetX.value = String(Math.round(pose.rightOffsetX));
   els.rightOffsetY.value = String(Math.round(pose.rightOffsetY));
+}
+
+function syncGuideOffsetInputs() {
+  els.guideLine1X.value = String(Math.round(guidePose.line1X));
+  els.guideLine1Y.value = String(Math.round(guidePose.line1Y));
+  els.guideLine2X.value = String(Math.round(guidePose.line2X));
+  els.guideLine2Y.value = String(Math.round(guidePose.line2Y));
 }
 
 function readOffsetInput(el, fallback = 0) {
@@ -136,6 +196,18 @@ function applyOffsetInputs(side) {
     pose.rightOffsetY = readOffsetInput(els.rightOffsetY, pose.rightOffsetY);
   }
   syncOffsetInputs();
+  draw();
+}
+
+function applyGuideOffsetInputs(line) {
+  if (line === 1) {
+    guidePose.line1X = readOffsetInput(els.guideLine1X, guidePose.line1X);
+    guidePose.line1Y = readOffsetInput(els.guideLine1Y, guidePose.line1Y);
+  } else {
+    guidePose.line2X = readOffsetInput(els.guideLine2X, guidePose.line2X);
+    guidePose.line2Y = readOffsetInput(els.guideLine2Y, guidePose.line2Y);
+  }
+  syncGuideOffsetInputs();
   draw();
 }
 
@@ -194,7 +266,59 @@ function drawSlash() {
   ctx.fill();
 }
 
-function draw() {
+function drawOutlinedText(text, x, y, fontSize, fill, strokeWidth) {
+  ctx.font = `900 ${fontSize}px "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.lineJoin = "round";
+  ctx.miterLimit = 2;
+  ctx.shadowColor = "rgba(0,0,0,0.55)";
+  ctx.shadowBlur = Math.max(2, fontSize * 0.04);
+  ctx.shadowOffsetX = 0;
+  ctx.shadowOffsetY = Math.max(2, fontSize * 0.04);
+  ctx.lineWidth = strokeWidth;
+  ctx.strokeStyle = "#05050a";
+  ctx.strokeText(text, x, y);
+  ctx.fillStyle = fill;
+  ctx.fillText(text, x, y);
+  ctx.shadowColor = "transparent";
+  ctx.shadowBlur = 0;
+  ctx.shadowOffsetY = 0;
+}
+
+function drawTaperLine(x0, y0, x1, y1, width) {
+  const dx = x1 - x0;
+  const dy = y1 - y0;
+  const len = Math.hypot(dx, dy) || 1;
+  const nx = -dy / len;
+  const ny = dx / len;
+  const half = width / 2;
+  ctx.beginPath();
+  ctx.moveTo(x0 + nx * half, y0 + ny * half);
+  ctx.lineTo(x0 - nx * half, y0 - ny * half);
+  ctx.lineTo(x1, y1);
+  ctx.closePath();
+  ctx.fill();
+}
+
+function drawSpeedLines(centerX, centerY, textWidth, fontSize) {
+  const gap = Math.max(12, fontSize * 0.45);
+  const leftEdge = centerX - textWidth / 2 - gap;
+  const rightEdge = centerX + textWidth / 2 + gap;
+  const lengths = [fontSize * 1.55, fontSize * 1.05, fontSize * 0.7];
+  const spreads = [-fontSize * 0.42, 0, fontSize * 0.42];
+  const widths = [fontSize * 0.16, fontSize * 0.13, fontSize * 0.1];
+  ctx.fillStyle = "#FFE44A";
+  for (let i = 0; i < 3; i++) {
+    const y = centerY + spreads[i];
+    const len = lengths[i];
+    const w = Math.max(2.5, widths[i]);
+    drawTaperLine(leftEdge, y, leftEdge - len, y, w);
+    drawTaperLine(rightEdge, y, rightEdge + len, y, w);
+  }
+}
+
+function drawDeck() {
   if (!leftImg || !rightImg) return;
   const s = stateFromControls();
   const { topX, bottomX, half } = slashAxis();
@@ -257,6 +381,53 @@ function draw() {
   ctx.shadowOffsetY = 0;
 }
 
+function drawGuide() {
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = "#0b0a18";
+  ctx.fillRect(0, 0, W, H);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+
+  if (guideBgImg) {
+    ctx.drawImage(guideBgImg, 0, 0, W, H);
+  }
+
+  const g = guideStateFromControls();
+  const x1 = GUIDE_BASE.line1X + guidePose.line1X;
+  const y1 = GUIDE_BASE.line1Y + guidePose.line1Y;
+  const x2 = GUIDE_BASE.line2X + guidePose.line2X;
+  const y2 = GUIDE_BASE.line2Y + guidePose.line2Y;
+
+  drawOutlinedText(
+    g.line1Text,
+    x1,
+    y1,
+    g.line1Size,
+    "#FFE44A",
+    Math.max(6, Math.round(g.line1Size * 0.14)),
+  );
+
+  ctx.font = `800 ${g.line2Size}px "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif`;
+  const metrics = ctx.measureText(g.line2Text);
+  drawSpeedLines(x2, y2, metrics.width, g.line2Size);
+  drawOutlinedText(
+    g.line2Text,
+    x2,
+    y2,
+    g.line2Size,
+    "#ffffff",
+    Math.max(3, Math.round(g.line2Size * 0.12)),
+  );
+}
+
+function draw() {
+  if (template === "guide") {
+    drawGuide();
+    return;
+  }
+  drawDeck();
+}
+
 function applyDefaults() {
   els.bandHeight.value = String(DEFAULTS.bandHeight);
   els.bandOpacity.value = String(DEFAULTS.bandOpacity);
@@ -269,6 +440,19 @@ function applyDefaults() {
   pose.rightOffsetX = DEFAULTS.rightOffsetX;
   pose.rightOffsetY = DEFAULTS.rightOffsetY;
   syncOffsetInputs();
+  updateLabels();
+}
+
+function applyGuideDefaults() {
+  els.guideLine1Text.value = GUIDE_DEFAULTS.line1Text;
+  els.guideLine1Size.value = String(GUIDE_DEFAULTS.line1Size);
+  els.guideLine2Text.value = GUIDE_DEFAULTS.line2Text;
+  els.guideLine2Size.value = String(GUIDE_DEFAULTS.line2Size);
+  guidePose.line1X = GUIDE_DEFAULTS.line1X;
+  guidePose.line1Y = GUIDE_DEFAULTS.line1Y;
+  guidePose.line2X = GUIDE_DEFAULTS.line2X;
+  guidePose.line2Y = GUIDE_DEFAULTS.line2Y;
+  syncGuideOffsetInputs();
   updateLabels();
 }
 
@@ -343,14 +527,35 @@ function sideAtX(x) {
   return x < axis ? "left" : "right";
 }
 
+function guideLineAtY(y) {
+  const y1 = GUIDE_BASE.line1Y + guidePose.line1Y;
+  const y2 = GUIDE_BASE.line2Y + guidePose.line2Y;
+  return Math.abs(y - y1) <= Math.abs(y - y2) ? 1 : 2;
+}
+
 function startDrag(evt) {
-  if (!leftImg || !rightImg) return;
   evt.preventDefault();
   const p = canvasPoint(evt);
+  if (template === "guide") {
+    const line = /** @type {1|2} */ (guideLineAtY(p.y));
+    activeGuideLine = line;
+    setGuideLineTab(line);
+    drag = {
+      kind: "guide",
+      line,
+      startX: p.x,
+      startY: p.y,
+      originX: line === 1 ? guidePose.line1X : guidePose.line2X,
+      originY: line === 1 ? guidePose.line1Y : guidePose.line2Y,
+    };
+    return;
+  }
+  if (!leftImg || !rightImg) return;
   const side = sideAtX(p.x);
   activeSide = side;
   setTab(side);
   drag = {
+    kind: "deck",
     side,
     startX: p.x,
     startY: p.y,
@@ -365,6 +570,18 @@ function moveDrag(evt) {
   const p = canvasPoint(evt);
   const dx = p.x - drag.startX;
   const dy = p.y - drag.startY;
+  if (drag.kind === "guide") {
+    if (drag.line === 1) {
+      guidePose.line1X = drag.originX + dx;
+      guidePose.line1Y = drag.originY + dy;
+    } else {
+      guidePose.line2X = drag.originX + dx;
+      guidePose.line2Y = drag.originY + dy;
+    }
+    syncGuideOffsetInputs();
+    draw();
+    return;
+  }
   if (drag.side === "left") {
     pose.leftOffsetX = drag.originX + dx;
     pose.leftOffsetY = drag.originY + dy;
@@ -382,10 +599,10 @@ function endDrag() {
 
 function setTab(side) {
   activeSide = side;
-  document.querySelectorAll(".tab").forEach((btn) => {
+  document.querySelectorAll(".mode-deck .tab").forEach((btn) => {
     btn.classList.toggle("is-active", btn.getAttribute("data-side") === side);
   });
-  document.querySelectorAll(".controls[data-panel]").forEach((panel) => {
+  document.querySelectorAll(".mode-deck.controls[data-panel]").forEach((panel) => {
     panel.classList.toggle(
       "is-hidden",
       panel.getAttribute("data-panel") !== side,
@@ -393,8 +610,50 @@ function setTab(side) {
   });
 }
 
+function setGuideLineTab(line) {
+  activeGuideLine = line;
+  document.querySelectorAll(".mode-guide .tab").forEach((btn) => {
+    btn.classList.toggle(
+      "is-active",
+      Number(btn.getAttribute("data-guide-line")) === line,
+    );
+  });
+  document.querySelectorAll(".mode-guide.controls[data-guide-panel]").forEach((panel) => {
+    panel.classList.toggle(
+      "is-hidden",
+      Number(panel.getAttribute("data-guide-panel")) !== line,
+    );
+  });
+}
+
+function setTemplate(next) {
+  template = next;
+  document.querySelectorAll(".template-tab").forEach((btn) => {
+    const active = btn.getAttribute("data-template") === next;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-selected", active ? "true" : "false");
+  });
+  document.querySelectorAll(".mode-deck").forEach((el) => {
+    el.classList.toggle("is-hidden", next !== "deck");
+  });
+  document.querySelectorAll(".mode-guide").forEach((el) => {
+    el.classList.toggle("is-hidden", next !== "guide");
+  });
+  if (next === "deck") {
+    els.dragHint.textContent = "左半分 / 右半分をドラッグで位置調整";
+    setTab(activeSide);
+  } else {
+    els.dragHint.textContent = "文字をドラッグ、または数値で位置調整";
+    setGuideLineTab(activeGuideLine);
+  }
+  draw();
+}
+
 function downloadPng() {
-  const slug = currentDeck?.slug ?? "deck";
+  const slug =
+    template === "guide"
+      ? "guide-article"
+      : (currentDeck?.slug ?? "deck");
   const a = document.createElement("a");
   a.href = els.preview.toDataURL("image/png");
   a.download = `${slug}-thumb.png`;
@@ -409,6 +668,8 @@ function bind() {
     els.fontWeight,
     els.leftZoom,
     els.rightZoom,
+    els.guideLine1Size,
+    els.guideLine2Size,
   ]) {
     el.addEventListener("input", () => {
       updateLabels();
@@ -420,6 +681,8 @@ function bind() {
     titleTouched = true;
     draw();
   });
+  els.guideLine1Text.addEventListener("input", draw);
+  els.guideLine2Text.addEventListener("input", draw);
 
   els.deckSelect.addEventListener("change", () => {
     void selectDeck(els.deckSelect.value);
@@ -431,9 +694,22 @@ function bind() {
     void setSideCard("right", els.rightCardSelect.value);
   });
 
-  document.querySelectorAll(".tab").forEach((btn) => {
+  document.querySelectorAll(".template-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const next = btn.getAttribute("data-template") === "guide" ? "guide" : "deck";
+      setTemplate(next);
+    });
+  });
+
+  document.querySelectorAll(".mode-deck .tab").forEach((btn) => {
     btn.addEventListener("click", () => {
       setTab(btn.getAttribute("data-side") || "left");
+    });
+  });
+
+  document.querySelectorAll(".mode-guide .tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setGuideLineTab(Number(btn.getAttribute("data-guide-line")) === 2 ? 2 : 1);
     });
   });
 
@@ -450,6 +726,22 @@ function bind() {
     el.addEventListener("change", () => {
       const side = el.id.startsWith("left") ? "left" : "right";
       applyOffsetInputs(side);
+    });
+  }
+
+  for (const el of [
+    els.guideLine1X,
+    els.guideLine1Y,
+    els.guideLine2X,
+    els.guideLine2Y,
+  ]) {
+    el.addEventListener("input", () => {
+      const line = el.id.includes("Line1") ? 1 : 2;
+      applyGuideOffsetInputs(line);
+    });
+    el.addEventListener("change", () => {
+      const line = el.id.includes("Line1") ? 1 : 2;
+      applyGuideOffsetInputs(line);
     });
   }
 
@@ -470,7 +762,30 @@ function bind() {
     });
   });
 
+  document.querySelectorAll("[data-guide-nudge]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const raw = btn.getAttribute("data-guide-nudge") || "1:0,0";
+      const [lineRaw, xy] = raw.split(":");
+      const line = Number(lineRaw) === 2 ? 2 : 1;
+      const [dx, dy] = xy.split(",").map(Number);
+      if (line === 1) {
+        guidePose.line1X += dx;
+        guidePose.line1Y += dy;
+      } else {
+        guidePose.line2X += dx;
+        guidePose.line2Y += dy;
+      }
+      syncGuideOffsetInputs();
+      draw();
+    });
+  });
+
   els.resetBtn.addEventListener("click", () => {
+    if (template === "guide") {
+      applyGuideDefaults();
+      draw();
+      return;
+    }
     if (!currentDeck) return;
     titleTouched = false;
     syncTitleFromDeck();
@@ -489,12 +804,17 @@ function bind() {
 }
 
 async function main() {
-  const res = await fetch("./decks.json");
-  decks = await res.json();
+  const [deckRes, bg] = await Promise.all([
+    fetch("./decks.json"),
+    loadImage("./assets/guide-bg.webp").catch(() => null),
+  ]);
+  guideBgImg = bg;
+  decks = await deckRes.json();
   if (!decks.length) throw new Error("デッキ一覧が空です");
   fillDeckSelect();
   applyDefaults();
-  setTab("left");
+  applyGuideDefaults();
+  setTemplate("deck");
   bind();
   await selectDeck(decks[0].slug);
 }

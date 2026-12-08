@@ -47,6 +47,7 @@ body {
   font-size: 0.85rem;
 }
 
+.template-switch,
 .picker,
 .controls,
 .actions,
@@ -56,6 +57,37 @@ body {
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 12px;
+}
+
+.template-switch .picker-title {
+  margin-bottom: 10px;
+}
+
+.template-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.template-tab {
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #2a2b34;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.template-tab.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.mode-deck.is-hidden,
+.mode-guide.is-hidden {
+  display: none;
 }
 
 .picker {
@@ -119,6 +151,10 @@ body {
   grid-template-columns: 1fr 1fr 1fr;
   gap: 8px;
   padding: 8px;
+}
+
+.side-tabs.mode-guide {
+  grid-template-columns: 1fr 1fr;
 }
 
 .tab {
