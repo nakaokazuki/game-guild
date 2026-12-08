@@ -1,0 +1,836 @@
+[
+  {
+    "id": "b1_033",
+    "name": "アチャモ",
+    "src": "full-cards/b1_033.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a1_206",
+    "name": "イーブイ",
+    "src": "full-cards/a1_206.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b1_121",
+    "name": "イエッサンex",
+    "src": "full-cards/b1_121.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b4_104",
+    "name": "エアームド",
+    "src": "full-cards/b4_104.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a4_033",
+    "name": "エンテイ",
+    "src": "full-cards/a4_033.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a4a_010",
+    "name": "エンテイex",
+    "src": "full-cards/a4a_010.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b2_017",
+    "name": "オーガポンex",
+    "src": "full-cards/b2_017.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b2_017",
+    "name": "オーガポンex（みどりのめん）",
+    "src": "full-cards/b2_017.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b2a_071",
+    "name": "オトシドリ",
+    "src": "full-cards/b2a_071.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b3_068",
+    "name": "オドリドリ",
+    "src": "full-cards/b3_068.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a3_084",
+    "name": "カプ・テテフ",
+    "src": "full-cards/a3_084.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a2_085",
+    "name": "カポエラー",
+    "src": "full-cards/a2_085.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a3a_011",
+    "name": "キバニア",
+    "src": "full-cards/a3a_011.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b3_005",
+    "name": "キモリ",
+    "src": "full-cards/b3_005.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a2b_035",
+    "name": "ギラティナex",
+    "src": "full-cards/a2b_035.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a1_088",
+    "name": "ゲコガシラ",
+    "src": "full-cards/a1_088.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a1_089",
+    "name": "ゲッコウガ",
+    "src": "full-cards/a1_089.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a1_087",
+    "name": "ケロマツ",
+    "src": "full-cards/a1_087.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a1_097",
+    "name": "コイル",
+    "src": "full-cards/a1_097.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a1_132",
+    "name": "サーナイト",
+    "src": "full-cards/a1_132.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b1_157",
+    "name": "サザンドラ",
+    "src": "full-cards/b1_157.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a2a_040",
+    "name": "サナギラス",
+    "src": "full-cards/a2a_040.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a1_066",
+    "name": "シェルダー",
+    "src": "full-cards/a1_066.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a3b_054",
+    "name": "ジジーロン",
+    "src": "full-cards/a3b_054.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a2_053",
+    "name": "ジバコイル",
+    "src": "full-cards/a2_053.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b3_054",
+    "name": "ジバコイルex",
+    "src": "full-cards/b3_054.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b1_106",
+    "name": "ジラーチ",
+    "src": "full-cards/b1_106.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a4a_020",
+    "name": "スイクンex",
+    "src": "full-cards/a4a_020.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b2a_036",
+    "name": "セグレイブ",
+    "src": "full-cards/b2a_036.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a3a_021",
+    "name": "ゼラオラ",
+    "src": "full-cards/a3a_021.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a1a_003",
+    "name": "セレビィex",
+    "src": "full-cards/a1a_003.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b3_106",
+    "name": "ゾロアークex",
+    "src": "full-cards/b3_106.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a2_109",
+    "name": "ダークライ",
+    "src": "full-cards/a2_109.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a2_110",
+    "name": "ダークライex",
+    "src": "full-cards/a2_110.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a1_070",
+    "name": "タッツー",
+    "src": "full-cards/a1_070.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a4a_023",
+    "name": "タマンタ",
+    "src": "full-cards/a4a_023.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a4a_064",
+    "name": "チルット",
+    "src": "full-cards/a4a_064.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a4_021",
+    "name": "ツボツボex",
+    "src": "full-cards/a4_021.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b3b_024",
+    "name": "デデンネex",
+    "src": "full-cards/b3b_024.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b2a_040",
+    "name": "パーモット",
+    "src": "full-cards/b2a_040.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b2a_037",
+    "name": "パオジアンex",
+    "src": "full-cards/b2a_037.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a3b_052",
+    "name": "ハクリュー",
+    "src": "full-cards/a3b_052.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a2b_026",
+    "name": "パモ",
+    "src": "full-cards/a2b_026.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a1_067",
+    "name": "パルシェン",
+    "src": "full-cards/a1_067.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a2_018",
+    "name": "ビークイン",
+    "src": "full-cards/a2_018.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b4_011",
+    "name": "ビークインex",
+    "src": "full-cards/b4_011.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a1_094",
+    "name": "ピカチュウ",
+    "src": "full-cards/a1_094.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a1_096",
+    "name": "ピカチュウex",
+    "src": "full-cards/a1_096.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a1_033",
+    "name": "ヒトカゲ",
+    "src": "full-cards/a1_033.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b2a_050",
+    "name": "ヒラヒナ",
+    "src": "full-cards/b2a_050.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a4a_021",
+    "name": "ヒンバス",
+    "src": "full-cards/a4a_021.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a1_047",
+    "name": "ファイヤーex",
+    "src": "full-cards/a1_047.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b4_103",
+    "name": "フーパex",
+    "src": "full-cards/b4_103.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a4a_059",
+    "name": "ププリン",
+    "src": "full-cards/a4a_059.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b3a_037",
+    "name": "ブラッキー",
+    "src": "full-cards/b3a_037.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a4_112",
+    "name": "ブラッキーex",
+    "src": "full-cards/a4_112.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a4_034",
+    "name": "ホウオウex",
+    "src": "full-cards/a4_034.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a2a_014",
+    "name": "マリル",
+    "src": "full-cards/a2a_014.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a2a_015",
+    "name": "マリルリ",
+    "src": "full-cards/a2a_015.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a2_017",
+    "name": "ミツハニー",
+    "src": "full-cards/a2_017.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a1_183",
+    "name": "ミニリュウ",
+    "src": "full-cards/a1_183.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b2_073",
+    "name": "ミミッキュex",
+    "src": "full-cards/b2_073.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a2_138",
+    "name": "ミミロップ",
+    "src": "full-cards/a2_138.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a2_137",
+    "name": "ミミロル",
+    "src": "full-cards/a2_137.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a1_128",
+    "name": "ミュウツー",
+    "src": "full-cards/a1_128.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b3a_019",
+    "name": "ミライドンex",
+    "src": "full-cards/b3a_019.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b3b_015",
+    "name": "ミロカロスex",
+    "src": "full-cards/b3b_015.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b1_151",
+    "name": "メガアブソルex",
+    "src": "full-cards/b1_151.webp",
+    "pokemon": true
+  },
+  {
+    "id": "c1_091",
+    "name": "メガエアームドex",
+    "src": "full-cards/c1_091.webp",
+    "pokemon": true
+  },
+  {
+    "id": "c1_042",
+    "name": "メガゲッコウガex",
+    "src": "full-cards/c1_042.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b4_035",
+    "name": "メガサメハダーex",
+    "src": "full-cards/b4_035.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b3_008",
+    "name": "メガジュカインex",
+    "src": "full-cards/b3_008.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b1_102",
+    "name": "メガチルタリスex",
+    "src": "full-cards/b1_102.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b3b_032",
+    "name": "メガディアンシーex",
+    "src": "full-cards/b3b_032.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b1_036",
+    "name": "メガバシャーモex",
+    "src": "full-cards/b1_036.webp",
+    "pokemon": true
+  },
+  {
+    "id": "c1_085",
+    "name": "メガバンギラスex",
+    "src": "full-cards/c1_085.webp",
+    "pokemon": true
+  },
+  {
+    "id": "c1_056",
+    "name": "メガミュウツーXex",
+    "src": "full-cards/c1_056.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b2b_027",
+    "name": "メガライボルトex",
+    "src": "full-cards/b2b_027.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b2b_009",
+    "name": "メガリザードンXex",
+    "src": "full-cards/b2b_009.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b1a_014",
+    "name": "メガリザードンYex",
+    "src": "full-cards/b1a_014.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b3_081",
+    "name": "メガルカリオex",
+    "src": "full-cards/b3_081.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b4_120",
+    "name": "メガレックウザex",
+    "src": "full-cards/b4_120.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a3b_042",
+    "name": "メレシー",
+    "src": "full-cards/a3b_042.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b2_070",
+    "name": "メロエッタ",
+    "src": "full-cards/b2_070.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b1_155",
+    "name": "モノズ",
+    "src": "full-cards/b1_155.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a2a_039",
+    "name": "ヨーギラス",
+    "src": "full-cards/a2a_039.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b2b_023",
+    "name": "ライチュウ",
+    "src": "full-cards/b2b_023.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b2_025",
+    "name": "ラビフット",
+    "src": "full-cards/b2_025.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a3_044",
+    "name": "ラプラス",
+    "src": "full-cards/a3_044.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a1_130",
+    "name": "ラルトス",
+    "src": "full-cards/a1_130.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b1_109",
+    "name": "リーシャン",
+    "src": "full-cards/b1_109.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a2_091",
+    "name": "リオル",
+    "src": "full-cards/a2_091.webp",
+    "pokemon": true
+  },
+  {
+    "id": "c1_017",
+    "name": "リザード",
+    "src": "full-cards/c1_017.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a1_036",
+    "name": "リザードンex",
+    "src": "full-cards/a1_036.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a2a_054",
+    "name": "レアコイル",
+    "src": "full-cards/a2a_054.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b4_119",
+    "name": "レックウザ",
+    "src": "full-cards/b4_119.webp",
+    "pokemon": true
+  },
+  {
+    "id": "b1_034",
+    "name": "ワカシャモ",
+    "src": "full-cards/b1_034.webp",
+    "pokemon": true
+  },
+  {
+    "id": "a2_150",
+    "name": "アカギ",
+    "src": "full-cards/a2_150.webp",
+    "pokemon": false
+  },
+  {
+    "id": "b3_153",
+    "name": "あまくかおる森",
+    "src": "full-cards/b3_153.webp",
+    "pokemon": false
+  },
+  {
+    "id": "a4_156",
+    "name": "イツキ",
+    "src": "full-cards/a4_156.webp",
+    "pokemon": false
+  },
+  {
+    "id": "b3_154",
+    "name": "いにしえの闘技場",
+    "src": "full-cards/b3_154.webp",
+    "pokemon": false
+  },
+  {
+    "id": "b4_148",
+    "name": "いんちきバリ",
+    "src": "full-cards/b4_148.webp",
+    "pokemon": false
+  },
+  {
+    "id": "b2a_086",
+    "name": "エレキジェネレーター",
+    "src": "full-cards/b2a_086.webp",
+    "pokemon": false
+  },
+  {
+    "id": "c1_125",
+    "name": "カンナ",
+    "src": "full-cards/c1_125.webp",
+    "pokemon": false
+  },
+  {
+    "id": "a3_151",
+    "name": "グズマ",
+    "src": "full-cards/a3_151.webp",
+    "pokemon": false
+  },
+  {
+    "id": "c1_126",
+    "name": "グリーンの挑発",
+    "src": "full-cards/c1_126.webp",
+    "pokemon": false
+  },
+  {
+    "id": "a2_148",
+    "name": "ゴツゴツメット",
+    "src": "full-cards/a2_148.webp",
+    "pokemon": false
+  },
+  {
+    "id": "b3_149",
+    "name": "コルニ",
+    "src": "full-cards/b3_149.webp",
+    "pokemon": false
+  },
+  {
+    "id": "b2_151",
+    "name": "ジャグラー",
+    "src": "full-cards/b2_151.webp",
+    "pokemon": false
+  },
+  {
+    "id": "a4_158",
+    "name": "シルバー",
+    "src": "full-cards/a4_158.webp",
+    "pokemon": false
+  },
+  {
+    "id": "c1_123",
+    "name": "しんかのきせき",
+    "src": "full-cards/c1_123.webp",
+    "pokemon": false
+  },
+  {
+    "id": "pa_002",
+    "name": "スピーダー",
+    "src": "full-cards/pa_002.webp",
+    "pokemon": false
+  },
+  {
+    "id": "c1_124",
+    "name": "でんきだま",
+    "src": "full-cards/c1_124.webp",
+    "pokemon": false
+  },
+  {
+    "id": "b2_153",
+    "name": "トレーニングエリア",
+    "src": "full-cards/b2_153.webp",
+    "pokemon": false
+  },
+  {
+    "id": "a1_225",
+    "name": "ナツメ",
+    "src": "full-cards/a1_225.webp",
+    "pokemon": false
+  },
+  {
+    "id": "b4_155",
+    "name": "にじいろの洞窟",
+    "src": "full-cards/b4_155.webp",
+    "pokemon": false
+  },
+  {
+    "id": "b2b_069",
+    "name": "ハイキングコース",
+    "src": "full-cards/b2b_069.webp",
+    "pokemon": false
+  },
+  {
+    "id": "b1_223",
+    "name": "ハルカ",
+    "src": "full-cards/b1_223.webp",
+    "pokemon": false
+  },
+  {
+    "id": "a2_154",
+    "name": "ヒカリ",
+    "src": "full-cards/a2_154.webp",
+    "pokemon": false
+  },
+  {
+    "id": "b3_147",
+    "name": "フィールドブロアー",
+    "src": "full-cards/b3_147.webp",
+    "pokemon": false
+  },
+  {
+    "id": "a3_144",
+    "name": "ふしぎなアメ",
+    "src": "full-cards/a3_144.webp",
+    "pokemon": false
+  },
+  {
+    "id": "b2_155",
+    "name": "ふしぎな広場",
+    "src": "full-cards/b2_155.webp",
+    "pokemon": false
+  },
+  {
+    "id": "b1_217",
+    "name": "フレイムパッチ",
+    "src": "full-cards/b1_217.webp",
+    "pokemon": false
+  },
+  {
+    "id": "a2b_070",
+    "name": "ポケモンセンターのお姉さん",
+    "src": "full-cards/a2b_070.webp",
+    "pokemon": false
+  },
+  {
+    "id": "a2_155",
+    "name": "マーズ",
+    "src": "full-cards/a2_155.webp",
+    "pokemon": false
+  },
+  {
+    "id": "b2_147",
+    "name": "まもりのポンチョ",
+    "src": "full-cards/b2_147.webp",
+    "pokemon": false
+  },
+  {
+    "id": "b3b_068",
+    "name": "ミクリ",
+    "src": "full-cards/b3b_068.webp",
+    "pokemon": false
+  },
+  {
+    "id": "a3a_064",
+    "name": "むしよけスプレー",
+    "src": "full-cards/a3a_064.webp",
+    "pokemon": false
+  },
+  {
+    "id": "b1_225",
+    "name": "モノマネむすめ",
+    "src": "full-cards/b1_225.webp",
+    "pokemon": false
+  },
+  {
+    "id": "pa_005",
+    "name": "モンスターボール",
+    "src": "full-cards/pa_005.webp",
+    "pokemon": false
+  },
+  {
+    "id": "a3_147",
+    "name": "リーフマント",
+    "src": "full-cards/a3_147.webp",
+    "pokemon": false
+  },
+  {
+    "id": "a3_155",
+    "name": "リーリエ",
+    "src": "full-cards/a3_155.webp",
+    "pokemon": false
+  },
+  {
+    "id": "b1_226",
+    "name": "ルチア",
+    "src": "full-cards/b1_226.webp",
+    "pokemon": false
+  },
+  {
+    "id": "a2b_071",
+    "name": "レッド",
+    "src": "full-cards/a2b_071.webp",
+    "pokemon": false
+  },
+  {
+    "id": "pa_006",
+    "name": "レッドカード",
+    "src": "full-cards/pa_006.webp",
+    "pokemon": false
+  },
+  {
+    "id": "b3b_064",
+    "name": "小さなふうせん",
+    "src": "full-cards/b3b_064.webp",
+    "pokemon": false
+  },
+  {
+    "id": "a2_147",
+    "name": "大きなマント",
+    "src": "full-cards/a2_147.webp",
+    "pokemon": false
+  },
+  {
+    "id": "b2_145",
+    "name": "当たりつきアイス",
+    "src": "full-cards/b2_145.webp",
+    "pokemon": false
+  },
+  {
+    "id": "pa_007",
+    "name": "博士の研究",
+    "src": "full-cards/pa_007.webp",
+    "pokemon": false
+  }
+]
