@@ -3,222 +3,333 @@
     "slug": "sazandora",
     "name": "サザンドラデッキ",
     "shortName": "サザンドラ",
-    "image": "decks/sazandora.webp"
+    "leftName": "サザンドラ",
+    "rightName": "モノズ",
+    "left": "cards/sazandora-left.webp",
+    "right": "cards/sazandora-right.webp"
   },
   {
     "slug": "mega-altaria",
     "name": "メガチルタリスexデッキ",
     "shortName": "メガチルタリスex",
-    "image": "decks/mega-altaria.webp"
+    "leftName": "メガチルタリスex",
+    "rightName": "リーシャン",
+    "left": "cards/mega-altaria-left.webp",
+    "right": "cards/mega-altaria-right.webp"
   },
   {
     "slug": "darkrai-smega",
     "name": "ダークライデッキ",
     "shortName": "ダークライ",
-    "image": "decks/darkrai-smega.webp"
+    "leftName": "ダークライ",
+    "rightName": "ププリン",
+    "left": "cards/darkrai-smega-left.webp",
+    "right": "cards/darkrai-smega-right.webp"
   },
   {
     "slug": "hoopa-ex",
     "name": "フーパexデッキ",
     "shortName": "フーパex",
-    "image": "decks/hoopa-ex.webp"
+    "leftName": "フーパex",
+    "rightName": "ダークライex",
+    "left": "cards/hoopa-ex-left.webp",
+    "right": "cards/hoopa-ex-right.webp"
   },
   {
     "slug": "entei-ex",
     "name": "エンテイexデッキ",
     "shortName": "エンテイex",
-    "image": "decks/entei-ex.webp"
+    "leftName": "エンテイex",
+    "rightName": "メガリザードンYex",
+    "left": "cards/entei-ex-left.webp",
+    "right": "cards/entei-ex-right.webp"
   },
   {
     "slug": "vespiquen-ex",
     "name": "ビークインexデッキ",
     "shortName": "ビークインex",
-    "image": "decks/vespiquen-ex.webp"
+    "leftName": "ビークインex",
+    "rightName": "ツボツボex",
+    "left": "cards/vespiquen-ex-left.webp",
+    "right": "cards/vespiquen-ex-right.webp"
   },
   {
     "slug": "dedenne-ex",
     "name": "デデンネexデッキ",
     "shortName": "デデンネex",
-    "image": "decks/dedenne-ex.webp"
+    "leftName": "デデンネex",
+    "rightName": "イエッサンex",
+    "left": "cards/dedenne-ex-left.webp",
+    "right": "cards/dedenne-ex-right.webp"
   },
   {
     "slug": "baxcalibur-suicune",
     "name": "セグレイブ&スイクンexデッキ",
     "shortName": "セグ&スイクン",
-    "image": "decks/baxcalibur-suicune.webp"
+    "leftName": "スイクンex",
+    "rightName": "セグレイブ",
+    "left": "cards/baxcalibur-suicune-left.webp",
+    "right": "cards/baxcalibur-suicune-right.webp"
   },
   {
     "slug": "magnezone-guren",
     "name": "ジバコイルデッキ",
     "shortName": "ジバコイル",
-    "image": "decks/magnezone-guren.webp"
+    "leftName": "ジバコイル",
+    "rightName": "ミライドンex",
+    "left": "cards/magnezone-guren-left.webp",
+    "right": "cards/magnezone-guren-right.webp"
   },
   {
     "slug": "mega-charizard-y",
     "name": "メガリザードンYexデッキ",
     "shortName": "メガリザードンY",
-    "image": "decks/mega-charizard-y.webp"
+    "leftName": "メガリザードンYex",
+    "rightName": "エンテイex",
+    "left": "cards/mega-charizard-y-left.webp",
+    "right": "cards/mega-charizard-y-right.webp"
   },
   {
     "slug": "miraidon-ex",
     "name": "ミライドンexデッキ",
     "shortName": "ミライドンex",
-    "image": "decks/miraidon-ex.webp"
+    "leftName": "ミライドンex",
+    "rightName": "ゼラオラ",
+    "left": "cards/miraidon-ex-left.webp",
+    "right": "cards/miraidon-ex-right.webp"
   },
   {
     "slug": "mega-mewtwo-x",
     "name": "メガミュウツーXexデッキ",
     "shortName": "メガミュウツーX",
-    "image": "decks/mega-mewtwo-x.webp"
+    "leftName": "メガミュウツーXex",
+    "rightName": "メレシー",
+    "left": "cards/mega-mewtwo-x-left.webp",
+    "right": "cards/mega-mewtwo-x-right.webp"
   },
   {
     "slug": "mega-sceptile",
     "name": "メガジュカインexデッキ",
     "shortName": "メガジュカイン",
-    "image": "decks/mega-sceptile.webp"
+    "leftName": "メガジュカインex",
+    "rightName": "キモリ",
+    "left": "cards/mega-sceptile-left.webp",
+    "right": "cards/mega-sceptile-right.webp"
   },
   {
     "slug": "milotic-ex",
     "name": "ミロカロスexデッキ",
     "shortName": "ミロカロスex",
-    "image": "decks/milotic-ex.webp"
+    "leftName": "ミロカロスex",
+    "rightName": "ヒンバス",
+    "left": "cards/milotic-ex-left.webp",
+    "right": "cards/milotic-ex-right.webp"
   },
   {
     "slug": "greninja",
     "name": "ゲッコウガデッキ",
     "shortName": "ゲッコウガ",
-    "image": "decks/greninja.webp"
+    "leftName": "ゲッコウガ",
+    "rightName": "ゲコガシラ",
+    "left": "cards/greninja-left.webp",
+    "right": "cards/greninja-right.webp"
   },
   {
     "slug": "mega-rayquaza",
     "name": "メガレックウザexデッキ",
     "shortName": "メガレックウザ",
-    "image": "decks/mega-rayquaza.webp"
+    "leftName": "メガレックウザex",
+    "rightName": "レックウザ",
+    "left": "cards/mega-rayquaza-left.webp",
+    "right": "cards/mega-rayquaza-right.webp"
   },
   {
     "slug": "kanna",
     "name": "カンナデッキ",
     "shortName": "カンナ",
-    "image": "decks/kanna.webp"
+    "leftName": "パルシェン",
+    "rightName": "ラプラス",
+    "left": "cards/kanna-left.webp",
+    "right": "cards/kanna-right.webp"
   },
   {
     "slug": "umbreon",
     "name": "ブラッキーデッキ",
     "shortName": "ブラッキー",
-    "image": "decks/umbreon.webp"
+    "leftName": "ブラッキー",
+    "rightName": "ブラッキーex",
+    "left": "cards/umbreon-left.webp",
+    "right": "cards/umbreon-right.webp"
   },
   {
     "slug": "mega-raichu",
     "name": "メガライボルトexデッキ",
     "shortName": "メガライボルト",
-    "image": "decks/mega-raichu.webp"
+    "leftName": "メガライボルトex",
+    "rightName": "ライチュウ",
+    "left": "cards/mega-raichu-left.webp",
+    "right": "cards/mega-raichu-right.webp"
   },
   {
     "slug": "mega-lucario",
     "name": "メガルカリオexデッキ",
     "shortName": "メガルカリオ",
-    "image": "decks/mega-lucario.webp"
+    "leftName": "メガルカリオex",
+    "rightName": "リオル",
+    "left": "cards/mega-lucario-left.webp",
+    "right": "cards/mega-lucario-right.webp"
   },
   {
     "slug": "giratina-df",
     "name": "ギラティナexデッキ(DF)",
     "shortName": "ギラティナDF",
-    "image": "decks/giratina-df.webp"
+    "leftName": "ギラティナex",
+    "rightName": "ハクリュー",
+    "left": "cards/giratina-df-left.webp",
+    "right": "cards/giratina-df-right.webp"
   },
   {
     "slug": "mega-diancie",
     "name": "メガディアンシーexデッキ",
     "shortName": "メガディアンシー",
-    "image": "decks/mega-diancie.webp"
+    "leftName": "メガディアンシーex",
+    "rightName": "サーナイト",
+    "left": "cards/mega-diancie-left.webp",
+    "right": "cards/mega-diancie-right.webp"
   },
   {
     "slug": "mega-charizard-x",
     "name": "メガリザードンXexデッキ",
     "shortName": "メガリザードンX",
-    "image": "decks/mega-charizard-x.webp"
+    "leftName": "メガリザードンXex",
+    "rightName": "エンテイex",
+    "left": "cards/mega-charizard-x-left.webp",
+    "right": "cards/mega-charizard-x-right.webp"
   },
   {
     "slug": "charizard-genetic",
     "name": "リザードンexデッキ(最強の遺伝子)",
     "shortName": "リザードン遺伝子",
-    "image": "decks/charizard-genetic.webp"
+    "leftName": "リザードンex",
+    "rightName": "ファイヤーex",
+    "left": "cards/charizard-genetic-left.webp",
+    "right": "cards/charizard-genetic-right.webp"
   },
   {
     "slug": "pikachu-df",
     "name": "ピカチュウexデッキ(DF)",
     "shortName": "ピカチュウDF",
-    "image": "decks/pikachu-df.webp"
+    "leftName": "ピカチュウex",
+    "rightName": "パーモット",
+    "left": "cards/pikachu-df-left.webp",
+    "right": "cards/pikachu-df-right.webp"
   },
   {
     "slug": "mega-greninja",
     "name": "メガゲッコウガexデッキ",
     "shortName": "メガゲッコウガ",
-    "image": "decks/mega-greninja.webp"
+    "leftName": "メガゲッコウガex",
+    "rightName": "ゲッコウガ",
+    "left": "cards/mega-greninja-left.webp",
+    "right": "cards/mega-greninja-right.webp"
   },
   {
     "slug": "mega-tyranitar",
     "name": "メガバンギラスexデッキ",
     "shortName": "メガバンギラス",
-    "image": "decks/mega-tyranitar.webp"
+    "leftName": "メガバンギラスex",
+    "rightName": "サナギラス",
+    "left": "cards/mega-tyranitar-left.webp",
+    "right": "cards/mega-tyranitar-right.webp"
   },
   {
     "slug": "ho-oh",
     "name": "ホウオウexデッキ",
     "shortName": "ホウオウex",
-    "image": "decks/ho-oh.webp"
+    "leftName": "ホウオウex",
+    "rightName": "エンテイ",
+    "left": "cards/ho-oh-left.webp",
+    "right": "cards/ho-oh-right.webp"
   },
   {
     "slug": "mega-skarmory",
     "name": "メガエアームドexデッキ",
     "shortName": "メガエアームド",
-    "image": "decks/mega-skarmory.webp"
+    "leftName": "メガエアームドex",
+    "rightName": "タマンタ",
+    "left": "cards/mega-skarmory-left.webp",
+    "right": "cards/mega-skarmory-right.webp"
   },
   {
     "slug": "giratina-sh",
     "name": "ギラティナexデッキ(SH)",
     "shortName": "ギラティナSH",
-    "image": "decks/giratina-sh.webp"
+    "leftName": "ギラティナex",
+    "rightName": "ダークライex",
+    "left": "cards/giratina-sh-left.webp",
+    "right": "cards/giratina-sh-right.webp"
   },
   {
     "slug": "bao-jian",
     "name": "パオジアンexデッキ",
     "shortName": "パオジアンex",
-    "image": "decks/bao-jian.webp"
+    "leftName": "パオジアンex",
+    "rightName": "セグレイブ",
+    "left": "cards/bao-jian-left.webp",
+    "right": "cards/bao-jian-right.webp"
   },
   {
     "slug": "mega-sharpedo",
     "name": "メガサメハダーexデッキ",
     "shortName": "メガサメハダー",
-    "image": "decks/mega-sharpedo.webp"
+    "leftName": "メガサメハダーex",
+    "rightName": "キバニア",
+    "left": "cards/mega-sharpedo-left.webp",
+    "right": "cards/mega-sharpedo-right.webp"
   },
   {
     "slug": "mega-blaziken",
     "name": "メガバシャーモexデッキ",
     "shortName": "メガバシャーモ",
-    "image": "decks/mega-blaziken.webp"
+    "leftName": "メガバシャーモex",
+    "rightName": "ワカシャモ",
+    "left": "cards/mega-blaziken-left.webp",
+    "right": "cards/mega-blaziken-right.webp"
   },
   {
     "slug": "magnezone-ex",
     "name": "ジバコイルexデッキ",
     "shortName": "ジバコイルex",
-    "image": "decks/magnezone-ex.webp"
+    "leftName": "ジバコイルex",
+    "rightName": "レアコイル",
+    "left": "cards/magnezone-ex-left.webp",
+    "right": "cards/magnezone-ex-right.webp"
   },
   {
     "slug": "mimikyu",
     "name": "ミミッキュexデッキ",
     "shortName": "ミミッキュex",
-    "image": "decks/mimikyu.webp"
+    "leftName": "ミミッキュex",
+    "rightName": "ギラティナex",
+    "left": "cards/mimikyu-left.webp",
+    "right": "cards/mimikyu-right.webp"
   },
   {
     "slug": "rabbit-jump",
     "name": "ラビットジャンプデッキ",
     "shortName": "ラビットジャンプ",
-    "image": "decks/rabbit-jump.webp"
+    "leftName": "ラビフット",
+    "rightName": "ミミロップ",
+    "left": "cards/rabbit-jump-left.webp",
+    "right": "cards/rabbit-jump-right.webp"
   },
   {
     "slug": "sazandora-otoshidori",
     "name": "サザンドラ＆オトシドリデッキ",
     "shortName": "サザンドラ＆オトシドリ",
-    "image": "decks/sazandora-otoshidori.webp"
+    "leftName": "サザンドラ",
+    "rightName": "オトシドリ",
+    "left": "cards/sazandora-otoshidori-left.webp",
+    "right": "cards/sazandora-otoshidori-right.webp"
   }
 ]
