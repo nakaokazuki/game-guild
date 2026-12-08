@@ -18,7 +18,8 @@ const root = path.resolve(__dirname, "..");
 const OUT_DIR = path.join(root, "public/images/decks");
 const W = 640;
 const H = 360;
-const TITLE_BAND = 92;
+/** デッキ名帯の高さ（以前92の約2/3） */
+const TITLE_BAND = 61;
 const FONT_FAMILY = "Droid Sans Fallback";
 /** 白い／の太さ */
 const SLASH_WIDTH = 14;
@@ -156,17 +157,22 @@ function slashOverlaySvg(topX: number, bottomX: number, half: number) {
 
 function titleOverlaySvg(deckName: string) {
   const label = escapeXml(deckName);
-  const fontSize = deckName.length >= 14 ? 24 : deckName.length >= 10 ? 28 : 32;
-  // グラデではなく半透明の黒帯。下の画像がうっすら見える
+  // 黒帯の縦いっぱい（長い名前だけわずかに縮小）
+  const fontSize =
+    deckName.length >= 16 ? TITLE_BAND - 8 : deckName.length >= 13 ? TITLE_BAND - 4 : TITLE_BAND;
+  const bandTop = H - TITLE_BAND;
+  const textY = bandTop + TITLE_BAND / 2;
+  // Droid Sans Fallback に太字がないため stroke で太く見せる
+  const strokeW = Math.max(1.8, fontSize * 0.055);
   return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
   <defs>
-    <filter id="textShadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="1" stdDeviation="2.2" flood-color="#000000" flood-opacity="0.75"/>
+    <filter id="textShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.4" flood-color="#000000" flood-opacity="0.7"/>
     </filter>
   </defs>
   <rect
     x="0"
-    y="${H - TITLE_BAND}"
+    y="${bandTop}"
     width="${W}"
     height="${TITLE_BAND}"
     fill="#000000"
@@ -174,12 +180,16 @@ function titleOverlaySvg(deckName: string) {
   />
   <text
     x="${W / 2}"
-    y="${H - 28}"
+    y="${textY}"
     text-anchor="middle"
+    dominant-baseline="central"
     fill="#ffffff"
+    stroke="#ffffff"
+    stroke-width="${strokeW}"
+    paint-order="stroke fill"
     font-family="${FONT_FAMILY}"
     font-size="${fontSize}"
-    font-weight="700"
+    font-weight="bold"
     filter="url(#textShadow)"
   >${label}</text>
 </svg>`);
