@@ -16,9 +16,11 @@ const DEFAULTS = {
   rightOffsetY: 0,
 };
 
-/** @typedef {{id:string,name:string,src:string,pokemon:boolean}} Card */
+/** @typedef {{id:string,name:string,src:string}} Card */
+/** @typedef {{slug:string,name:string,shortName:string,defaultLeft:string,defaultRight:string,pokemon:Card[]}} Deck */
 
 const els = {
+  deckSelect: document.getElementById("deckSelect"),
   leftCardSelect: document.getElementById("leftCardSelect"),
   rightCardSelect: document.getElementById("rightCardSelect"),
   titleText: document.getElementById("titleText"),
@@ -40,8 +42,10 @@ const els = {
 };
 
 const ctx = els.preview.getContext("2d");
-/** @type {Card[]} */
-let cards = [];
+/** @type {Deck[]} */
+let decks = [];
+/** @type {Deck | null} */
+let currentDeck = null;
 /** @type {HTMLImageElement | null} */
 let leftImg = null;
 /** @type {HTMLImageElement | null} */
@@ -50,7 +54,7 @@ let rightImg = null;
 let leftCardId = "";
 /** @type {string} */
 let rightCardId = "";
-/** keep title in sync with card picks until the user edits it */
+/** keep title in sync with deck until the user edits it */
 let titleTouched = false;
 
 const pose = {
@@ -116,21 +120,25 @@ function loadImage(src) {
   });
 }
 
-function findCard(id) {
-  return cards.find((c) => c.id === id) ?? null;
+function escapeHtml(text) {
+  return text
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
 }
 
-function suggestedTitle() {
-  const left = findCard(leftCardId);
-  const right = findCard(rightCardId);
-  if (!left && !right) return "デッキ名";
-  if (!right || left?.id === right?.id) return `${left?.name ?? right?.name}デッキ`;
-  return `${left.name}デッキ`;
+function findDeck(slug) {
+  return decks.find((d) => d.slug === slug) ?? null;
 }
 
-function syncTitleFromCards() {
-  if (titleTouched) return;
-  els.titleText.value = suggestedTitle();
+function findCardInDeck(deck, id) {
+  return deck.pokemon.find((c) => c.id === id) ?? null;
+}
+
+function syncTitleFromDeck() {
+  if (titleTouched || !currentDeck) return;
+  els.titleText.value = currentDeck.name;
 }
 
 function drawCoverImage(img, center, zoom, offsetX, offsetY, clipPath) {
@@ -235,48 +243,23 @@ function applyDefaults() {
   updateLabels();
 }
 
-function fillCardSelects() {
-  const pokemon = cards.filter((c) => c.pokemon);
-  const others = cards.filter((c) => !c.pokemon);
-  const options = [
-    ...pokemon.map(
-      (c) => `<option value="${c.id}">${escapeHtml(c.name)}</option>`,
-    ),
-    ...(others.length
-      ? [
-          `<optgroup label="その他">`,
-          ...others.map(
-            (c) => `<option value="${c.id}">${escapeHtml(c.name)}</option>`,
-          ),
-          `</optgroup>`,
-        ]
-      : []),
-  ].join("");
+function fillDeckSelect() {
+  els.deckSelect.innerHTML = decks
+    .map((d) => `<option value="${d.slug}">${escapeHtml(d.name)}</option>`)
+    .join("");
+}
+
+function fillCardSelects(deck) {
+  const options = deck.pokemon
+    .map((c) => `<option value="${c.id}">${escapeHtml(c.name)}</option>`)
+    .join("");
   els.leftCardSelect.innerHTML = options;
   els.rightCardSelect.innerHTML = options;
 }
 
-function escapeHtml(text) {
-  return text
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-}
-
-function defaultCardPair() {
-  const byName = (name) => cards.find((c) => c.name === name);
-  const left = byName("サザンドラ") ?? cards.find((c) => c.pokemon) ?? cards[0];
-  const right =
-    byName("モノズ") ??
-    cards.find((c) => c.pokemon && c.id !== left?.id) ??
-    cards[1] ??
-    left;
-  return { left, right };
-}
-
 async function setSideCard(side, id, { resetPose = true } = {}) {
-  const card = findCard(id);
+  if (!currentDeck) return;
+  const card = findCardInDeck(currentDeck, id) ?? currentDeck.pokemon[0];
   if (!card) return;
   const img = await loadImage(card.src);
   if (side === "left") {
@@ -296,8 +279,22 @@ async function setSideCard(side, id, { resetPose = true } = {}) {
       pose.rightOffsetY = 0;
     }
   }
-  syncTitleFromCards();
   draw();
+}
+
+async function selectDeck(slug) {
+  const deck = findDeck(slug) ?? decks[0];
+  if (!deck) return;
+  currentDeck = deck;
+  els.deckSelect.value = deck.slug;
+  titleTouched = false;
+  syncTitleFromDeck();
+  fillCardSelects(deck);
+  applyDefaults();
+  await Promise.all([
+    setSideCard("left", deck.defaultLeft, { resetPose: true }),
+    setSideCard("right", deck.defaultRight, { resetPose: true }),
+  ]);
 }
 
 function canvasPoint(evt) {
@@ -366,8 +363,7 @@ function setTab(side) {
 }
 
 function downloadPng() {
-  const left = findCard(leftCardId);
-  const slug = left?.id ?? "deck";
+  const slug = currentDeck?.slug ?? "deck";
   const a = document.createElement("a");
   a.href = els.preview.toDataURL("image/png");
   a.download = `${slug}-thumb.png`;
@@ -394,6 +390,9 @@ function bind() {
     draw();
   });
 
+  els.deckSelect.addEventListener("change", () => {
+    void selectDeck(els.deckSelect.value);
+  });
   els.leftCardSelect.addEventListener("change", () => {
     void setSideCard("left", els.leftCardSelect.value);
   });
@@ -424,10 +423,14 @@ function bind() {
   });
 
   els.resetBtn.addEventListener("click", () => {
+    if (!currentDeck) return;
     titleTouched = false;
-    syncTitleFromCards();
+    syncTitleFromDeck();
     applyDefaults();
-    draw();
+    void Promise.all([
+      setSideCard("left", currentDeck.defaultLeft, { resetPose: true }),
+      setSideCard("right", currentDeck.defaultRight, { resetPose: true }),
+    ]);
   });
   els.downloadBtn.addEventListener("click", downloadPng);
 
@@ -438,18 +441,14 @@ function bind() {
 }
 
 async function main() {
-  const res = await fetch("./cards.json");
-  cards = await res.json();
-  if (!cards.length) throw new Error("カード一覧が空です");
-  fillCardSelects();
+  const res = await fetch("./decks.json");
+  decks = await res.json();
+  if (!decks.length) throw new Error("デッキ一覧が空です");
+  fillDeckSelect();
   applyDefaults();
   setTab("left");
   bind();
-  const pair = defaultCardPair();
-  await Promise.all([
-    setSideCard("left", pair.left.id, { resetPose: true }),
-    setSideCard("right", pair.right.id, { resetPose: true }),
-  ]);
+  await selectDeck(decks[0].slug);
 }
 
 main().catch((err) => {

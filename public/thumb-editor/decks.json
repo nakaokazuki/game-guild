@@ -1,0 +1,975 @@
+[
+  {
+    "slug": "sazandora",
+    "name": "サザンドラデッキ",
+    "shortName": "サザンドラ",
+    "defaultLeft": "b1_157",
+    "defaultRight": "b1_155",
+    "pokemon": [
+      {
+        "id": "b1_157",
+        "name": "サザンドラ",
+        "src": "full-cards/b1_157.webp"
+      },
+      {
+        "id": "b1_155",
+        "name": "モノズ",
+        "src": "full-cards/b1_155.webp"
+      },
+      {
+        "id": "b1_151",
+        "name": "メガアブソルex",
+        "src": "full-cards/b1_151.webp"
+      }
+    ]
+  },
+  {
+    "slug": "mega-altaria",
+    "name": "メガチルタリスexデッキ",
+    "shortName": "メガチルタリスex",
+    "defaultLeft": "b1_102",
+    "defaultRight": "a4a_059",
+    "pokemon": [
+      {
+        "id": "b1_102",
+        "name": "メガチルタリスex",
+        "src": "full-cards/b1_102.webp"
+      },
+      {
+        "id": "a4a_059",
+        "name": "ププリン",
+        "src": "full-cards/a4a_059.webp"
+      },
+      {
+        "id": "a2_109",
+        "name": "ダークライ",
+        "src": "full-cards/a2_109.webp"
+      },
+      {
+        "id": "b1_109",
+        "name": "リーシャン",
+        "src": "full-cards/b1_109.webp"
+      },
+      {
+        "id": "a4a_064",
+        "name": "チルット",
+        "src": "full-cards/a4a_064.webp"
+      }
+    ]
+  },
+  {
+    "slug": "darkrai-smega",
+    "name": "ダークライデッキ",
+    "shortName": "ダークライ",
+    "defaultLeft": "a2_109",
+    "defaultRight": "a4a_059",
+    "pokemon": [
+      {
+        "id": "a2_109",
+        "name": "ダークライ",
+        "src": "full-cards/a2_109.webp"
+      },
+      {
+        "id": "a4a_059",
+        "name": "ププリン",
+        "src": "full-cards/a4a_059.webp"
+      },
+      {
+        "id": "b1_102",
+        "name": "メガチルタリスex",
+        "src": "full-cards/b1_102.webp"
+      },
+      {
+        "id": "a4a_064",
+        "name": "チルット",
+        "src": "full-cards/a4a_064.webp"
+      }
+    ]
+  },
+  {
+    "slug": "hoopa-ex",
+    "name": "フーパexデッキ",
+    "shortName": "フーパex",
+    "defaultLeft": "b4_103",
+    "defaultRight": "a2_110",
+    "pokemon": [
+      {
+        "id": "b4_103",
+        "name": "フーパex",
+        "src": "full-cards/b4_103.webp"
+      },
+      {
+        "id": "a2_110",
+        "name": "ダークライex",
+        "src": "full-cards/a2_110.webp"
+      },
+      {
+        "id": "b1_151",
+        "name": "メガアブソルex",
+        "src": "full-cards/b1_151.webp"
+      }
+    ]
+  },
+  {
+    "slug": "entei-ex",
+    "name": "エンテイexデッキ",
+    "shortName": "エンテイex",
+    "defaultLeft": "a4a_010",
+    "defaultRight": "b1a_014",
+    "pokemon": [
+      {
+        "id": "a4a_010",
+        "name": "エンテイex",
+        "src": "full-cards/a4a_010.webp"
+      },
+      {
+        "id": "b1a_014",
+        "name": "メガリザードンYex",
+        "src": "full-cards/b1a_014.webp"
+      },
+      {
+        "id": "a1_033",
+        "name": "ヒトカゲ",
+        "src": "full-cards/a1_033.webp"
+      }
+    ]
+  },
+  {
+    "slug": "vespiquen-ex",
+    "name": "ビークインexデッキ",
+    "shortName": "ビークインex",
+    "defaultLeft": "b4_011",
+    "defaultRight": "a4_021",
+    "pokemon": [
+      {
+        "id": "b4_011",
+        "name": "ビークインex",
+        "src": "full-cards/b4_011.webp"
+      },
+      {
+        "id": "a4_021",
+        "name": "ツボツボex",
+        "src": "full-cards/a4_021.webp"
+      },
+      {
+        "id": "b2_017",
+        "name": "オーガポンex（みどりのめん）",
+        "src": "full-cards/b2_017.webp"
+      },
+      {
+        "id": "a2_017",
+        "name": "ミツハニー",
+        "src": "full-cards/a2_017.webp"
+      },
+      {
+        "id": "a2_018",
+        "name": "ビークイン",
+        "src": "full-cards/a2_018.webp"
+      }
+    ]
+  },
+  {
+    "slug": "dedenne-ex",
+    "name": "デデンネexデッキ",
+    "shortName": "デデンネex",
+    "defaultLeft": "b3b_024",
+    "defaultRight": "b1_121",
+    "pokemon": [
+      {
+        "id": "b3b_024",
+        "name": "デデンネex",
+        "src": "full-cards/b3b_024.webp"
+      },
+      {
+        "id": "b1_121",
+        "name": "イエッサンex",
+        "src": "full-cards/b1_121.webp"
+      },
+      {
+        "id": "b3_068",
+        "name": "オドリドリ",
+        "src": "full-cards/b3_068.webp"
+      }
+    ]
+  },
+  {
+    "slug": "baxcalibur-suicune",
+    "name": "セグレイブ&スイクンexデッキ",
+    "shortName": "セグ&スイクン",
+    "defaultLeft": "a4a_020",
+    "defaultRight": "b2a_036",
+    "pokemon": [
+      {
+        "id": "a4a_020",
+        "name": "スイクンex",
+        "src": "full-cards/a4a_020.webp"
+      },
+      {
+        "id": "b2a_036",
+        "name": "セグレイブ",
+        "src": "full-cards/b2a_036.webp"
+      },
+      {
+        "id": "a1_070",
+        "name": "タッツー",
+        "src": "full-cards/a1_070.webp"
+      }
+    ]
+  },
+  {
+    "slug": "magnezone-guren",
+    "name": "ジバコイルデッキ",
+    "shortName": "ジバコイル",
+    "defaultLeft": "a2_053",
+    "defaultRight": "b3a_019",
+    "pokemon": [
+      {
+        "id": "a2_053",
+        "name": "ジバコイル",
+        "src": "full-cards/a2_053.webp"
+      },
+      {
+        "id": "b3a_019",
+        "name": "ミライドンex",
+        "src": "full-cards/b3a_019.webp"
+      },
+      {
+        "id": "a1_097",
+        "name": "コイル",
+        "src": "full-cards/a1_097.webp"
+      },
+      {
+        "id": "a2a_054",
+        "name": "レアコイル",
+        "src": "full-cards/a2a_054.webp"
+      },
+      {
+        "id": "a3a_021",
+        "name": "ゼラオラ",
+        "src": "full-cards/a3a_021.webp"
+      }
+    ]
+  },
+  {
+    "slug": "mega-charizard-y",
+    "name": "メガリザードンYexデッキ",
+    "shortName": "メガリザードンY",
+    "defaultLeft": "b1a_014",
+    "defaultRight": "a4a_010",
+    "pokemon": [
+      {
+        "id": "b1a_014",
+        "name": "メガリザードンYex",
+        "src": "full-cards/b1a_014.webp"
+      },
+      {
+        "id": "a4a_010",
+        "name": "エンテイex",
+        "src": "full-cards/a4a_010.webp"
+      },
+      {
+        "id": "a1_033",
+        "name": "ヒトカゲ",
+        "src": "full-cards/a1_033.webp"
+      }
+    ]
+  },
+  {
+    "slug": "miraidon-ex",
+    "name": "ミライドンexデッキ",
+    "shortName": "ミライドンex",
+    "defaultLeft": "b3a_019",
+    "defaultRight": "a3a_021",
+    "pokemon": [
+      {
+        "id": "b3a_019",
+        "name": "ミライドンex",
+        "src": "full-cards/b3a_019.webp"
+      },
+      {
+        "id": "a3a_021",
+        "name": "ゼラオラ",
+        "src": "full-cards/a3a_021.webp"
+      }
+    ]
+  },
+  {
+    "slug": "mega-mewtwo-x",
+    "name": "メガミュウツーXexデッキ",
+    "shortName": "メガミュウツーX",
+    "defaultLeft": "c1_056",
+    "defaultRight": "a3b_042",
+    "pokemon": [
+      {
+        "id": "c1_056",
+        "name": "メガミュウツーXex",
+        "src": "full-cards/c1_056.webp"
+      },
+      {
+        "id": "a3b_042",
+        "name": "メレシー",
+        "src": "full-cards/a3b_042.webp"
+      },
+      {
+        "id": "a1_128",
+        "name": "ミュウツー",
+        "src": "full-cards/a1_128.webp"
+      }
+    ]
+  },
+  {
+    "slug": "mega-sceptile",
+    "name": "メガジュカインexデッキ",
+    "shortName": "メガジュカイン",
+    "defaultLeft": "b3_008",
+    "defaultRight": "b3_005",
+    "pokemon": [
+      {
+        "id": "b3_008",
+        "name": "メガジュカインex",
+        "src": "full-cards/b3_008.webp"
+      },
+      {
+        "id": "b3_005",
+        "name": "キモリ",
+        "src": "full-cards/b3_005.webp"
+      }
+    ]
+  },
+  {
+    "slug": "milotic-ex",
+    "name": "ミロカロスexデッキ",
+    "shortName": "ミロカロスex",
+    "defaultLeft": "b3b_015",
+    "defaultRight": "a4a_021",
+    "pokemon": [
+      {
+        "id": "b3b_015",
+        "name": "ミロカロスex",
+        "src": "full-cards/b3b_015.webp"
+      },
+      {
+        "id": "a4a_021",
+        "name": "ヒンバス",
+        "src": "full-cards/a4a_021.webp"
+      }
+    ]
+  },
+  {
+    "slug": "greninja",
+    "name": "ゲッコウガデッキ",
+    "shortName": "ゲッコウガ",
+    "defaultLeft": "a1_089",
+    "defaultRight": "a1_088",
+    "pokemon": [
+      {
+        "id": "a1_089",
+        "name": "ゲッコウガ",
+        "src": "full-cards/a1_089.webp"
+      },
+      {
+        "id": "a1_088",
+        "name": "ゲコガシラ",
+        "src": "full-cards/a1_088.webp"
+      },
+      {
+        "id": "a1_087",
+        "name": "ケロマツ",
+        "src": "full-cards/a1_087.webp"
+      }
+    ]
+  },
+  {
+    "slug": "mega-rayquaza",
+    "name": "メガレックウザexデッキ",
+    "shortName": "メガレックウザ",
+    "defaultLeft": "b4_120",
+    "defaultRight": "b4_119",
+    "pokemon": [
+      {
+        "id": "b4_120",
+        "name": "メガレックウザex",
+        "src": "full-cards/b4_120.webp"
+      },
+      {
+        "id": "b4_119",
+        "name": "レックウザ",
+        "src": "full-cards/b4_119.webp"
+      }
+    ]
+  },
+  {
+    "slug": "kanna",
+    "name": "カンナデッキ",
+    "shortName": "カンナ",
+    "defaultLeft": "a1_067",
+    "defaultRight": "a3_044",
+    "pokemon": [
+      {
+        "id": "a1_067",
+        "name": "パルシェン",
+        "src": "full-cards/a1_067.webp"
+      },
+      {
+        "id": "a3_044",
+        "name": "ラプラス",
+        "src": "full-cards/a3_044.webp"
+      },
+      {
+        "id": "a1_066",
+        "name": "シェルダー",
+        "src": "full-cards/a1_066.webp"
+      }
+    ]
+  },
+  {
+    "slug": "umbreon",
+    "name": "ブラッキーデッキ",
+    "shortName": "ブラッキー",
+    "defaultLeft": "b3a_037",
+    "defaultRight": "a4_112",
+    "pokemon": [
+      {
+        "id": "b3a_037",
+        "name": "ブラッキー",
+        "src": "full-cards/b3a_037.webp"
+      },
+      {
+        "id": "a4_112",
+        "name": "ブラッキーex",
+        "src": "full-cards/a4_112.webp"
+      },
+      {
+        "id": "b1_151",
+        "name": "メガアブソルex",
+        "src": "full-cards/b1_151.webp"
+      },
+      {
+        "id": "a1_206",
+        "name": "イーブイ",
+        "src": "full-cards/a1_206.webp"
+      }
+    ]
+  },
+  {
+    "slug": "mega-raichu",
+    "name": "メガライボルトexデッキ",
+    "shortName": "メガライボルト",
+    "defaultLeft": "b2b_027",
+    "defaultRight": "b2b_023",
+    "pokemon": [
+      {
+        "id": "b2b_027",
+        "name": "メガライボルトex",
+        "src": "full-cards/b2b_027.webp"
+      },
+      {
+        "id": "b2b_023",
+        "name": "ライチュウ",
+        "src": "full-cards/b2b_023.webp"
+      },
+      {
+        "id": "a3a_021",
+        "name": "ゼラオラ",
+        "src": "full-cards/a3a_021.webp"
+      },
+      {
+        "id": "a1_094",
+        "name": "ピカチュウ",
+        "src": "full-cards/a1_094.webp"
+      }
+    ]
+  },
+  {
+    "slug": "mega-lucario",
+    "name": "メガルカリオexデッキ",
+    "shortName": "メガルカリオ",
+    "defaultLeft": "b3_081",
+    "defaultRight": "a2_091",
+    "pokemon": [
+      {
+        "id": "b3_081",
+        "name": "メガルカリオex",
+        "src": "full-cards/b3_081.webp"
+      },
+      {
+        "id": "a2_091",
+        "name": "リオル",
+        "src": "full-cards/a2_091.webp"
+      },
+      {
+        "id": "a2_085",
+        "name": "カポエラー",
+        "src": "full-cards/a2_085.webp"
+      }
+    ]
+  },
+  {
+    "slug": "giratina-df",
+    "name": "ギラティナexデッキ(DF)",
+    "shortName": "ギラティナDF",
+    "defaultLeft": "a2b_035",
+    "defaultRight": "a3b_052",
+    "pokemon": [
+      {
+        "id": "a2b_035",
+        "name": "ギラティナex",
+        "src": "full-cards/a2b_035.webp"
+      },
+      {
+        "id": "a3b_052",
+        "name": "ハクリュー",
+        "src": "full-cards/a3b_052.webp"
+      },
+      {
+        "id": "a3b_054",
+        "name": "ジジーロン",
+        "src": "full-cards/a3b_054.webp"
+      },
+      {
+        "id": "a1_183",
+        "name": "ミニリュウ",
+        "src": "full-cards/a1_183.webp"
+      }
+    ]
+  },
+  {
+    "slug": "mega-diancie",
+    "name": "メガディアンシーexデッキ",
+    "shortName": "メガディアンシー",
+    "defaultLeft": "b3b_032",
+    "defaultRight": "a1_132",
+    "pokemon": [
+      {
+        "id": "b3b_032",
+        "name": "メガディアンシーex",
+        "src": "full-cards/b3b_032.webp"
+      },
+      {
+        "id": "a1_132",
+        "name": "サーナイト",
+        "src": "full-cards/a1_132.webp"
+      },
+      {
+        "id": "b2_070",
+        "name": "メロエッタ",
+        "src": "full-cards/b2_070.webp"
+      },
+      {
+        "id": "a1_130",
+        "name": "ラルトス",
+        "src": "full-cards/a1_130.webp"
+      }
+    ]
+  },
+  {
+    "slug": "mega-charizard-x",
+    "name": "メガリザードンXexデッキ",
+    "shortName": "メガリザードンX",
+    "defaultLeft": "b2b_009",
+    "defaultRight": "a4a_010",
+    "pokemon": [
+      {
+        "id": "b2b_009",
+        "name": "メガリザードンXex",
+        "src": "full-cards/b2b_009.webp"
+      },
+      {
+        "id": "a4a_010",
+        "name": "エンテイex",
+        "src": "full-cards/a4a_010.webp"
+      },
+      {
+        "id": "c1_017",
+        "name": "リザード",
+        "src": "full-cards/c1_017.webp"
+      },
+      {
+        "id": "a1_033",
+        "name": "ヒトカゲ",
+        "src": "full-cards/a1_033.webp"
+      }
+    ]
+  },
+  {
+    "slug": "charizard-genetic",
+    "name": "リザードンexデッキ(最強の遺伝子)",
+    "shortName": "リザードン遺伝子",
+    "defaultLeft": "a1_036",
+    "defaultRight": "a1_047",
+    "pokemon": [
+      {
+        "id": "a1_036",
+        "name": "リザードンex",
+        "src": "full-cards/a1_036.webp"
+      },
+      {
+        "id": "a1_047",
+        "name": "ファイヤーex",
+        "src": "full-cards/a1_047.webp"
+      },
+      {
+        "id": "c1_017",
+        "name": "リザード",
+        "src": "full-cards/c1_017.webp"
+      },
+      {
+        "id": "a1_033",
+        "name": "ヒトカゲ",
+        "src": "full-cards/a1_033.webp"
+      }
+    ]
+  },
+  {
+    "slug": "pikachu-df",
+    "name": "ピカチュウexデッキ(DF)",
+    "shortName": "ピカチュウDF",
+    "defaultLeft": "a1_096",
+    "defaultRight": "b2a_040",
+    "pokemon": [
+      {
+        "id": "a1_096",
+        "name": "ピカチュウex",
+        "src": "full-cards/a1_096.webp"
+      },
+      {
+        "id": "b2a_040",
+        "name": "パーモット",
+        "src": "full-cards/b2a_040.webp"
+      },
+      {
+        "id": "a2b_026",
+        "name": "パモ",
+        "src": "full-cards/a2b_026.webp"
+      }
+    ]
+  },
+  {
+    "slug": "mega-greninja",
+    "name": "メガゲッコウガexデッキ",
+    "shortName": "メガゲッコウガ",
+    "defaultLeft": "c1_042",
+    "defaultRight": "a1_089",
+    "pokemon": [
+      {
+        "id": "c1_042",
+        "name": "メガゲッコウガex",
+        "src": "full-cards/c1_042.webp"
+      },
+      {
+        "id": "a1_089",
+        "name": "ゲッコウガ",
+        "src": "full-cards/a1_089.webp"
+      },
+      {
+        "id": "a1_088",
+        "name": "ゲコガシラ",
+        "src": "full-cards/a1_088.webp"
+      },
+      {
+        "id": "a4a_020",
+        "name": "スイクンex",
+        "src": "full-cards/a4a_020.webp"
+      },
+      {
+        "id": "a1_087",
+        "name": "ケロマツ",
+        "src": "full-cards/a1_087.webp"
+      }
+    ]
+  },
+  {
+    "slug": "mega-tyranitar",
+    "name": "メガバンギラスexデッキ",
+    "shortName": "メガバンギラス",
+    "defaultLeft": "c1_085",
+    "defaultRight": "a2a_040",
+    "pokemon": [
+      {
+        "id": "c1_085",
+        "name": "メガバンギラスex",
+        "src": "full-cards/c1_085.webp"
+      },
+      {
+        "id": "a2a_040",
+        "name": "サナギラス",
+        "src": "full-cards/a2a_040.webp"
+      },
+      {
+        "id": "a2a_039",
+        "name": "ヨーギラス",
+        "src": "full-cards/a2a_039.webp"
+      }
+    ]
+  },
+  {
+    "slug": "ho-oh",
+    "name": "ホウオウexデッキ",
+    "shortName": "ホウオウex",
+    "defaultLeft": "a4_034",
+    "defaultRight": "a4_033",
+    "pokemon": [
+      {
+        "id": "a4_034",
+        "name": "ホウオウex",
+        "src": "full-cards/a4_034.webp"
+      },
+      {
+        "id": "a4_033",
+        "name": "エンテイ",
+        "src": "full-cards/a4_033.webp"
+      },
+      {
+        "id": "a1a_003",
+        "name": "セレビィex",
+        "src": "full-cards/a1a_003.webp"
+      }
+    ]
+  },
+  {
+    "slug": "mega-skarmory",
+    "name": "メガエアームドexデッキ",
+    "shortName": "メガエアームド",
+    "defaultLeft": "c1_091",
+    "defaultRight": "a4a_023",
+    "pokemon": [
+      {
+        "id": "c1_091",
+        "name": "メガエアームドex",
+        "src": "full-cards/c1_091.webp"
+      },
+      {
+        "id": "a4a_023",
+        "name": "タマンタ",
+        "src": "full-cards/a4a_023.webp"
+      },
+      {
+        "id": "b4_104",
+        "name": "エアームド",
+        "src": "full-cards/b4_104.webp"
+      }
+    ]
+  },
+  {
+    "slug": "giratina-sh",
+    "name": "ギラティナexデッキ(SH)",
+    "shortName": "ギラティナSH",
+    "defaultLeft": "a2b_035",
+    "defaultRight": "a2_110",
+    "pokemon": [
+      {
+        "id": "a2b_035",
+        "name": "ギラティナex",
+        "src": "full-cards/a2b_035.webp"
+      },
+      {
+        "id": "a2_110",
+        "name": "ダークライex",
+        "src": "full-cards/a2_110.webp"
+      }
+    ]
+  },
+  {
+    "slug": "bao-jian",
+    "name": "パオジアンexデッキ",
+    "shortName": "パオジアンex",
+    "defaultLeft": "b2a_037",
+    "defaultRight": "b2a_036",
+    "pokemon": [
+      {
+        "id": "b2a_037",
+        "name": "パオジアンex",
+        "src": "full-cards/b2a_037.webp"
+      },
+      {
+        "id": "b2a_036",
+        "name": "セグレイブ",
+        "src": "full-cards/b2a_036.webp"
+      },
+      {
+        "id": "a4a_020",
+        "name": "スイクンex",
+        "src": "full-cards/a4a_020.webp"
+      },
+      {
+        "id": "a1_070",
+        "name": "タッツー",
+        "src": "full-cards/a1_070.webp"
+      }
+    ]
+  },
+  {
+    "slug": "mega-sharpedo",
+    "name": "メガサメハダーexデッキ",
+    "shortName": "メガサメハダー",
+    "defaultLeft": "b4_035",
+    "defaultRight": "a3a_011",
+    "pokemon": [
+      {
+        "id": "b4_035",
+        "name": "メガサメハダーex",
+        "src": "full-cards/b4_035.webp"
+      },
+      {
+        "id": "a3a_011",
+        "name": "キバニア",
+        "src": "full-cards/a3a_011.webp"
+      }
+    ]
+  },
+  {
+    "slug": "mega-blaziken",
+    "name": "メガバシャーモexデッキ",
+    "shortName": "メガバシャーモ",
+    "defaultLeft": "b1_036",
+    "defaultRight": "b1_034",
+    "pokemon": [
+      {
+        "id": "b1_036",
+        "name": "メガバシャーモex",
+        "src": "full-cards/b1_036.webp"
+      },
+      {
+        "id": "b1_034",
+        "name": "ワカシャモ",
+        "src": "full-cards/b1_034.webp"
+      },
+      {
+        "id": "b1_033",
+        "name": "アチャモ",
+        "src": "full-cards/b1_033.webp"
+      }
+    ]
+  },
+  {
+    "slug": "magnezone-ex",
+    "name": "ジバコイルexデッキ",
+    "shortName": "ジバコイルex",
+    "defaultLeft": "b3_054",
+    "defaultRight": "a2a_054",
+    "pokemon": [
+      {
+        "id": "b3_054",
+        "name": "ジバコイルex",
+        "src": "full-cards/b3_054.webp"
+      },
+      {
+        "id": "a2a_054",
+        "name": "レアコイル",
+        "src": "full-cards/a2a_054.webp"
+      },
+      {
+        "id": "a3a_021",
+        "name": "ゼラオラ",
+        "src": "full-cards/a3a_021.webp"
+      },
+      {
+        "id": "b3_068",
+        "name": "オドリドリ",
+        "src": "full-cards/b3_068.webp"
+      },
+      {
+        "id": "a1_097",
+        "name": "コイル",
+        "src": "full-cards/a1_097.webp"
+      }
+    ]
+  },
+  {
+    "slug": "mimikyu",
+    "name": "ミミッキュexデッキ",
+    "shortName": "ミミッキュex",
+    "defaultLeft": "b2_073",
+    "defaultRight": "a2b_035",
+    "pokemon": [
+      {
+        "id": "b2_073",
+        "name": "ミミッキュex",
+        "src": "full-cards/b2_073.webp"
+      },
+      {
+        "id": "a2b_035",
+        "name": "ギラティナex",
+        "src": "full-cards/a2b_035.webp"
+      },
+      {
+        "id": "a1_089",
+        "name": "ゲッコウガ",
+        "src": "full-cards/a1_089.webp"
+      },
+      {
+        "id": "a1_087",
+        "name": "ケロマツ",
+        "src": "full-cards/a1_087.webp"
+      }
+    ]
+  },
+  {
+    "slug": "rabbit-jump",
+    "name": "ラビットジャンプデッキ",
+    "shortName": "ラビットジャンプ",
+    "defaultLeft": "b2_025",
+    "defaultRight": "a2_138",
+    "pokemon": [
+      {
+        "id": "b2_025",
+        "name": "ラビフット",
+        "src": "full-cards/b2_025.webp"
+      },
+      {
+        "id": "a2_138",
+        "name": "ミミロップ",
+        "src": "full-cards/a2_138.webp"
+      },
+      {
+        "id": "a2a_015",
+        "name": "マリルリ",
+        "src": "full-cards/a2a_015.webp"
+      },
+      {
+        "id": "b2a_050",
+        "name": "ヒラヒナ",
+        "src": "full-cards/b2a_050.webp"
+      },
+      {
+        "id": "a2_137",
+        "name": "ミミロル",
+        "src": "full-cards/a2_137.webp"
+      },
+      {
+        "id": "a2a_014",
+        "name": "マリル",
+        "src": "full-cards/a2a_014.webp"
+      }
+    ]
+  },
+  {
+    "slug": "sazandora-otoshidori",
+    "name": "サザンドラ＆オトシドリデッキ",
+    "shortName": "サザンドラ＆オトシドリ",
+    "defaultLeft": "b1_157",
+    "defaultRight": "b2a_071",
+    "pokemon": [
+      {
+        "id": "b1_157",
+        "name": "サザンドラ",
+        "src": "full-cards/b1_157.webp"
+      },
+      {
+        "id": "b2a_071",
+        "name": "オトシドリ",
+        "src": "full-cards/b2a_071.webp"
+      },
+      {
+        "id": "b1_151",
+        "name": "メガアブソルex",
+        "src": "full-cards/b1_151.webp"
+      },
+      {
+        "id": "b1_155",
+        "name": "モノズ",
+        "src": "full-cards/b1_155.webp"
+      }
+    ]
+  }
+]
