@@ -1,5 +1,5 @@
 /**
- * デッキキーカード2枚の顔アップを横並び＋白い「／」でサムネ生成。
+ * デッキキーカード2枚の顔アップを「／」で斜め分割したサムネを生成する。
  * Usage: npx tsx scripts/gen-deck-thumbs.mts
  */
 import fs from "node:fs";
@@ -20,16 +20,26 @@ const W = 640;
 const H = 360;
 const TITLE_BAND = 92;
 const FONT_FAMILY = "Droid Sans Fallback";
-/** 中央の白い／の太さ */
-const SLASH_WIDTH = 10;
-/** 左右パネルがわずかに重なる幅（／の下に潜る） */
-const OVERLAP = 28;
+/** 白い／の太さ */
+const SLASH_WIDTH = 14;
+/** 「／」の傾き（上端・下端の中心からのオフセット） */
+const SLASH_SKEW = 78;
 
 const NON_POKEMON =
   /博士|ハルカ|アカギ|リーリエ|レッドカード|レッド|ナツメ|ルチア|グズマ|ヒカリ|コルニ|ミクリ|シルバー|イツキ|マーズ|モノマネ|ジャグラー|グリーンの|カンナ$|ポケモンセンター|ふしぎなアメ|モンスターボール|当たりつき|大きなマント|ゴツゴツ|スピーダー|フィールド|むしよけ|トレーニング|いにしえ|あまく|にじいろ|ふしぎな広場|ハイキング|でんきだま|しんかの|いんちき|まもりの|リーフマント|フレイム|エレキ|小さなふうせん/;
 
+type Point = { x: number; y: number };
+
 function isPokemon(name: string) {
   return !NON_POKEMON.test(name);
+}
+
+function cardRank(name: string) {
+  let score = 0;
+  if (/メガ/.test(name)) score += 30;
+  if (/ex$/i.test(name) || /ex\b/i.test(name)) score += 20;
+  if (/V$|VMAX|VSTAR/.test(name)) score += 10;
+  return score;
 }
 
 function resolveCardFile(name: string): string | undefined {
@@ -44,16 +54,29 @@ function pickTwoCards(deck: (typeof gameGuildDecks)[number]): [string, string] {
     .filter((n) => resolveCardFile(n) && isPokemon(n));
   const fromRecipe = deck.recipe
     .map((c) => c.name)
-    .filter((n) => resolveCardFile(n) && isPokemon(n) && !fromRoles.includes(n));
-  const pick = [...fromRoles, ...fromRecipe];
-  if (pick.length === 0) {
-    throw new Error(`No pokemon cards for ${deck.slug}`);
+    .filter((n) => resolveCardFile(n) && isPokemon(n));
+  const left = fromRoles[0] ?? fromRecipe[0];
+  if (!left) throw new Error(`No pokemon cards for ${deck.slug}`);
+
+  const seen = new Set<string>([left]);
+  const rest: string[] = [];
+  for (const n of [...fromRoles.slice(1), ...fromRecipe]) {
+    if (seen.has(n)) continue;
+    seen.add(n);
+    rest.push(n);
   }
-  if (pick.length === 1) {
-    return [pick[0], pick[0]];
-  }
-  // エースを左、サポートを右
-  return [pick[0], pick[1]];
+  if (rest.length === 0) return [left, left];
+
+  // 右は「次のキー役割」を優先。同列なら ex/メガを優先
+  const right = [...rest].sort((a, b) => {
+    const ai = fromRoles.indexOf(a);
+    const bi = fromRoles.indexOf(b);
+    const aKey = ai >= 0 ? ai : 100;
+    const bKey = bi >= 0 ? bi : 100;
+    if (aKey !== bKey) return aKey - bKey;
+    return cardRank(b) - cardRank(a);
+  })[0];
+  return [left, right];
 }
 
 function escapeXml(text: string) {
@@ -65,32 +88,62 @@ function escapeXml(text: string) {
     .replaceAll("'", "&apos;");
 }
 
-/** カードイラストの顔〜上半身を切り出す */
-async function faceCrop(filePath: string, outW: number, outH: number) {
-  const meta = await sharp(filePath).metadata();
-  const w = meta.width ?? 367;
-  const h = meta.height ?? 512;
-  const left = Math.round(w * 0.07);
-  const top = Math.round(h * 0.14);
-  const width = Math.round(w * 0.86);
-  const height = Math.round(h * 0.32);
-  return sharp(filePath)
-    .extract({ left, top, width, height })
-    .resize(outW, outH, { fit: "cover", position: "centre" })
-    .png()
-    .toBuffer();
+function slashAxis() {
+  const cx = W / 2;
+  return {
+    topX: cx + SLASH_SKEW,
+    bottomX: cx - SLASH_SKEW,
+    half: SLASH_WIDTH / 2,
+  };
 }
 
-function slashOverlaySvg() {
-  // 白い「／」：右上→左下（画像の切り替え境界）
-  const cx = W / 2;
-  const half = SLASH_WIDTH / 2;
-  const topX = cx + 48;
-  const bottomX = cx - 48;
+function panelPolygons() {
+  const { topX, bottomX, half } = slashAxis();
+  const left: Point[] = [
+    { x: 0, y: 0 },
+    { x: topX - half, y: 0 },
+    { x: bottomX - half, y: H },
+    { x: 0, y: H },
+  ];
+  const right: Point[] = [
+    { x: topX + half, y: 0 },
+    { x: W, y: 0 },
+    { x: W, y: H },
+    { x: bottomX + half, y: H },
+  ];
+  return { left, right, topX, bottomX, half };
+}
+
+/** 各ハーフの視覚的中心（タイトル帯を避けて上寄り） */
+function panelFaceCenter(side: "left" | "right"): Point {
+  const { topX, bottomX, half } = slashAxis();
+  const midY = H * 0.38;
+  const t = midY / H;
+  const axisX = topX + (bottomX - topX) * t;
+  if (side === "left") {
+    const edge = axisX - half;
+    return { x: edge * 0.5, y: midY };
+  }
+  const edge = axisX + half;
+  return { x: (edge + W) * 0.5, y: midY };
+}
+
+function pointsAttr(points: Point[]) {
+  return points.map((p) => `${p.x},${p.y}`).join(" ");
+}
+
+/** 白=残す / 透明=切る（dest-in 用） */
+function maskSvg(points: Point[]) {
+  return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
+  <polygon points="${pointsAttr(points)}" fill="#ffffff"/>
+</svg>`);
+}
+
+function slashOverlaySvg(topX: number, bottomX: number, half: number) {
   return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
   <defs>
-    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="0" stdDeviation="1.4" flood-color="#000000" flood-opacity="0.35"/>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="0" stdDeviation="2" flood-color="#000000" flood-opacity="0.5"/>
     </filter>
   </defs>
   <polygon
@@ -130,6 +183,91 @@ function titleOverlaySvg(deckName: string) {
 </svg>`);
 }
 
+/**
+ * Pocketカードのイラスト枠を切り出す（図鑑バーより上・顔が入る範囲）。
+ */
+async function extractArtRegion(filePath: string) {
+  const meta = await sharp(filePath).metadata();
+  const w = meta.width ?? 367;
+  const h = meta.height ?? 512;
+  const left = Math.round(w * 0.05);
+  const top = Math.round(h * 0.11);
+  const width = Math.round(w * 0.9);
+  const height = Math.round(h * 0.4);
+  return sharp(filePath)
+    .extract({
+      left: Math.max(0, left),
+      top: Math.max(0, top),
+      width: Math.min(width, w - left),
+      height: Math.min(height, h - top),
+    })
+    .png()
+    .toBuffer();
+}
+
+function clamp(n: number, min: number, max: number) {
+  return Math.max(min, Math.min(max, n));
+}
+
+/**
+ * 顔がパネル中央に来るようアートを配置し、斜めマスクでクリップ。
+ * 焦点をパネル中心へ移せるだけの余白を確保する。
+ */
+async function maskedPanel(
+  filePath: string,
+  polygon: Point[],
+  center: Point,
+) {
+  const art = await extractArtRegion(filePath);
+  const artMeta = await sharp(art).metadata();
+  const artW = artMeta.width ?? 330;
+  const artH = artMeta.height ?? 200;
+
+  // 顔全体が見える基本スケール
+  const baseScale = Math.max(W / artW, H / artH) * 1.08;
+
+  // 焦点 (bigW/2, bigH*0.4) を center に置ける最小サイズ
+  // extractLeft = focalX - center.x ∈ [0, bigW - W]
+  // ⇒ bigW >= 2 * max(center.x, W - center.x)
+  const minBigW = Math.ceil(2 * Math.max(center.x, W - center.x)) + 2;
+  // focalY = 0.4 * bigH が center.y に置ける最小高さ
+  const minBigH =
+    Math.ceil(Math.max(center.y / 0.4, (H - center.y) / 0.6)) + 2;
+
+  const scale = Math.max(baseScale, minBigW / artW, minBigH / artH);
+  const bigW = Math.max(W, Math.round(artW * scale));
+  const bigH = Math.max(H, Math.round(artH * scale));
+
+  const big = await sharp(art)
+    .resize(bigW, bigH, { fit: "fill" })
+    .ensureAlpha()
+    .png()
+    .toBuffer();
+
+  const focalX = bigW / 2;
+  const focalY = Math.round(bigH * 0.4);
+  const extractLeft = clamp(Math.round(focalX - center.x), 0, bigW - W);
+  const extractTop = clamp(Math.round(focalY - center.y), 0, bigH - H);
+
+  const canvas = await sharp(big)
+    .extract({
+      left: extractLeft,
+      top: extractTop,
+      width: W,
+      height: H,
+    })
+    .ensureAlpha()
+    .png()
+    .toBuffer();
+
+  const mask = await sharp(maskSvg(polygon)).ensureAlpha().png().toBuffer();
+  return sharp(canvas)
+    .ensureAlpha()
+    .composite([{ input: mask, blend: "dest-in" }])
+    .png()
+    .toBuffer();
+}
+
 async function renderDeck(deck: (typeof gameGuildDecks)[number]) {
   const [leftName, rightName] = pickTwoCards(deck);
   const leftFile = resolveCardFile(leftName);
@@ -138,18 +276,21 @@ async function renderDeck(deck: (typeof gameGuildDecks)[number]) {
     throw new Error(`Missing card file for ${deck.slug}`);
   }
 
-  const panelW = Math.round(W / 2 + OVERLAP);
-  const leftBuf = await faceCrop(leftFile, panelW, H);
-  const rightBuf = await faceCrop(rightFile, panelW, H);
-  const slash = await sharp(slashOverlaySvg()).png().toBuffer();
+  const { left, right, topX, bottomX, half } = panelPolygons();
+  const leftCenter = panelFaceCenter("left");
+  const rightCenter = panelFaceCenter("right");
+
+  const leftPanel = await maskedPanel(leftFile, left, leftCenter);
+  const rightPanel = await maskedPanel(rightFile, right, rightCenter);
+  const slash = await sharp(slashOverlaySvg(topX, bottomX, half)).png().toBuffer();
   const title = await sharp(titleOverlaySvg(deck.name)).png().toBuffer();
 
   const base = await sharp({
     create: {
       width: W,
       height: H,
-      channels: 3,
-      background: { r: 20, g: 20, b: 28 },
+      channels: 4,
+      background: { r: 14, g: 14, b: 20, alpha: 1 },
     },
   })
     .png()
@@ -158,12 +299,12 @@ async function renderDeck(deck: (typeof gameGuildDecks)[number]) {
   const outPath = path.join(OUT_DIR, `${deck.slug}.webp`);
   await sharp(base)
     .composite([
-      { input: leftBuf, left: 0, top: 0 },
-      { input: rightBuf, left: W - panelW, top: 0 },
+      { input: leftPanel, left: 0, top: 0 },
+      { input: rightPanel, left: 0, top: 0 },
       { input: slash, left: 0, top: 0 },
       { input: title, left: 0, top: 0 },
     ])
-    .webp({ quality: 86 })
+    .webp({ quality: 88 })
     .toFile(outPath);
 
   return { outPath, names: [leftName, rightName] as const };
