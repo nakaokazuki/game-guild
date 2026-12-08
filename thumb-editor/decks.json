@@ -41,9 +41,9 @@
         "src": "full-cards/a4a_059.webp"
       },
       {
-        "id": "a2_109",
+        "id": "b2b_040",
         "name": "ダークライ",
-        "src": "full-cards/a2_109.webp"
+        "src": "full-cards/b2b_040.webp"
       },
       {
         "id": "b1_109",
@@ -61,13 +61,13 @@
     "slug": "darkrai-smega",
     "name": "ダークライデッキ",
     "shortName": "ダークライ",
-    "defaultLeft": "a2_109",
+    "defaultLeft": "b2b_040",
     "defaultRight": "a4a_059",
     "pokemon": [
       {
-        "id": "a2_109",
+        "id": "b2b_040",
         "name": "ダークライ",
-        "src": "full-cards/a2_109.webp"
+        "src": "full-cards/b2b_040.webp"
       },
       {
         "id": "a4a_059",
