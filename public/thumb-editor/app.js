@@ -649,15 +649,74 @@ function setTemplate(next) {
   draw();
 }
 
-function downloadPng() {
+function isLikelyMobile() {
+  return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+}
+
+function canvasToPngBlob() {
+  return new Promise((resolve, reject) => {
+    els.preview.toBlob((blob) => {
+      if (!blob) {
+        reject(new Error("画像の生成に失敗しました"));
+        return;
+      }
+      resolve(blob);
+    }, "image/png");
+  });
+}
+
+function triggerFileDownload(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.rel = "noopener";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+}
+
+/** Open PNG so the user can long-press → 写真に追加 on iOS/Android. */
+function openPngForPhotoSave(blob) {
+  const url = URL.createObjectURL(blob);
+  const opened = window.open(url, "_blank");
+  if (!opened) {
+    // Popup blocked: same-tab navigation still allows Save Image
+    location.assign(url);
+  } else {
+    setTimeout(() => URL.revokeObjectURL(url), 120_000);
+  }
+}
+
+async function downloadPng() {
   const slug =
     template === "guide"
       ? "guide-article"
       : (currentDeck?.slug ?? "deck");
-  const a = document.createElement("a");
-  a.href = els.preview.toDataURL("image/png");
-  a.download = `${slug}-thumb.png`;
-  a.click();
+  const filename = `${slug}-thumb.png`;
+  const blob = await canvasToPngBlob();
+  const file = new File([blob], filename, { type: "image/png" });
+
+  // Share sheet → 「画像を保存」 / 「写真に追加」 goes to the camera roll
+  if (navigator.canShare?.({ files: [file] })) {
+    try {
+      await navigator.share({
+        files: [file],
+        title: filename,
+      });
+      return;
+    } catch (err) {
+      if (err instanceof Error && err.name === "AbortError") return;
+    }
+  }
+
+  if (isLikelyMobile()) {
+    openPngForPhotoSave(blob);
+    return;
+  }
+
+  triggerFileDownload(blob, filename);
 }
 
 function bind() {
@@ -795,7 +854,12 @@ function bind() {
       setSideCard("right", currentDeck.defaultRight, { resetPose: true }),
     ]);
   });
-  els.downloadBtn.addEventListener("click", downloadPng);
+  els.downloadBtn.addEventListener("click", () => {
+    void downloadPng().catch((err) => {
+      console.error(err);
+      alert(err instanceof Error ? err.message : String(err));
+    });
+  });
 
   els.preview.addEventListener("pointerdown", startDrag);
   window.addEventListener("pointermove", moveDrag);
