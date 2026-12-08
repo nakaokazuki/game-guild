@@ -47,7 +47,7 @@ export function GameGuildDeckArticle({ deck }: { deck: GameGuildDeck }) {
   );
   const tocItems = [
     { href: "#i-2", label: `${label}の性能チャート・評価` },
-    { href: "#i-3", label: `${label}のデッキレシピ` },
+    { href: "#i-3", label: "デッキレシピ" },
     { href: "#i", label: `${label}の強み・弱みと対策` },
     { href: "#key-roles", label: `${label}の主要カード解説` },
     { href: "#how-to-play", label: `${label}の回し方` },
@@ -137,7 +137,7 @@ export function GameGuildDeckArticle({ deck }: { deck: GameGuildDeck }) {
             </div>
 
             <h2 id="i-3">
-              <span>{label}のデッキレシピ</span>
+              <span>デッキレシピ</span>
             </h2>
             <div className="gg-recipe-grid" aria-label={`${deck.name}のカード構成（横5×縦4）`}>
               {deck.recipe.flatMap((c) =>
