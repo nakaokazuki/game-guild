@@ -20,12 +20,18 @@
     </header>
 
     <section class="picker" aria-label="デッキとカード選択">
-      <label for="deckSelect">デッキ</label>
-      <select id="deckSelect"></select>
-      <label for="leftCardSelect">左カード（デッキ内ポケモン）</label>
-      <select id="leftCardSelect"></select>
-      <label for="rightCardSelect">右カード（デッキ内ポケモン）</label>
-      <select id="rightCardSelect"></select>
+      <div class="picker-block">
+        <h2 class="picker-title">デッキを選ぶ</h2>
+        <label for="deckSelect">デッキ</label>
+        <select id="deckSelect"></select>
+      </div>
+      <div class="picker-block">
+        <h2 class="picker-title">左右のカード</h2>
+        <label for="leftCardSelect">左カード（デッキ内ポケモン）</label>
+        <select id="leftCardSelect"></select>
+        <label for="rightCardSelect">右カード（デッキ内ポケモン）</label>
+        <select id="rightCardSelect"></select>
+      </div>
     </section>
 
     <section class="preview-wrap" aria-label="プレビュー">
