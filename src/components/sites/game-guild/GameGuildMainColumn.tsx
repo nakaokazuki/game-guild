@@ -111,7 +111,6 @@ export function GameGuildMainColumn() {
           <div className="gg-panel gg-theme">
             <GameGuildArticleHero
               title="ポケポケ攻略｜最強デッキ・ランクマ・パックおすすめ【最新】"
-              thumbnail="/images/decks/sazandora.svg"
               updatedAt="2026-12-05"
             />
 
