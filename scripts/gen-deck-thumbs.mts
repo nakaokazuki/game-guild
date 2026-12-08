@@ -157,17 +157,16 @@ function slashOverlaySvg(topX: number, bottomX: number, half: number) {
 
 function titleOverlaySvg(deckName: string) {
   const label = escapeXml(deckName);
-  // 黒帯の縦いっぱい（長い名前だけわずかに縮小）
+  // 黒帯高さの約2/3。長い名前だけわずかに縮小
+  const baseSize = Math.round(TITLE_BAND * (2 / 3));
   const fontSize =
-    deckName.length >= 16 ? TITLE_BAND - 8 : deckName.length >= 13 ? TITLE_BAND - 4 : TITLE_BAND;
+    deckName.length >= 16 ? baseSize - 4 : deckName.length >= 13 ? baseSize - 2 : baseSize;
   const bandTop = H - TITLE_BAND;
   const textY = bandTop + TITLE_BAND / 2;
-  // Droid Sans Fallback に太字がないため stroke で太く見せる
-  const strokeW = Math.max(1.8, fontSize * 0.055);
   return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
   <defs>
-    <filter id="textShadow" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="0" dy="1" stdDeviation="1.4" flood-color="#000000" flood-opacity="0.7"/>
+    <filter id="textShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-color="#000000" flood-opacity="0.55"/>
     </filter>
   </defs>
   <rect
@@ -184,12 +183,9 @@ function titleOverlaySvg(deckName: string) {
     text-anchor="middle"
     dominant-baseline="central"
     fill="#ffffff"
-    stroke="#ffffff"
-    stroke-width="${strokeW}"
-    paint-order="stroke fill"
     font-family="${FONT_FAMILY}"
     font-size="${fontSize}"
-    font-weight="bold"
+    font-weight="500"
     filter="url(#textShadow)"
   >${label}</text>
 </svg>`);
