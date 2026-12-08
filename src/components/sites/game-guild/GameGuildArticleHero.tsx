@@ -1,6 +1,6 @@
 type GameGuildArticleHeroProps = {
   title: string;
-  thumbnail: string;
+  thumbnail?: string;
   updatedAt?: string;
   author?: string;
   metaLeft?: string;
@@ -35,10 +35,12 @@ export function GameGuildArticleHero({
           <span className="_text">{author}</span>
         </div>
       </div>
-      <div className="gg-article-thumb">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={thumbnail} alt="" loading="eager" />
-      </div>
+      {thumbnail ? (
+        <div className="gg-article-thumb">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={thumbnail} alt="" loading="eager" />
+        </div>
+      ) : null}
     </div>
   );
 }
