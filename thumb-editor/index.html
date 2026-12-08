@@ -15,14 +15,16 @@
     <header class="top">
       <h1>デッキサムネ編集</h1>
       <p class="sub">
-        左右に入れるカードを選び、ドラッグ・ズームで調整してPNG保存
+        デッキを選び、左右に入れるポケモンを選んでPNG保存
       </p>
     </header>
 
-    <section class="picker" aria-label="カード選択">
-      <label for="leftCardSelect">左カード</label>
+    <section class="picker" aria-label="デッキとカード選択">
+      <label for="deckSelect">デッキ</label>
+      <select id="deckSelect"></select>
+      <label for="leftCardSelect">左カード（デッキ内ポケモン）</label>
       <select id="leftCardSelect"></select>
-      <label for="rightCardSelect">右カード</label>
+      <label for="rightCardSelect">右カード（デッキ内ポケモン）</label>
       <select id="rightCardSelect"></select>
     </section>
 
