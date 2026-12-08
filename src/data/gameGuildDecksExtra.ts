@@ -3,7 +3,7 @@ import type { GameGuildDeck } from "./gameGuildDecks";
 type DeckDefinition = Omit<GameGuildDeck, "howToPlay">;
 
 /** Tier表のB/C帯＋変種。現行デッキ記事と同じ構成。 */
-const UPDATED = "2026-12-05";
+const UPDATED = "2026-12-08";
 
 export const gameGuildDecksExtra: DeckDefinition[] = [
   {
