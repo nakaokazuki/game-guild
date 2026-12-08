@@ -1,5 +1,4 @@
 import { gameGuildDecks, type GameGuildDeck } from "@/data/gameGuildDecks";
-import { deckCounterByTargetSlug } from "@/data/gameGuildDeckCounters";
 import { GameGuildArticleHero } from "@/components/sites/game-guild/GameGuildArticleHero";
 
 const TIERS = ["SS", "S", "A", "B", "C"] as const;
@@ -43,52 +42,31 @@ function TierBlock({
           <tbody>
             {rows.map((row) => (
               <tr key={`${tier}-${row.map((d) => d.slug).join("-")}`}>
-                {row.map((deck) => {
-                  const hasCounter = Boolean(
-                    deckCounterByTargetSlug[deck.slug],
-                  );
-                  return (
-                    <td key={deck.slug}>
-                      <div className="gg-tier-deck">
-                        <a
-                          href={`/pokemon-tcg-pocket/decks/${deck.slug}`}
-                          className="gg-tier-deck__media"
-                          aria-label={`${deck.shortName}デッキの評価`}
-                        >
-                          <div style={{ width: "100%" }} className="gg-media">
-                            <div
-                              className="gg-img-wrap gg-thumb"
-                              style={{ paddingBottom: "53%" }}
-                            >
-                              {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img
-                                src={deck.image}
-                                alt={deck.name}
-                                loading="lazy"
-                              />
-                            </div>
-                          </div>
-                        </a>
-                        <div className="gg-tier-deck__actions">
-                          <a
-                            className="gg-tier-deck__btn"
-                            href={`/pokemon-tcg-pocket/decks/${deck.slug}`}
+                {row.map((deck) => (
+                  <td key={deck.slug}>
+                    <div className="gg-tier-deck">
+                      <a
+                        href={`/pokemon-tcg-pocket/decks/${deck.slug}`}
+                        className="gg-tier-deck__media"
+                        aria-label={`${deck.shortName}デッキの評価`}
+                      >
+                        <div style={{ width: "100%" }} className="gg-media">
+                          <div
+                            className="gg-img-wrap gg-thumb"
+                            style={{ paddingBottom: "53%" }}
                           >
-                            デッキ評価
-                          </a>
-                          {hasCounter ? (
-                            <a
-                              className="gg-tier-deck__btn gg-tier-deck__btn--counter"
-                              href={`/pokemon-tcg-pocket/decks/${deck.slug}/counter`}
-                            >
-                              対策デッキ
-                            </a>
-                          ) : null}
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={deck.image}
+                              alt={deck.name}
+                              loading="lazy"
+                            />
+                          </div>
                         </div>
-                      </div>
-                    </td>
-                  );
-                })}
+                      </a>
+                    </div>
+                  </td>
+                ))}
                 {Array.from({ length: 3 - row.length }).map((_, i) => (
                   <td key={`empty-${i}`} />
                 ))}
@@ -125,7 +103,7 @@ export function GameGuildMainColumn() {
                 ポケポケ最強デッキ Tierランキング【最新環境】
               </h3>
               <p>
-                使用率・勝率・対面傾向を踏まえたポケポケ最新環境の最強デッキTierです。「デッキ評価」「対策デッキ」ボタンから各記事へ移動できます。
+                使用率・勝率・対面傾向を踏まえたポケポケ最新環境の最強デッキTierです。サムネイルから各デッキ記事へ移動できます。
               </p>
               {TIERS.map((tier) => (
                 <TierBlock

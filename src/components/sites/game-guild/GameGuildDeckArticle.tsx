@@ -47,15 +47,12 @@ export function GameGuildDeckArticle({ deck }: { deck: GameGuildDeck }) {
   );
   const tocItems = [
     { href: "#i-2", label: `${label}の性能チャート・評価` },
-    { href: "#i-3", label: `${label}のデッキレシピ（カードリスト）` },
+    { href: "#i-3", label: `${label}のデッキレシピ` },
+    { href: "#i", label: `${label}の強み・弱みと対策` },
+    { href: "#key-roles", label: `${label}の主要カード解説` },
+    { href: "#how-to-play", label: `${label}の回し方` },
     ...(substitutes.length > 0
       ? [{ href: "#substitutes", label: `${label}の代用例` }]
-      : []),
-    { href: "#how-to-play", label: `${label}の回し方` },
-    { href: "#key-roles", label: `${label}の主要カード解説` },
-    { href: "#i", label: `${label}の強み・弱みと対策` },
-    ...(hasCounter
-      ? [{ href: `#counter-guide`, label: `${label}の対策デッキ` }]
       : []),
   ] as const;
 
@@ -140,7 +137,7 @@ export function GameGuildDeckArticle({ deck }: { deck: GameGuildDeck }) {
             </div>
 
             <h2 id="i-3">
-              <span>{label}のデッキレシピ（カードリスト）</span>
+              <span>{label}のデッキレシピ</span>
             </h2>
             <div className="gg-recipe-grid" aria-label={`${deck.name}のカード構成（横5×縦4）`}>
               {deck.recipe.flatMap((c) =>
@@ -155,20 +152,56 @@ export function GameGuildDeckArticle({ deck }: { deck: GameGuildDeck }) {
               )}
             </div>
 
-            {substitutes.length > 0 ? (
+            <h2 id="i">
+              <span>{label}の強み・弱みと対策</span>
+            </h2>
+            <h3>強い点（おすすめできる理由）</h3>
+            <ul>
+              {deck.strengths.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
+            <h3>弱い点（対策されやすいポイント）</h3>
+            <ul>
+              {deck.weaknesses.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
+            {hasCounter ? (
               <>
-                <h2 id="substitutes">
-                  <span>{label}の代用例</span>
-                </h2>
+                <h3 id="counter-guide">{label}の対策デッキ</h3>
                 <p>
-                  手持ちが揃っていないときのポケモン代用候補です。役割が近い札で仮組みし、完成を待ちすぎないようにします。
+                  {label}に勝つためのおすすめ構築・崩し方・立ち回りは対策専用記事にまとめました。
                 </p>
-                <GameGuildCardSwapList
-                  swaps={substitutes}
-                  label={`${label}のポケモン代用例`}
-                />
+                <ul className="gg-guide-links">
+                  <li>
+                    <a href={`/pokemon-tcg-pocket/decks/${deck.slug}/counter`}>
+                      {label}の対策デッキを見る
+                    </a>
+                  </li>
+                </ul>
               </>
             ) : null}
+
+            <h2 id="key-roles">
+              <span>{label}の主要カード解説</span>
+            </h2>
+            <div className="gg-key-roles">
+              {deck.keyRoles.map((card) => {
+                const src = getCardImage(card.name);
+                return (
+                  <article key={card.name} className="gg-key-role">
+                    <div className="gg-key-role__media">
+                      <GameGuildCardImage name={card.name} src={src} />
+                    </div>
+                    <div className="gg-key-role__body">
+                      <span className="gg-key-role__tag">{card.role}</span>
+                      <p>{card.body}</p>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
 
             <h2 id="how-to-play">
               <span>{label}の回し方</span>
@@ -210,54 +243,18 @@ export function GameGuildDeckArticle({ deck }: { deck: GameGuildDeck }) {
               ))}
             </ol>
 
-            <h2 id="key-roles">
-              <span>{label}の主要カード解説</span>
-            </h2>
-            <div className="gg-key-roles">
-              {deck.keyRoles.map((card) => {
-                const src = getCardImage(card.name);
-                return (
-                  <article key={card.name} className="gg-key-role">
-                    <div className="gg-key-role__media">
-                      <GameGuildCardImage name={card.name} src={src} />
-                    </div>
-                    <div className="gg-key-role__body">
-                      <span className="gg-key-role__tag">{card.role}</span>
-                      <p>{card.body}</p>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-
-            <h2 id="i">
-              <span>{label}の強み・弱みと対策</span>
-            </h2>
-            <h3>強い点（おすすめできる理由）</h3>
-            <ul>
-              {deck.strengths.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ul>
-            <h3>弱い点（対策されやすいポイント）</h3>
-            <ul>
-              {deck.weaknesses.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ul>
-            {hasCounter ? (
+            {substitutes.length > 0 ? (
               <>
-                <h3 id="counter-guide">{label}の対策デッキ</h3>
+                <h2 id="substitutes">
+                  <span>{label}の代用例</span>
+                </h2>
                 <p>
-                  {label}に勝つためのおすすめ構築・崩し方・立ち回りは対策専用記事にまとめました。
+                  手持ちが揃っていないときのポケモン代用候補です。役割が近い札で仮組みし、完成を待ちすぎないようにします。
                 </p>
-                <ul className="gg-guide-links">
-                  <li>
-                    <a href={`/pokemon-tcg-pocket/decks/${deck.slug}/counter`}>
-                      {label}の対策デッキを見る
-                    </a>
-                  </li>
-                </ul>
+                <GameGuildCardSwapList
+                  swaps={substitutes}
+                  label={`${label}のポケモン代用例`}
+                />
               </>
             ) : null}
           </div>
