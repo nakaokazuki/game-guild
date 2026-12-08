@@ -136,6 +136,23 @@ body {
   color: #fff;
 }
 
+.offset-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.offset-grid input[type="number"] {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #0f1016;
+  color: var(--text);
+  font-size: 1rem;
+  padding: 10px 12px;
+}
+
 .nudge {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

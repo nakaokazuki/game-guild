@@ -30,6 +30,10 @@ const els = {
   fontWeight: document.getElementById("fontWeight"),
   leftZoom: document.getElementById("leftZoom"),
   rightZoom: document.getElementById("rightZoom"),
+  leftOffsetX: /** @type {HTMLInputElement} */ (document.getElementById("leftOffsetX")),
+  leftOffsetY: /** @type {HTMLInputElement} */ (document.getElementById("leftOffsetY")),
+  rightOffsetX: /** @type {HTMLInputElement} */ (document.getElementById("rightOffsetX")),
+  rightOffsetY: /** @type {HTMLInputElement} */ (document.getElementById("rightOffsetY")),
   bandVal: document.getElementById("bandVal"),
   opacityVal: document.getElementById("opacityVal"),
   fontVal: document.getElementById("fontVal"),
@@ -109,6 +113,30 @@ function updateLabels() {
   els.weightVal.textContent = String(els.fontWeight.value);
   els.leftZoomVal.textContent = `${els.leftZoom.value}%`;
   els.rightZoomVal.textContent = `${els.rightZoom.value}%`;
+}
+
+function syncOffsetInputs() {
+  els.leftOffsetX.value = String(Math.round(pose.leftOffsetX));
+  els.leftOffsetY.value = String(Math.round(pose.leftOffsetY));
+  els.rightOffsetX.value = String(Math.round(pose.rightOffsetX));
+  els.rightOffsetY.value = String(Math.round(pose.rightOffsetY));
+}
+
+function readOffsetInput(el, fallback = 0) {
+  const n = Number(el.value);
+  return Number.isFinite(n) ? n : fallback;
+}
+
+function applyOffsetInputs(side) {
+  if (side === "left") {
+    pose.leftOffsetX = readOffsetInput(els.leftOffsetX, pose.leftOffsetX);
+    pose.leftOffsetY = readOffsetInput(els.leftOffsetY, pose.leftOffsetY);
+  } else {
+    pose.rightOffsetX = readOffsetInput(els.rightOffsetX, pose.rightOffsetX);
+    pose.rightOffsetY = readOffsetInput(els.rightOffsetY, pose.rightOffsetY);
+  }
+  syncOffsetInputs();
+  draw();
 }
 
 function loadImage(src) {
@@ -240,6 +268,7 @@ function applyDefaults() {
   pose.leftOffsetY = DEFAULTS.leftOffsetY;
   pose.rightOffsetX = DEFAULTS.rightOffsetX;
   pose.rightOffsetY = DEFAULTS.rightOffsetY;
+  syncOffsetInputs();
   updateLabels();
 }
 
@@ -279,6 +308,7 @@ async function setSideCard(side, id, { resetPose = true } = {}) {
       pose.rightOffsetY = 0;
     }
   }
+  syncOffsetInputs();
   draw();
 }
 
@@ -342,6 +372,7 @@ function moveDrag(evt) {
     pose.rightOffsetX = drag.originX + dx;
     pose.rightOffsetY = drag.originY + dy;
   }
+  syncOffsetInputs();
   draw();
 }
 
@@ -406,6 +437,22 @@ function bind() {
     });
   });
 
+  for (const el of [
+    els.leftOffsetX,
+    els.leftOffsetY,
+    els.rightOffsetX,
+    els.rightOffsetY,
+  ]) {
+    el.addEventListener("input", () => {
+      const side = el.id.startsWith("left") ? "left" : "right";
+      applyOffsetInputs(side);
+    });
+    el.addEventListener("change", () => {
+      const side = el.id.startsWith("left") ? "left" : "right";
+      applyOffsetInputs(side);
+    });
+  }
+
   document.querySelectorAll("[data-nudge]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const raw = btn.getAttribute("data-nudge") || "left:0,0";
@@ -418,6 +465,7 @@ function bind() {
         pose.rightOffsetX += dx;
         pose.rightOffsetY += dy;
       }
+      syncOffsetInputs();
       draw();
     });
   });
