@@ -1,0 +1,224 @@
+[
+  {
+    "slug": "sazandora",
+    "name": "サザンドラデッキ",
+    "shortName": "サザンドラ",
+    "image": "decks/sazandora.webp"
+  },
+  {
+    "slug": "mega-altaria",
+    "name": "メガチルタリスexデッキ",
+    "shortName": "メガチルタリスex",
+    "image": "decks/mega-altaria.webp"
+  },
+  {
+    "slug": "darkrai-smega",
+    "name": "ダークライデッキ",
+    "shortName": "ダークライ",
+    "image": "decks/darkrai-smega.webp"
+  },
+  {
+    "slug": "hoopa-ex",
+    "name": "フーパexデッキ",
+    "shortName": "フーパex",
+    "image": "decks/hoopa-ex.webp"
+  },
+  {
+    "slug": "entei-ex",
+    "name": "エンテイexデッキ",
+    "shortName": "エンテイex",
+    "image": "decks/entei-ex.webp"
+  },
+  {
+    "slug": "vespiquen-ex",
+    "name": "ビークインexデッキ",
+    "shortName": "ビークインex",
+    "image": "decks/vespiquen-ex.webp"
+  },
+  {
+    "slug": "dedenne-ex",
+    "name": "デデンネexデッキ",
+    "shortName": "デデンネex",
+    "image": "decks/dedenne-ex.webp"
+  },
+  {
+    "slug": "baxcalibur-suicune",
+    "name": "セグレイブ&スイクンexデッキ",
+    "shortName": "セグ&スイクン",
+    "image": "decks/baxcalibur-suicune.webp"
+  },
+  {
+    "slug": "magnezone-guren",
+    "name": "ジバコイルデッキ",
+    "shortName": "ジバコイル",
+    "image": "decks/magnezone-guren.webp"
+  },
+  {
+    "slug": "mega-charizard-y",
+    "name": "メガリザードンYexデッキ",
+    "shortName": "メガリザードンY",
+    "image": "decks/mega-charizard-y.webp"
+  },
+  {
+    "slug": "miraidon-ex",
+    "name": "ミライドンexデッキ",
+    "shortName": "ミライドンex",
+    "image": "decks/miraidon-ex.webp"
+  },
+  {
+    "slug": "mega-mewtwo-x",
+    "name": "メガミュウツーXexデッキ",
+    "shortName": "メガミュウツーX",
+    "image": "decks/mega-mewtwo-x.webp"
+  },
+  {
+    "slug": "mega-sceptile",
+    "name": "メガジュカインexデッキ",
+    "shortName": "メガジュカイン",
+    "image": "decks/mega-sceptile.webp"
+  },
+  {
+    "slug": "milotic-ex",
+    "name": "ミロカロスexデッキ",
+    "shortName": "ミロカロスex",
+    "image": "decks/milotic-ex.webp"
+  },
+  {
+    "slug": "greninja",
+    "name": "ゲッコウガデッキ",
+    "shortName": "ゲッコウガ",
+    "image": "decks/greninja.webp"
+  },
+  {
+    "slug": "mega-rayquaza",
+    "name": "メガレックウザexデッキ",
+    "shortName": "メガレックウザ",
+    "image": "decks/mega-rayquaza.webp"
+  },
+  {
+    "slug": "kanna",
+    "name": "カンナデッキ",
+    "shortName": "カンナ",
+    "image": "decks/kanna.webp"
+  },
+  {
+    "slug": "umbreon",
+    "name": "ブラッキーデッキ",
+    "shortName": "ブラッキー",
+    "image": "decks/umbreon.webp"
+  },
+  {
+    "slug": "mega-raichu",
+    "name": "メガライボルトexデッキ",
+    "shortName": "メガライボルト",
+    "image": "decks/mega-raichu.webp"
+  },
+  {
+    "slug": "mega-lucario",
+    "name": "メガルカリオexデッキ",
+    "shortName": "メガルカリオ",
+    "image": "decks/mega-lucario.webp"
+  },
+  {
+    "slug": "giratina-df",
+    "name": "ギラティナexデッキ(DF)",
+    "shortName": "ギラティナDF",
+    "image": "decks/giratina-df.webp"
+  },
+  {
+    "slug": "mega-diancie",
+    "name": "メガディアンシーexデッキ",
+    "shortName": "メガディアンシー",
+    "image": "decks/mega-diancie.webp"
+  },
+  {
+    "slug": "mega-charizard-x",
+    "name": "メガリザードンXexデッキ",
+    "shortName": "メガリザードンX",
+    "image": "decks/mega-charizard-x.webp"
+  },
+  {
+    "slug": "charizard-genetic",
+    "name": "リザードンexデッキ(最強の遺伝子)",
+    "shortName": "リザードン遺伝子",
+    "image": "decks/charizard-genetic.webp"
+  },
+  {
+    "slug": "pikachu-df",
+    "name": "ピカチュウexデッキ(DF)",
+    "shortName": "ピカチュウDF",
+    "image": "decks/pikachu-df.webp"
+  },
+  {
+    "slug": "mega-greninja",
+    "name": "メガゲッコウガexデッキ",
+    "shortName": "メガゲッコウガ",
+    "image": "decks/mega-greninja.webp"
+  },
+  {
+    "slug": "mega-tyranitar",
+    "name": "メガバンギラスexデッキ",
+    "shortName": "メガバンギラス",
+    "image": "decks/mega-tyranitar.webp"
+  },
+  {
+    "slug": "ho-oh",
+    "name": "ホウオウexデッキ",
+    "shortName": "ホウオウex",
+    "image": "decks/ho-oh.webp"
+  },
+  {
+    "slug": "mega-skarmory",
+    "name": "メガエアームドexデッキ",
+    "shortName": "メガエアームド",
+    "image": "decks/mega-skarmory.webp"
+  },
+  {
+    "slug": "giratina-sh",
+    "name": "ギラティナexデッキ(SH)",
+    "shortName": "ギラティナSH",
+    "image": "decks/giratina-sh.webp"
+  },
+  {
+    "slug": "bao-jian",
+    "name": "パオジアンexデッキ",
+    "shortName": "パオジアンex",
+    "image": "decks/bao-jian.webp"
+  },
+  {
+    "slug": "mega-sharpedo",
+    "name": "メガサメハダーexデッキ",
+    "shortName": "メガサメハダー",
+    "image": "decks/mega-sharpedo.webp"
+  },
+  {
+    "slug": "mega-blaziken",
+    "name": "メガバシャーモexデッキ",
+    "shortName": "メガバシャーモ",
+    "image": "decks/mega-blaziken.webp"
+  },
+  {
+    "slug": "magnezone-ex",
+    "name": "ジバコイルexデッキ",
+    "shortName": "ジバコイルex",
+    "image": "decks/magnezone-ex.webp"
+  },
+  {
+    "slug": "mimikyu",
+    "name": "ミミッキュexデッキ",
+    "shortName": "ミミッキュex",
+    "image": "decks/mimikyu.webp"
+  },
+  {
+    "slug": "rabbit-jump",
+    "name": "ラビットジャンプデッキ",
+    "shortName": "ラビットジャンプ",
+    "image": "decks/rabbit-jump.webp"
+  },
+  {
+    "slug": "sazandora-otoshidori",
+    "name": "サザンドラ＆オトシドリデッキ",
+    "shortName": "サザンドラ＆オトシドリ",
+    "image": "decks/sazandora-otoshidori.webp"
+  }
+]
