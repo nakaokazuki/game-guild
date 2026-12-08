@@ -14,7 +14,7 @@ export default function AboutPage() {
       <GameGuildLegalArticle
         title="運営者情報"
         updatedAt="2026-12-05"
-        thumbnail="/images/decks/mega-altaria.svg"
+        thumbnail="/images/decks/mega-altaria.webp"
         lead="本ページは、Game Guild（ポケポケ攻略）の運営に関する情報を公開するものです。"
         sections={[
           {

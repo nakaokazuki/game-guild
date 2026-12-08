@@ -35,7 +35,7 @@ export function GameGuildArticlesIndex() {
       <div className="gg-panel gg-theme">
         <GameGuildArticleHero
           title="ポケポケ攻略 記事一覧"
-          thumbnail="/images/decks/sazandora.svg"
+          thumbnail="/images/decks/sazandora.webp"
           metaLeft={`全${articles.length}件`}
         />
 
