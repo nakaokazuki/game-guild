@@ -57,7 +57,8 @@ export const cardImageByName: Record<string, string> = {
   ゾロアークex: `${CARD_BASE}/b3_106.webp`,
   タッツー: `${CARD_BASE}/a1_070.webp`,
   タマンタ: `${CARD_BASE}/a4a_023.webp`,
-  ダークライ: `${CARD_BASE}/a2_109.webp`,
+  /** 特性「ナイトメア」（B2b / シャイニングメガ系）。A2のダークホール版ではない */
+  ダークライ: `${CARD_BASE}/b2b_040.webp`,
   ダークライex: `${CARD_BASE}/a2_110.webp`,
   チルット: `${CARD_BASE}/a4a_064.webp`,
   ツボツボex: `${CARD_BASE}/a4_021.webp`,

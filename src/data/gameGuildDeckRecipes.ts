@@ -27,7 +27,7 @@ export const hybridRecipesBySlug: Record<string, DeckCard[]> = {
   "mega-altaria": [
     { name: "チルット", count: 2 },
     { name: "メガチルタリスex", count: 2 },
-    { name: "ダークライ", count: 1, note: "ねむり追撃" },
+    { name: "ダークライ", count: 1, note: "特性ナイトメア" },
     { name: "ププリン", count: 1 },
     { name: "リーシャン", count: 1 },
     { name: "ルチア", count: 2 },
@@ -43,7 +43,7 @@ export const hybridRecipesBySlug: Record<string, DeckCard[]> = {
 
   // GWのチルタリス相方案＋Game8眠り軸のドロー配分を混合（純ププリン型から寄せる）
   "darkrai-smega": [
-    { name: "ダークライ", count: 2 },
+    { name: "ダークライ", count: 2, note: "特性ナイトメア" },
     { name: "ププリン", count: 2 },
     { name: "チルット", count: 1 },
     { name: "メガチルタリスex", count: 1 },
