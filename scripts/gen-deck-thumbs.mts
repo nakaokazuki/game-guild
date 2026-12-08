@@ -16,15 +16,36 @@ const sharp = (sharpMod.default ?? sharpMod) as typeof import("sharp");
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 const OUT_DIR = path.join(root, "public/images/decks");
+const FONT_FILE = path.join(
+  __dirname,
+  "assets/fonts/NotoSansJP-Variable.ttf",
+);
 const W = 640;
 const H = 360;
 /** デッキ名帯の高さ（以前92の約2/3） */
 const TITLE_BAND = 61;
-const FONT_FAMILY = "Droid Sans Fallback";
+/** 読みやすい日本語ゴシック（同梱 Noto Sans JP） */
+const FONT_FAMILY = "Noto Sans JP";
 /** 白い／の太さ */
 const SLASH_WIDTH = 14;
 /** 「／」の傾き（上端・下端の中心からのオフセット） */
 const SLASH_SKEW = 78;
+
+/** sharp/librsvg が解決できるよう同梱フォントをユーザーフォントに登録 */
+function ensureTitleFont() {
+  if (!fs.existsSync(FONT_FILE)) {
+    throw new Error(`Title font missing: ${FONT_FILE}`);
+  }
+  const destDir = path.join(
+    process.env.HOME ?? "/tmp",
+    ".local/share/fonts",
+  );
+  const dest = path.join(destDir, "NotoSansJP-Variable.ttf");
+  fs.mkdirSync(destDir, { recursive: true });
+  if (!fs.existsSync(dest) || fs.statSync(dest).size !== fs.statSync(FONT_FILE).size) {
+    fs.copyFileSync(FONT_FILE, dest);
+  }
+}
 
 const NON_POKEMON =
   /博士|ハルカ|アカギ|リーリエ|レッドカード|レッド|ナツメ|ルチア|グズマ|ヒカリ|コルニ|ミクリ|シルバー|イツキ|マーズ|モノマネ|ジャグラー|グリーンの|カンナ$|ポケモンセンター|ふしぎなアメ|モンスターボール|当たりつき|大きなマント|ゴツゴツ|スピーダー|フィールド|むしよけ|トレーニング|いにしえ|あまく|にじいろ|ふしぎな広場|ハイキング|でんきだま|しんかの|いんちき|まもりの|リーフマント|フレイム|エレキ|小さなふうせん/;
@@ -183,9 +204,9 @@ function titleOverlaySvg(deckName: string) {
     text-anchor="middle"
     dominant-baseline="central"
     fill="#ffffff"
-    font-family="${FONT_FAMILY}"
+    font-family="${FONT_FAMILY}, WenQuanYi Micro Hei, sans-serif"
     font-size="${fontSize}"
-    font-weight="500"
+    font-weight="600"
     filter="url(#textShadow)"
   >${label}</text>
 </svg>`);
@@ -319,8 +340,10 @@ async function renderDeck(deck: (typeof gameGuildDecks)[number]) {
 }
 
 async function main() {
+  ensureTitleFont();
   fs.mkdirSync(OUT_DIR, { recursive: true });
   console.log(`decks: ${gameGuildDecks.length}`);
+  console.log(`title font: ${FONT_FAMILY} (${path.relative(root, FONT_FILE)})`);
   for (const deck of gameGuildDecks) {
     const { outPath, names } = await renderDeck(deck);
     console.log(
