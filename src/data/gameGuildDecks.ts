@@ -63,7 +63,7 @@ const gameGuildDecksBase: DeckDefinition[] = [
     shortName: "サザンドラ",
     tier: "SS",
     energy: "悪",
-    image: "/images/decks/sazandora.svg",
+    image: "/images/decks/sazandora.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のサザンドラデッキ攻略。レシピ・評価・対策と立ち位置の要点。特性で悪エネルギーを自己加速し、非exながら130打点を連打する現行環境の基準点。メガアブソルexで終盤を締め、モノマネ＋アカギ厚めの安定寄せ構築。",
@@ -134,7 +134,7 @@ const gameGuildDecksBase: DeckDefinition[] = [
     shortName: "メガチルタリスex",
     tier: "SS",
     energy: "超",
-    image: "/images/decks/mega-altaria.svg",
+    image: "/images/decks/mega-altaria.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のメガチルタリスデッキ攻略。レシピ・評価・対策と立ち位置の要点。ベンチ3体条件で2エネ130打点。ププリン＆ダークライの序盤ねむりとリーシャンロックを混ぜた複合構築。",
@@ -206,7 +206,7 @@ const gameGuildDecksBase: DeckDefinition[] = [
     shortName: "ダークライ",
     tier: "SS",
     energy: "悪",
-    image: "/images/decks/darkrai-smega.svg",
+    image: "/images/decks/darkrai-smega.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のダークライデッキ攻略。レシピ・評価・対策と立ち位置の要点。ププリンのねむりとダークライの追加圧に、チルット＆メガチルタリスで締めを足した複合型。ねむり無効が増えると急落しやすい。",
@@ -279,7 +279,7 @@ const gameGuildDecksBase: DeckDefinition[] = [
     shortName: "フーパex",
     tier: "SS",
     energy: "悪",
-    image: "/images/decks/hoopa-ex.svg",
+    image: "/images/decks/hoopa-ex.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のフーパexデッキ攻略。レシピ・評価・対策と立ち位置の要点。フーパexのバトル場30＋ベンチ20とダークライexの追加圧で削り、アカギといんちきバリで点数化する対面デッキ。メガアブソルexで手札を崩す。",
@@ -351,7 +351,7 @@ const gameGuildDecksBase: DeckDefinition[] = [
     shortName: "エンテイex",
     tier: "S",
     energy: "炎",
-    image: "/images/decks/entei-ex.svg",
+    image: "/images/decks/entei-ex.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のエンテイexデッキ攻略。レシピ・評価・対策と立ち位置の要点。エンテイexの高速起動で点数を稼ぎ、メガリザードンYexで締める炎アグロ。準備時間をエンテイが稼ぐ二段構えが主流。",
@@ -424,7 +424,7 @@ const gameGuildDecksBase: DeckDefinition[] = [
     shortName: "ビークインex",
     tier: "S",
     energy: "草",
-    image: "/images/decks/vespiquen-ex.svg",
+    image: "/images/decks/vespiquen-ex.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のビークインexデッキ攻略。レシピ・評価・対策と立ち位置の要点。ツボツボexを壁にビークインexを育成し、疲弊した草たねをトラッシュして140打点を連打する。勝率の高い狙撃メタ回答枠。",
@@ -494,7 +494,7 @@ const gameGuildDecksBase: DeckDefinition[] = [
     shortName: "デデンネex",
     tier: "S",
     energy: "雷",
-    image: "/images/decks/dedenne-ex.svg",
+    image: "/images/decks/dedenne-ex.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のデデンネexデッキ攻略。レシピ・評価・対策と立ち位置の要点。場のどうぐ枚数で打点が伸びるデデンネexを軸に、イエッサンexで回復しながら押し切る。使用率は中位だが勝率は高い。",
@@ -564,7 +564,7 @@ const gameGuildDecksBase: DeckDefinition[] = [
     shortName: "セグ&スイクン",
     tier: "S",
     energy: "水",
-    image: "/images/decks/baxcalibur-suicune.svg",
+    image: "/images/decks/baxcalibur-suicune.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のセグ&スイクンデッキ攻略。レシピ・評価・対策と立ち位置の要点。セグレイブをエンジンにスイクンexで締める水デッキ。大会シェアが直近上昇しており、役割分担が明確なのが強み。",
@@ -635,7 +635,7 @@ const gameGuildDecksBase: DeckDefinition[] = [
     shortName: "ジバコイル",
     tier: "S",
     energy: "鋼",
-    image: "/images/decks/magnezone-guren.svg",
+    image: "/images/decks/magnezone-guren.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のジバコイルデッキ攻略。レシピ・評価・対策と立ち位置の要点。ジバコイルの高耐久と打点で詰ませる鋼デッキ。ミライドンex同梱で加速と追加圧を足す型が安定。大ダメージ特化ではない。",
@@ -707,7 +707,7 @@ const gameGuildDecksBase: DeckDefinition[] = [
     shortName: "メガリザードンY",
     tier: "S",
     energy: "炎",
-    image: "/images/decks/mega-charizard-y.svg",
+    image: "/images/decks/mega-charizard-y.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のメガリザードンYデッキ攻略。レシピ・評価・対策と立ち位置の要点。メガリザードンYexを軸にエンテイexで準備時間を稼ぐ炎デッキ。大会シェア首位級で、ハイブリッド運用が現環境の正解に近い。",
@@ -779,7 +779,7 @@ const gameGuildDecksBase: DeckDefinition[] = [
     shortName: "ミライドンex",
     tier: "A",
     energy: "雷",
-    image: "/images/decks/miraidon-ex.svg",
+    image: "/images/decks/miraidon-ex.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のミライドンexデッキ攻略。レシピ・評価・対策と立ち位置の要点。ミライドンexの加速と打点で押し切る雷デッキ。勝率は良いが使用者減でTierが揺れやすい。ゼラオラ同梱が基本。",
@@ -852,7 +852,7 @@ const gameGuildDecksBase: DeckDefinition[] = [
     shortName: "メガミュウツーX",
     tier: "A",
     energy: "闘",
-    image: "/images/decks/mega-mewtwo-x.svg",
+    image: "/images/decks/mega-mewtwo-x.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のメガミュウツーXデッキ攻略。レシピ・評価・対策と立ち位置の要点。メガミュウツーXexを軸にメレシーでサポートする闘デッキ。型が固まりきる前の段階で、悪・鋼受けを意識した立ち回りが重要。",
@@ -923,7 +923,7 @@ const gameGuildDecksBase: DeckDefinition[] = [
     shortName: "メガジュカイン",
     tier: "A",
     energy: "草",
-    image: "/images/decks/mega-sceptile.svg",
+    image: "/images/decks/mega-sceptile.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のメガジュカインデッキ攻略。レシピ・評価・対策と立ち位置の要点。メガジュカインexの高打点で押し切る草デッキ。対水特効枠として機能し、エンテイ増加局面では採用を控えるローテ運用向き。",
@@ -995,7 +995,7 @@ const gameGuildDecksBase: DeckDefinition[] = [
     shortName: "ミロカロスex",
     tier: "A",
     energy: "水",
-    image: "/images/decks/milotic-ex.svg",
+    image: "/images/decks/milotic-ex.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のミロカロスexデッキ攻略。レシピ・評価・対策と立ち位置の要点。ミロカロスexを軸にした水デッキ。エンテイメタの裏として需要が増えやすく、単体性能だけでなくメタゲーム上のカウンター枠として機能する。",
@@ -1067,7 +1067,7 @@ const gameGuildDecksBase: DeckDefinition[] = [
     shortName: "ゲッコウガ",
     tier: "A",
     energy: "水",
-    image: "/images/decks/greninja.svg",
+    image: "/images/decks/greninja.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のゲッコウガデッキ攻略。レシピ・評価・対策と立ち位置の要点。特性による継続削りとアカギ連携が強みの穴場デッキ。使用者は少ないが勝率が高く、認知ギャップを突ける。",
@@ -1138,7 +1138,7 @@ const gameGuildDecksBase: DeckDefinition[] = [
     shortName: "メガレックウザ",
     tier: "A",
     energy: "無色",
-    image: "/images/decks/mega-rayquaza.svg",
+    image: "/images/decks/mega-rayquaza.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のメガレックウザデッキ攻略。レシピ・評価・対策と立ち位置の要点。メガレックウザexを軸にしたデッキ。Tier下降は弱体化というより過大評価の是正で、メタが開いたときの単発枠として扱うのが合理的。",

@@ -17,7 +17,7 @@ export default function ContactPage() {
         <div className="gg-panel gg-theme">
           <GameGuildArticleHero
             title="お問い合わせ"
-            thumbnail="/images/decks/entei-ex.svg"
+            thumbnail="/images/decks/entei-ex.webp"
             updatedAt="2026-12-05"
             author="Game Guild"
           />

@@ -94,7 +94,7 @@ export const gameGuildGuides: GuideArticle[] = [
     description:
       "ポケポケで負けやすいポイント5選。メガex・ex・非exのポイント計算ズレ、早出し、不利交換、ベンチ入れ替え、ベンチ晒しを解説。",
     updatedAt: "2026-12-06",
-    thumbnail: "/images/decks/mega-altaria.svg",
+    thumbnail: "/images/decks/mega-altaria.webp",
     lead:
       "構築や事故率を直しても勝率が戻らないときは、試合中のポイント管理を見直します。倒されてよい相手・残してはいけない相手を先に決めておくと、終盤の無理打ちが減ります。",
     toc: [
@@ -204,7 +204,7 @@ export const gameGuildGuides: GuideArticle[] = [
     description:
       "ポケポケのランクマッチで勝てないときは、強いデッキ・負けやすいポイント・事故率の見直しに加え、カード不足でも勝つ方法と使用率の高いデッキへの対策を解説。",
     updatedAt: "2026-12-06",
-    thumbnail: "/images/decks/sazandora.svg",
+    thumbnail: "/images/decks/sazandora.webp",
     toc: [
       { href: "#check", label: "最初にやること" },
       { href: "#strong-deck", label: "強いデッキを使う" },
@@ -343,21 +343,21 @@ export const gameGuildGuides: GuideArticle[] = [
               name: "メガチルタリスex",
               tier: "SS",
               href: "/pokemon-tcg-pocket/decks/mega-altaria/counter",
-              image: "/images/decks/mega-altaria.svg",
+              image: "/images/decks/mega-altaria.webp",
             },
             {
               rank: 2,
               name: "フーパex",
               tier: "SS",
               href: "/pokemon-tcg-pocket/decks/hoopa-ex/counter",
-              image: "/images/decks/hoopa-ex.svg",
+              image: "/images/decks/hoopa-ex.webp",
             },
             {
               rank: 3,
               name: "サザンドラ",
               tier: "SS",
               href: "/pokemon-tcg-pocket/decks/sazandora/counter",
-              image: "/images/decks/sazandora.svg",
+              image: "/images/decks/sazandora.webp",
             },
           ],
         },

@@ -13,7 +13,7 @@ export const gameGuildDecksExtra: DeckDefinition[] = [
     shortName: "カンナ",
     tier: "B",
     energy: "水",
-    image: "/images/decks/kanna.svg",
+    image: "/images/decks/kanna.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のカンナデッキ攻略。レシピ・評価・対策と立ち位置の要点。カンナでパルシェン／ラプラスの全体ダメージを強化し、ベンチ狙撃から一気にポイントを取る構築。",
@@ -84,7 +84,7 @@ export const gameGuildDecksExtra: DeckDefinition[] = [
     shortName: "ブラッキー",
     tier: "B",
     energy: "悪",
-    image: "/images/decks/umbreon.svg",
+    image: "/images/decks/umbreon.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のブラッキーデッキ攻略。レシピ・評価・対策と立ち位置の要点。イーブイから最速進化し、たね相手への速攻と干渉でペースを握る構築。",
@@ -157,7 +157,7 @@ export const gameGuildDecksExtra: DeckDefinition[] = [
     shortName: "メガライボルト",
     tier: "B",
     energy: "雷",
-    image: "/images/decks/mega-raichu.svg",
+    image: "/images/decks/mega-raichu.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のメガライボルトexデッキ攻略。レシピ・評価・対策と立ち位置の要点。序盤にポイントを稼ぎ、取得ポイント連動の打点で押し切る雷速攻。",
@@ -230,7 +230,7 @@ export const gameGuildDecksExtra: DeckDefinition[] = [
     shortName: "メガルカリオ",
     tier: "B",
     energy: "闘",
-    image: "/images/decks/mega-lucario.svg",
+    image: "/images/decks/mega-lucario.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のメガルカリオexデッキ攻略。レシピ・評価・対策と立ち位置の要点。低エネで動き、コルニやいにしえの闘技場でex対面の火力を伸ばす闘速攻。",
@@ -302,7 +302,7 @@ export const gameGuildDecksExtra: DeckDefinition[] = [
     shortName: "ギラティナDF",
     tier: "B",
     energy: "ドラゴン",
-    image: "/images/decks/giratina-df.svg",
+    image: "/images/decks/giratina-df.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のギラティナex(DF)デッキ攻略。レシピ・評価・対策と立ち位置の要点。ハクリュー加速とにじいろの洞窟で高火力を連打する安定寄り構築。",
@@ -374,7 +374,7 @@ export const gameGuildDecksExtra: DeckDefinition[] = [
     shortName: "メガディアンシー",
     tier: "B",
     energy: "超",
-    image: "/images/decks/mega-diancie.svg",
+    image: "/images/decks/mega-diancie.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のメガディアンシーexデッキ攻略。レシピ・評価・対策と立ち位置の要点。サーナイト等で超エネを貯め、青天井の打点でフィニッシュする準備型。",
@@ -445,7 +445,7 @@ export const gameGuildDecksExtra: DeckDefinition[] = [
     shortName: "メガリザードンX",
     tier: "B",
     energy: "炎",
-    image: "/images/decks/mega-charizard-x.svg",
+    image: "/images/decks/mega-charizard-x.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のメガリザードンXexデッキ攻略。レシピ・評価・対策と立ち位置の要点。エンテイexで手札を揃え、殴り合いに強いメガXで押し切る炎構築。",
@@ -516,7 +516,7 @@ export const gameGuildDecksExtra: DeckDefinition[] = [
     shortName: "リザードン遺伝子",
     tier: "B",
     energy: "炎",
-    image: "/images/decks/charizard-genetic.svg",
+    image: "/images/decks/charizard-genetic.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のリザードンex（最強の遺伝子）デッキ攻略。レシピ・評価・対策と立ち位置の要点。ファイヤーex加速から200打点で逆転を狙う高火力構築。",
@@ -587,7 +587,7 @@ export const gameGuildDecksExtra: DeckDefinition[] = [
     shortName: "ピカチュウDF",
     tier: "B",
     energy: "雷",
-    image: "/images/decks/pikachu-df.svg",
+    image: "/images/decks/pikachu-df.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のピカチュウex(DF)デッキ攻略。レシピ・評価・対策と立ち位置の要点。パーモット加速とでんきだまを活かし、下ワザ連打で押し切る雷速攻。",
@@ -658,7 +658,7 @@ export const gameGuildDecksExtra: DeckDefinition[] = [
     shortName: "メガゲッコウガ",
     tier: "C",
     energy: "水",
-    image: "/images/decks/mega-greninja.svg",
+    image: "/images/decks/mega-greninja.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のメガゲッコウガexデッキ攻略。レシピ・評価・対策と立ち位置の要点。ゲコガシラ展開とゲッコウガ狙撃で1体を確実に仕留める水構築。",
@@ -729,7 +729,7 @@ export const gameGuildDecksExtra: DeckDefinition[] = [
     shortName: "メガバンギラス",
     tier: "C",
     energy: "悪",
-    image: "/images/decks/mega-tyranitar.svg",
+    image: "/images/decks/mega-tyranitar.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のメガバンギラスexデッキ攻略。レシピ・評価・対策と立ち位置の要点。サナギラス加速から単騎で押し切る高火力悪構築。",
@@ -799,7 +799,7 @@ export const gameGuildDecksExtra: DeckDefinition[] = [
     shortName: "ホウオウex",
     tier: "C",
     energy: "炎",
-    image: "/images/decks/ho-oh.svg",
+    image: "/images/decks/ho-oh.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のホウオウexデッキ攻略。レシピ・評価・対策と立ち位置の要点。ホウオウexのエネ加速とジャグラーで高耐久・高火力を育てる準備型。",
@@ -872,7 +872,7 @@ export const gameGuildDecksExtra: DeckDefinition[] = [
     shortName: "メガエアームド",
     tier: "C",
     energy: "鋼",
-    image: "/images/decks/mega-skarmory.svg",
+    image: "/images/decks/mega-skarmory.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のメガエアームドexデッキ攻略。レシピ・評価・対策と立ち位置の要点。軽減とタマンタ加速で粘り、上振れ打点で勝ちを拾う鋼構築。",
@@ -943,7 +943,7 @@ export const gameGuildDecksExtra: DeckDefinition[] = [
     shortName: "ギラティナSH",
     tier: "C",
     energy: "超",
-    image: "/images/decks/giratina-sh.svg",
+    image: "/images/decks/giratina-sh.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のギラティナex(SH)デッキ攻略。レシピ・評価・対策と立ち位置の要点。特性加速とダークライex並行育成で130連打を狙う長期戦型。",
@@ -1014,7 +1014,7 @@ export const gameGuildDecksExtra: DeckDefinition[] = [
     shortName: "パオジアンex",
     tier: "C",
     energy: "水",
-    image: "/images/decks/bao-jian.svg",
+    image: "/images/decks/bao-jian.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のパオジアンexデッキ攻略。レシピ・評価・対策と立ち位置の要点。セグレイブ加速とスイクンex圧からベンチ狙撃で取り切る水構築。",
@@ -1085,7 +1085,7 @@ export const gameGuildDecksExtra: DeckDefinition[] = [
     shortName: "メガサメハダー",
     tier: "C",
     energy: "水",
-    image: "/images/decks/mega-sharpedo.svg",
+    image: "/images/decks/mega-sharpedo.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のメガサメハダーexデッキ攻略。レシピ・評価・対策と立ち位置の要点。ミクリ最速育成で安定速攻しつつ後続を育てる水構築。",
@@ -1157,7 +1157,7 @@ export const gameGuildDecksExtra: DeckDefinition[] = [
     shortName: "メガバシャーモ",
     tier: "C",
     energy: "炎",
-    image: "/images/decks/mega-blaziken.svg",
+    image: "/images/decks/mega-blaziken.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のメガバシャーモexデッキ攻略。レシピ・評価・対策と立ち位置の要点。ドロー補助で早期成立させ、回復込みで押し切る炎フィニッシャー構築。",
@@ -1228,7 +1228,7 @@ export const gameGuildDecksExtra: DeckDefinition[] = [
     shortName: "ジバコイルex",
     tier: "C",
     energy: "雷",
-    image: "/images/decks/magnezone-ex.svg",
+    image: "/images/decks/magnezone-ex.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のジバコイルexデッキ攻略。レシピ・評価・対策と立ち位置の要点。レアコイル加速とゼラオラ／オドリドリのサブで器用に取り切る雷構築。",
@@ -1299,7 +1299,7 @@ export const gameGuildDecksExtra: DeckDefinition[] = [
     shortName: "ミミッキュex",
     tier: "C",
     energy: "超",
-    image: "/images/decks/mimikyu.svg",
+    image: "/images/decks/mimikyu.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のミミッキュexデッキ攻略。レシピ・評価・対策と立ち位置の要点。ばけのかわとふしぎな広場で時間を稼ぎ、ギラティナ／ゲッコウガで取り切る壁受け。",
@@ -1371,7 +1371,7 @@ export const gameGuildDecksExtra: DeckDefinition[] = [
     shortName: "ラビットジャンプ",
     tier: "C",
     energy: "無色",
-    image: "/images/decks/rabbit-jump.svg",
+    image: "/images/decks/rabbit-jump.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のラビットジャンプデッキ攻略。レシピ・評価・対策と立ち位置の要点。ラビフットを並べてラビットジャンプを強化し、速攻で取り切る高火力展開。",
@@ -1442,7 +1442,7 @@ export const gameGuildDecksExtra: DeckDefinition[] = [
     shortName: "サザンドラ＆オトシドリ",
     tier: "S",
     energy: "悪",
-    image: "/images/decks/sazandora-otoshidori.svg",
+    image: "/images/decks/sazandora-otoshidori.webp",
     updatedAt: UPDATED,
     summary:
       "ポケポケ最新環境のサザンドラ＆オトシドリ構築。レシピ・評価・対策と立ち位置の要点。メガアブソルexの手札干渉とオトシドリの逃げ支援でサザンドラ連打を安定させる変種。",

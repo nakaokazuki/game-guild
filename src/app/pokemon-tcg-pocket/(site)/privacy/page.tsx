@@ -14,7 +14,7 @@ export default function PrivacyPage() {
       <GameGuildLegalArticle
         title="プライバシーポリシー"
         updatedAt="2026-12-05"
-        thumbnail="/images/decks/hoopa-ex.svg"
+        thumbnail="/images/decks/hoopa-ex.webp"
         lead="Game Guild（以下「当サイト」）は、ユーザーのプライバシーを尊重し、取得する情報の取り扱いについて以下のとおり定めます。"
         sections={[
           {
