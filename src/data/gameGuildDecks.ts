@@ -1,5 +1,9 @@
 import { gameGuildDecksExtra } from "./gameGuildDecksExtra";
 import { howToPlayBySlug } from "./gameGuildDeckHowTo";
+import {
+  assertHybridRecipesComplete,
+  hybridRecipesBySlug,
+} from "./gameGuildDeckRecipes";
 
 export type DeckCard = { name: string; count: number; note?: string };
 
@@ -49,7 +53,7 @@ export type GameGuildDeck = {
 
 type DeckDefinition = Omit<GameGuildDeck, "howToPlay">;
 
-const UPDATED = "2026-12-05";
+const UPDATED = "2026-12-08";
 
 const gameGuildDecksBase: DeckDefinition[] = [
   {
@@ -62,7 +66,7 @@ const gameGuildDecksBase: DeckDefinition[] = [
     image: "/images/decks/sazandora.svg",
     updatedAt: UPDATED,
     summary:
-      "ポケポケ最新環境のサザンドラデッキ攻略。レシピ・評価・対策と立ち位置の要点。特性で悪エネルギーを自己加速し、非exながら130打点を連打する現行環境の基準点。ブラッキー同梱型が主流で、自傷管理と2体目準備が勝敗を分ける。",
+      "ポケポケ最新環境のサザンドラデッキ攻略。レシピ・評価・対策と立ち位置の要点。特性で悪エネルギーを自己加速し、非exながら130打点を連打する現行環境の基準点。メガアブソルexで終盤を締め、モノマネ＋アカギ厚めの安定寄せ構築。",
     scores: {
       immediacy: 9,
       stability: 8,
@@ -73,19 +77,17 @@ const gameGuildDecksBase: DeckDefinition[] = [
     recipe: [
       { name: "モノズ", count: 2 },
       { name: "サザンドラ", count: 2 },
-      { name: "イーブイ", count: 1 },
-      { name: "ブラッキー", count: 1, note: "たね処理・繋ぎ" },
+      { name: "メガアブソルex", count: 1 },
       { name: "ふしぎなアメ", count: 2 },
       { name: "モンスターボール", count: 2 },
       { name: "博士の研究", count: 2 },
-      { name: "当たりつきアイス", count: 1, note: "自傷30の帳消し" },
-      { name: "ナツメ", count: 1 },
-      { name: "アカギ", count: 1 },
-      { name: "レッド", count: 1 },
-      { name: "リーリエ", count: 1 },
+      { name: "モノマネむすめ", count: 2 },
+      { name: "アカギ", count: 2 },
       { name: "ハルカ", count: 1 },
+      { name: "ナツメ", count: 1 },
+      { name: "マーズ", count: 1 },
+      { name: "当たりつきアイス", count: 1 },
       { name: "大きなマント", count: 1 },
-      { name: "レッドカード", count: 1 },
     ],
     keyRoles: [
       {
@@ -99,9 +101,9 @@ const gameGuildDecksBase: DeckDefinition[] = [
         body: "最速育成の起点。ふしぎなアメと合わせ2ターン目サザンドラを狙い、2体目準備にも使う。",
       },
       {
-        name: "ブラッキー",
-        role: "サブアタッカー",
-        body: "たねへの追加打点と繋ぎ役。サザンドラが揃うまでの点数稼ぎに使う。",
+        name: "メガアブソルex",
+        role: "サブ／締め",
+        body: "トレーナーズ干渉と終盤の高打点。サザンドラで削った後のフィニッシュや不利対面の打開に使う。",
       },
       {
         name: "ふしぎなアメ",
@@ -135,7 +137,7 @@ const gameGuildDecksBase: DeckDefinition[] = [
     image: "/images/decks/mega-altaria.svg",
     updatedAt: UPDATED,
     summary:
-      "ポケポケ最新環境のメガチルタリスデッキ攻略。レシピ・評価・対策と立ち位置の要点。ベンチ3体条件で2エネ130打点。3ポイント負けを避けるため序盤は非exで削り、終盤にメガチルタリスで締める。リーシャン同梱が基本。",
+      "ポケポケ最新環境のメガチルタリスデッキ攻略。レシピ・評価・対策と立ち位置の要点。ベンチ3体条件で2エネ130打点。ププリン＆ダークライの序盤ねむりとリーシャンロックを混ぜた複合構築。",
     scores: {
       immediacy: 8,
       stability: 7,
@@ -146,24 +148,34 @@ const gameGuildDecksBase: DeckDefinition[] = [
     recipe: [
       { name: "チルット", count: 2 },
       { name: "メガチルタリスex", count: 2 },
-      { name: "リーシャン", count: 2, note: "グッズロック" },
-      { name: "ジラーチ", count: 1 },
-      { name: "カプ・テテフ", count: 1 },
+      { name: "ダークライ", count: 1 },
+      { name: "ププリン", count: 1 },
+      { name: "リーシャン", count: 1 },
       { name: "ルチア", count: 2 },
       { name: "博士の研究", count: 2 },
-      { name: "アカギ", count: 2 },
-      { name: "モノマネむすめ", count: 1 },
-      { name: "ゴツゴツメット", count: 1 },
-      { name: "当たりつきアイス", count: 1 },
-      { name: "レッドカード", count: 1 },
+      { name: "モノマネむすめ", count: 2 },
+      { name: "アカギ", count: 1 },
+      { name: "ナツメ", count: 1 },
+      { name: "モンスターボール", count: 2 },
+      { name: "スピーダー", count: 1 },
       { name: "トレーニングエリア", count: 1 },
-      { name: "モンスターボール", count: 1 },
+      { name: "フィールドブロアー", count: 1 },
     ],
     keyRoles: [
       {
         name: "メガチルタリスex",
         role: "メインアタッカー",
         body: "ベンチ3体で2エネ130。倒されると3ポイント失うため、序盤は非exで削ってから出す。",
+      },
+      {
+        name: "ププリン",
+        role: "ねむり初動",
+        body: "0エネでねむりを付与し、ダークライの追撃やチルットのうたうと噛み合わせる。",
+      },
+      {
+        name: "ダークライ",
+        role: "ねむり追撃",
+        body: "ねむり状態の相手に継続ダメージ。ベンチ運用が基本で、メガチルタリスの削りを助ける。",
       },
       {
         name: "リーシャン",
@@ -173,28 +185,18 @@ const gameGuildDecksBase: DeckDefinition[] = [
       {
         name: "ルチア",
         role: "たねサーチ",
-        body: "HP50以下のたねを2枚サーチ。チルット・リーシャン・ジラーチの展開を一気に揃える。",
-      },
-      {
-        name: "ジラーチ",
-        role: "狙撃・繋ぎ",
-        body: "1エネで好きな場所に30。ベビー処理やアカギ対象作りに使う。",
-      },
-      {
-        name: "アカギ",
-        role: "ベンチ引きずり",
-        body: "削ったベンチを呼び出して点数化。ジラーチやカプ・テテフとの連携が重要。",
+        body: "HP50以下のたねを2枚サーチ。チルットやリーシャンの展開を一気に揃える。",
       },
     ],
     strengths: [
       "ベンチ条件が満たせれば序盤から高打点が出せる",
-      "リーシャンで2進化デッキに大きく有利を取れる",
+      "ねむりとグッズロックで相手のテンポを二重に削れる",
       "弱点が一貫しにくく、相方の入れ替え余地が広い",
     ],
     weaknesses: [
       "メガチルタリスを倒されると3ポイント負けになりやすい",
       "ベンチを荒らされると火力と逃げが同時に崩れる",
-      "たね主体デッキにはグッズロックが刺さりにくい",
+      "ねむり無効が増えると序盤プランが弱る",
     ],
   },
   {
@@ -207,7 +209,7 @@ const gameGuildDecksBase: DeckDefinition[] = [
     image: "/images/decks/darkrai-smega.svg",
     updatedAt: UPDATED,
     summary:
-      "ポケポケ最新環境のダークライデッキ攻略。レシピ・評価・対策と立ち位置の要点。ププリンのねむりとダークライの追加圧で序盤から点数を稼ぐ悪デッキ。ねむり無効が増えると急落しやすい環境依存型。",
+      "ポケポケ最新環境のダークライデッキ攻略。レシピ・評価・対策と立ち位置の要点。ププリンのねむりとダークライの追加圧に、チルット＆メガチルタリスで締めを足した複合型。ねむり無効が増えると急落しやすい。",
     scores: {
       immediacy: 9,
       stability: 6,
@@ -218,55 +220,56 @@ const gameGuildDecksBase: DeckDefinition[] = [
     recipe: [
       { name: "ダークライ", count: 2 },
       { name: "ププリン", count: 2 },
-      { name: "リーシャン", count: 1 },
+      { name: "チルット", count: 1 },
+      { name: "メガチルタリスex", count: 1 },
       { name: "モンスターボール", count: 2 },
       { name: "博士の研究", count: 2 },
       { name: "モノマネむすめ", count: 2 },
-      { name: "アカギ", count: 2 },
+      { name: "アカギ", count: 1 },
       { name: "ナツメ", count: 1 },
+      { name: "ルチア", count: 1 },
       { name: "スピーダー", count: 1 },
       { name: "ゴツゴツメット", count: 1 },
-      { name: "大きなマント", count: 1 },
-      { name: "レッドカード", count: 1 },
+      { name: "小さなふうせん", count: 1 },
+      { name: "トレーニングエリア", count: 1 },
       { name: "ポケモンセンターのお姉さん", count: 1 },
-      { name: "フィールドブロアー", count: 1 },
     ],
     keyRoles: [
       {
         name: "ダークライ",
-        role: "メインアタッカー",
-        body: "特性と攻撃で継続ダメージを稼ぎ、ねむり連携で相手の反撃を封じながら押し切る。",
+        role: "ねむり追撃",
+        body: "ベンチ運用でねむり相手に継続ダメージ。ププリンやチルットのねむりとセットで使う。",
       },
       {
         name: "ププリン",
         role: "ねむり起点",
-        body: "序盤のねむりでテンポを奪い、ダークライの準備時間を作る。",
+        body: "序盤のねむりでテンポを奪い、ダークライとメガチルタリスの準備時間を作る。",
       },
       {
-        name: "アカギ",
-        role: "点数化",
-        body: "削ったベンチを呼び出してきぜつを取り切る。ねむり後の追撃と相性が良い。",
+        name: "メガチルタリスex",
+        role: "フィニッシャー",
+        body: "ねむりで稼いだ盤面から2エネ130で締める。3ポイント負けに注意して出すタイミングを選ぶ。",
       },
       {
         name: "モノマネむすめ",
         role: "ドロー",
-        body: "手札を温存したまま回転し、ダークライとねむり札の再現性を上げる。",
+        body: "手札を温存したまま回転し、ねむり札と進化札の再現性を上げる。",
       },
       {
         name: "スピーダー",
         role: "入れ替え",
-        body: "疲弊したププリンを退避し、無傷のダークライへ繋ぐ。",
+        body: "疲弊したププリンを退避し、メガチルタリスやダークライへ繋ぐ。",
       },
     ],
     strengths: [
       "先行からねむり＋追加ダメージで点数を取りやすい",
-      "進化依存が低く、初動事故が比較的少ない",
-      "ベンチ狙撃やアカギ連携でサイドレースに強い",
+      "メガチルタリスで終盤の決め手を確保できる",
+      "進化依存が比較的低く、初動事故が少ない",
     ],
     weaknesses: [
       "ねむり無効・解除が増えると急激に弱くなる",
+      "メガチルタリスを倒されると3ポイント負けになりやすい",
       "HPが低く、高火力対面では一気に崩される",
-      "ex主体のためポイント交換に負けやすい局面がある",
     ],
   },
   {
@@ -1207,14 +1210,22 @@ function withHowToPlay(deck: DeckDefinition): GameGuildDeck {
   if (!howToPlay) {
     throw new Error(`howToPlay missing for deck slug: ${deck.slug}`);
   }
-  return { ...deck, howToPlay };
+  const recipe = hybridRecipesBySlug[deck.slug];
+  if (!recipe) {
+    throw new Error(`hybrid recipe missing for deck slug: ${deck.slug}`);
+  }
+  return { ...deck, recipe, howToPlay };
 }
 
 /** Tier表掲載デッキ（SS〜C）＋変種を現行記事構成で統一 */
-export const gameGuildDecks: GameGuildDeck[] = [
+const decksBeforeAssert = [
   ...gameGuildDecksBase,
   ...gameGuildDecksExtra,
 ].map(withHowToPlay);
+
+assertHybridRecipesComplete(decksBeforeAssert.map((d) => d.slug));
+
+export const gameGuildDecks: GameGuildDeck[] = decksBeforeAssert;
 
 export const deckSlugList = gameGuildDecks.map((d) => d.slug);
 
