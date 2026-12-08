@@ -157,19 +157,21 @@ function slashOverlaySvg(topX: number, bottomX: number, half: number) {
 function titleOverlaySvg(deckName: string) {
   const label = escapeXml(deckName);
   const fontSize = deckName.length >= 14 ? 24 : deckName.length >= 10 ? 28 : 32;
+  // グラデではなく半透明の黒帯。下の画像がうっすら見える
   return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
   <defs>
-    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#000000" stop-opacity="0"/>
-      <stop offset="35%" stop-color="#000000" stop-opacity="0.28"/>
-      <stop offset="70%" stop-color="#000000" stop-opacity="0.55"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0.82"/>
-    </linearGradient>
     <filter id="textShadow" x="-20%" y="-20%" width="140%" height="140%">
       <feDropShadow dx="0" dy="1" stdDeviation="2.2" flood-color="#000000" flood-opacity="0.75"/>
     </filter>
   </defs>
-  <rect x="0" y="${H - TITLE_BAND}" width="${W}" height="${TITLE_BAND}" fill="url(#fade)"/>
+  <rect
+    x="0"
+    y="${H - TITLE_BAND}"
+    width="${W}"
+    height="${TITLE_BAND}"
+    fill="#000000"
+    fill-opacity="0.58"
+  />
   <text
     x="${W / 2}"
     y="${H - 28}"
