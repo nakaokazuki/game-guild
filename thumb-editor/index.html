@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#111218" />
+    <title>デッキサムネ編集</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <h1>デッキサムネ編集</h1>
+      <p class="sub">
+        左右のカードをドラッグで移動。ズーム・帯・文字も調整してPNG保存
+      </p>
+    </header>
+
+    <section class="picker" aria-label="デッキ選択">
+      <label for="deckSelect">デッキ</label>
+      <select id="deckSelect"></select>
+      <p id="cardNames" class="card-names"></p>
+    </section>
+
+    <section class="preview-wrap" aria-label="プレビュー">
+      <canvas id="preview" width="640" height="360"></canvas>
+      <p class="drag-hint">左半分 / 右半分をドラッグで位置調整</p>
+    </section>
+
+    <section class="side-tabs" role="tablist" aria-label="編集対象">
+      <button type="button" class="tab is-active" data-side="left">左カード</button>
+      <button type="button" class="tab" data-side="right">右カード</button>
+      <button type="button" class="tab" data-side="title">タイトル帯</button>
+    </section>
+
+    <section class="controls" data-panel="left" aria-label="左カード">
+      <label>
+        左ズーム <span id="leftZoomVal"></span>
+        <input id="leftZoom" type="range" min="80" max="220" step="1" value="135" />
+      </label>
+      <div class="nudge">
+        <button type="button" data-nudge="left:-12,0">←</button>
+        <button type="button" data-nudge="left:0,-12">↑</button>
+        <button type="button" data-nudge="left:0,12">↓</button>
+        <button type="button" data-nudge="left:12,0">→</button>
+      </div>
+    </section>
+
+    <section class="controls is-hidden" data-panel="right" aria-label="右カード">
+      <label>
+        右ズーム <span id="rightZoomVal"></span>
+        <input id="rightZoom" type="range" min="80" max="220" step="1" value="135" />
+      </label>
+      <div class="nudge">
+        <button type="button" data-nudge="right:-12,0">←</button>
+        <button type="button" data-nudge="right:0,-12">↑</button>
+        <button type="button" data-nudge="right:0,12">↓</button>
+        <button type="button" data-nudge="right:12,0">→</button>
+      </div>
+    </section>
+
+    <section class="controls is-hidden" data-panel="title" aria-label="タイトル帯">
+      <label>
+        デッキ名
+        <input id="titleText" type="text" inputmode="text" autocomplete="off" />
+      </label>
+      <label>
+        黒帯の高さ <span id="bandVal"></span>
+        <input id="bandHeight" type="range" min="36" max="120" step="1" />
+      </label>
+      <label>
+        黒帯の濃さ <span id="opacityVal"></span>
+        <input id="bandOpacity" type="range" min="20" max="90" step="1" />
+      </label>
+      <label>
+        文字サイズ（帯に対する割合） <span id="fontVal"></span>
+        <input id="fontRatio" type="range" min="40" max="90" step="1" />
+      </label>
+      <label>
+        文字の太さ <span id="weightVal"></span>
+        <input id="fontWeight" type="range" min="400" max="800" step="100" />
+      </label>
+    </section>
+
+    <section class="actions">
+      <button id="resetBtn" type="button" class="btn btn-ghost">リセット</button>
+      <button id="downloadBtn" type="button" class="btn btn-primary">
+        PNGを保存
+      </button>
+    </section>
+
+    <p class="hint">
+      保存したPNGはスマホのCanvaアプリに取り込み、さらに装飾できます。
+    </p>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
