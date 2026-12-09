@@ -4,23 +4,9 @@ import { useMemo, useState } from "react";
 import {
   ARTICLES_PAGE_SIZE,
   getAllSiteArticles,
-  type SiteArticle,
 } from "@/data/gameGuildArticles";
+import { GameGuildArticleCard } from "./GameGuildArticleCard";
 import { GameGuildArticleHero } from "./GameGuildArticleHero";
-
-function ArticleCard({ article }: { article: SiteArticle }) {
-  return (
-    <a href={article.href} className="gg-article-card">
-      <div className="gg-article-card__thumb">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={article.thumbnail} alt="" loading="lazy" />
-      </div>
-      <div className="gg-article-card__body">
-        <span className="gg-article-card__title">{article.title}</span>
-      </div>
-    </a>
-  );
-}
 
 export function GameGuildArticlesIndex() {
   const articles = useMemo(() => getAllSiteArticles(), []);
@@ -45,11 +31,13 @@ export function GameGuildArticlesIndex() {
               デッキレシピ・対策デッキ・サイト情報の記事をカード形式で掲載しています。
             </p>
 
-            <div className="gg-article-card-grid" aria-label="記事一覧">
+            <ul className="gg-article-card-grid" aria-label="記事一覧">
               {visible.map((article) => (
-                <ArticleCard key={article.href} article={article} />
+                <li key={article.href}>
+                  <GameGuildArticleCard article={article} />
+                </li>
               ))}
-            </div>
+            </ul>
 
             {totalPages > 1 ? (
               <nav className="gg-article-pager" aria-label="記事一覧のページ送り">

@@ -112,3 +112,17 @@ export function getAllSiteArticles(): SiteArticle[] {
 }
 
 export const ARTICLES_PAGE_SIZE = 15;
+
+const HUB_EXCLUDE_HREFS = new Set([
+  "/pokemon-tcg-pocket",
+  "/pokemon-tcg-pocket/about",
+  "/pokemon-tcg-pocket/privacy",
+  "/pokemon-tcg-pocket/contact",
+]);
+
+/** TOP・ハブ用（運営ページとTOP自身を除き、更新日の新しい順） */
+export function getHubSiteArticles(): SiteArticle[] {
+  return getAllSiteArticles()
+    .filter((article) => !HUB_EXCLUDE_HREFS.has(article.href))
+    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+}

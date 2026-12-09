@@ -81,6 +81,7 @@ export type GuideSection = {
     id?: string;
     heading: string;
     paragraphs?: string[];
+    bullets?: string[];
   };
 };
 
@@ -120,10 +121,20 @@ export const gameGuildGuides: GuideArticle[] = [
       {
         id: "tier-table",
         heading: "Tierランキング表",
-        paragraphs: [
-          "現行環境で優先して触りたいデッキから順に並べています。まずはSS・S帯から立ち回りを覚えると、ランクマッチの勝率を上げやすいです。",
-        ],
         showDeckTierRanking: true,
+        tierRankingFootnote: {
+          id: "deck-tier-criteria",
+          heading: "評価基準",
+          paragraphs: [
+            "Game Guild のデッキTierは、直近のランクマッチと大会帯の使用率・勝率、環境上位デッキとの対面の取りやすさを踏まえて SS〜C で整理しています。単発の火力だけでなく、事故りにくさと運用のしやすさも加味しています。",
+          ],
+          bullets: [
+            "SS：使用率・勝率ともに高く、環境の基準点になるデッキ",
+            "S：十分強いが、対面や事故率でSSより振れやすいデッキ",
+            "A：メタ次第で光るが、完成度や相性を見て採用するデッキ",
+            "B・C：ニッチ対策・好み枠。シェアは低くても勝ち筋はある構築",
+          ],
+        },
       },
       {
         id: "how-to-use",

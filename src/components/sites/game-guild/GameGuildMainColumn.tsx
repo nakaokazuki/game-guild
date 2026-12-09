@@ -1,63 +1,42 @@
-import { gameGuildDecks } from "@/data/gameGuildDecks";
-import { GameGuildArticleHero } from "@/components/sites/game-guild/GameGuildArticleHero";
+import { getHubSiteArticles } from "@/data/gameGuildArticles";
+import { GameGuildArticleCard } from "@/components/sites/game-guild/GameGuildArticleCard";
 
-/** 本流TOP：概要と記事への導線 */
+/** 攻略サイト共通のポケポケキービジュアル（980×300） */
+const POKEPOKE_HUB_COVER = "/images/site/pokemon-tcg-pocket-cover.png";
+
+/** 本流TOP：サイト概要と記事カード一覧（blaze-crown TOP と同型） */
 export function GameGuildMainColumn() {
+  const articles = getHubSiteArticles();
+
   return (
     <div className="contents">
       <div className="gg-col-main">
         <div className="gg-panel gg-theme">
-          <GameGuildArticleHero
-            title="ポケポケ攻略｜最強デッキ・ランクマ・パックおすすめ【最新】"
-            updatedAt="2026-12-09"
-          />
-
           <div className="gg-article gg-theme" id="pc-top-gg-article">
             <div id="gg-article-body" className="is-pc">
-              <p className="sub-info">
-                ポケポケ（ポケモンカードアプリ）の最新攻略サイトです。最強デッキのTier（SS〜C）、ランクマのおすすめ構築、各デッキのレシピ・評価・対策までまとめて確認できます。
-              </p>
-
-              <h2 id="guide">
-                <span>ポケポケ最新攻略の見方</span>
-              </h2>
-              <h3 id="strong-cards">
-                ポケポケ最強デッキ Tierランキング【最新環境】
-              </h3>
-              <p>
-                使用率・勝率・対面傾向を踏まえたポケポケ最新環境の最強デッキTierです。詳細なTier表と各デッキへの導線は専用記事にまとめています。
-              </p>
-              <p>
-                <a href="/pokemon-tcg-pocket/guides/tier-ranking">
-                  ポケポケ最強デッキ Tierランキング【最新環境】を見る
-                </a>
-              </p>
-
-              <h2 id="deck-list">
-                <span>ポケポケおすすめデッキレシピ一覧</span>
-              </h2>
-              <div className="gg-table">
-                <table>
-                  <tbody>
-                    <tr>
-                      <th>デッキ</th>
-                      <th>Tier</th>
-                      <th>エネルギー</th>
-                    </tr>
-                    {gameGuildDecks.map((deck) => (
-                      <tr key={deck.slug}>
-                        <td>
-                          <a href={`/pokemon-tcg-pocket/decks/${deck.slug}`}>
-                            {deck.shortName}デッキのレシピと評価
-                          </a>
-                        </td>
-                        <td>Tier {deck.tier}</td>
-                        <td>{deck.energy}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+              <div className="gg-hub-cover">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={POKEPOKE_HUB_COVER}
+                  alt="ポケモンカードゲーム Pocket（ポケポケ）"
+                  width={980}
+                  height={300}
+                  loading="eager"
+                  decoding="async"
+                />
               </div>
+              <p className="gg-hub-intro">
+                Game Guild
+                は、ポケポケ（ポケモンカードアプリ）の最強デッキ・デッキレシピ・対策デッキ・リセマラまでをまとめた攻略サイトです。
+              </p>
+
+              <ul className="gg-article-card-grid" aria-label="攻略記事一覧">
+                {articles.map((article) => (
+                  <li key={article.href}>
+                    <GameGuildArticleCard article={article} />
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>

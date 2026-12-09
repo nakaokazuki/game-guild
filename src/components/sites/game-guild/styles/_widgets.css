@@ -485,59 +485,113 @@
   font-size: 14px;
 }
 
-.gg-site-root .gg-article-card-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin: 8px 0 16px;
+/* blaze-crown TOP（wiki-hub-guide-*）と同一 */
+.gg-site-root #pc-top-gg-article #gg-article-body {
+  padding-top: 12px;
 }
 
-.gg-site-root .gg-article-card {
-  display: flex;
-  flex-direction: column;
+.gg-site-root .gg-hub-cover {
+  margin: 0 0 12px;
+  aspect-ratio: 980 / 255;
   overflow: hidden;
-  border: 1px solid #d7e2ea;
-  border-radius: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
   background: #fff;
-  color: inherit;
-  text-decoration: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.gg-site-root .gg-article-card:hover {
-  border-color: #b7cfe0;
-  box-shadow: 0 2px 8px rgba(26, 79, 122, 0.08);
-}
-
-.gg-site-root .gg-article-card__thumb {
-  aspect-ratio: 16 / 10;
-  background: #eef4f8;
-  overflow: hidden;
-}
-
-.gg-site-root .gg-article-card__thumb img {
+.gg-site-root .gg-hub-cover img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center bottom;
 }
 
-.gg-site-root .gg-article-card__body {
+.gg-site-root #gg-article-body .gg-hub-intro {
+  margin: 0 0 16px;
+  color: #444;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.gg-site-root .gg-article-card-grid {
   display: grid;
-  gap: 6px;
-  padding: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gg-site-root .gg-article-card-grid > li {
+  min-width: 0;
+}
+
+.gg-site-root .gg-article-card {
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+
+.gg-site-root .gg-article-card:hover {
+  border-color: #ccc;
+  text-decoration: none;
+}
+
+.gg-site-root .gg-article-card__thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #fff;
 }
 
 .gg-site-root .gg-article-card__title {
   display: -webkit-box;
   margin: 0;
+  line-clamp: 2;
+  padding: 12px 10px 0;
   overflow: hidden;
-  color: #1a4f7a;
-  font-size: 12px;
+  color: #222;
+  font-size: 13px;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.375;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+}
+
+.gg-site-root .gg-article-card:hover .gg-article-card__title {
+  color: #005dc0;
+}
+
+.gg-site-root .gg-article-card__date {
+  margin: 0;
+  padding: 6px 10px 12px;
+  color: #444;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.gg-site-root .gg-article-card__date-label {
+  font-weight: 700;
+  color: #444;
+}
+
+.gg-site-root #gg-article-body a.gg-article-card .gg-article-card__title,
+.gg-site-root #gg-article-body a.gg-article-card .gg-article-card__date {
+  margin: 0;
+}
+
+/* Tailwind preflight の p { display: flow-root } より優先して 2 行 clamp */
+.gg-site-root #gg-article-body a.gg-article-card .gg-article-card__title {
+  display: -webkit-box;
 }
 
 .gg-site-root .gg-article-pager {
@@ -585,15 +639,19 @@
   cursor: default;
 }
 
-@media (max-width: 860px) {
+@media (min-width: 640px) {
   .gg-site-root .gg-article-card-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .gg-site-root .gg-article-card__title {
+    font-size: 14px;
   }
 }
 
-@media (max-width: 560px) {
+@media (min-width: 1024px) {
   .gg-site-root .gg-article-card-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

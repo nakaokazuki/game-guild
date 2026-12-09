@@ -378,16 +378,6 @@ export function GameGuildGuideArticle({ guide }: { guide: GuideArticle }) {
                       />
                     ))
                   : null}
-                {section.tierRankingFootnote ? (
-                  <>
-                    <h3 id={section.tierRankingFootnote.id}>
-                      {section.tierRankingFootnote.heading}
-                    </h3>
-                    {section.tierRankingFootnote.paragraphs?.map((p) => (
-                      <p key={p.slice(0, 40)}>{p}</p>
-                    ))}
-                  </>
-                ) : null}
                 {section.subsections && section.subsections.length > 0 ? (
                   <GuideHowToSteps
                     steps={section.subsections}
@@ -399,6 +389,19 @@ export function GameGuildGuideArticle({ guide }: { guide: GuideArticle }) {
                   <GuideUsageRankList ranking={section.usageRanking} />
                 ) : null}
                 {section.showDeckTierRanking ? <GameGuildTierRanking /> : null}
+                {section.tierRankingFootnote ? (
+                  <>
+                    <h3 id={section.tierRankingFootnote.id}>
+                      {section.tierRankingFootnote.heading}
+                    </h3>
+                    {section.tierRankingFootnote.paragraphs?.map((p) => (
+                      <p key={p.slice(0, 40)}>{p}</p>
+                    ))}
+                    <GuideBulletList
+                      bullets={section.tierRankingFootnote.bullets}
+                    />
+                  </>
+                ) : null}
                 {section.table ? <GuideDataTable table={section.table} /> : null}
                 <GuideBulletList
                   bullets={section.bullets}
