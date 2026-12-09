@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { GameGuildShell } from "@/components/sites/game-guild/GameGuildShell";
 import { GameGuildGuideArticle } from "@/components/sites/game-guild/GameGuildGuideArticle";
 import { getGuideBySlug, guideSlugList } from "@/data/gameGuildGuides";
+import { SITE_URL } from "@/lib/siteUrl";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -16,9 +17,21 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const guide = getGuideBySlug(slug);
   if (!guide) return { title: "ポケポケ攻略ガイド" };
+  const thumbUrl = `${SITE_URL}${guide.thumbnail}`;
   return {
     title: guide.seoTitle,
     description: guide.description,
+    openGraph: {
+      title: guide.seoTitle,
+      description: guide.description,
+      images: [{ url: thumbUrl, width: 1280, height: 720 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: guide.seoTitle,
+      description: guide.description,
+      images: [thumbUrl],
+    },
   };
 }
 
