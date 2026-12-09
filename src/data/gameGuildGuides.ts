@@ -109,7 +109,7 @@ export const gameGuildGuides: GuideArticle[] = [
     description:
       "ポケポケ最新環境の最強デッキTierランキング。使用率・勝率・対面傾向を踏まえたSS〜C表と、各デッキ記事への導線をまとめました。",
     updatedAt: "2026-12-09",
-    thumbnail: "/images/decks/sazandora.webp",
+    thumbnail: "/images/guides/tier-ranking.webp",
     lead:
       "使用率・勝率・対面傾向を踏まえたポケポケ最新環境の最強デッキTierです。サムネイルから各デッキのレシピ・評価記事へ移動できます。",
     toc: [
@@ -172,8 +172,8 @@ export const gameGuildGuides: GuideArticle[] = [
     title: "負けやすいポイント5選｜ポイント計算と入れ替え警戒",
     description:
       "ポケポケで負けやすいポイント5選。メガex・ex・非exのポイント計算ズレ、早出し、不利交換、ベンチ入れ替え、ベンチ晒しを解説。",
-    updatedAt: "2026-12-06",
-    thumbnail: "/images/decks/mega-altaria.webp",
+    updatedAt: "2026-12-09",
+    thumbnail: "/images/guides/lose-points.webp",
     lead:
       "構築や事故率を直しても勝率が戻らないときは、試合中のポイント管理を見直します。倒されてよい相手・残してはいけない相手を先に決めておくと、終盤の無理打ちが減ります。",
     toc: [
@@ -286,8 +286,8 @@ export const gameGuildGuides: GuideArticle[] = [
     title: "勝率を上げる手順｜ランクマッチで勝てない時の見直し方",
     description:
       "ポケポケのランクマッチで勝てないときは、強いデッキ・負けやすいポイント・事故率の見直しに加え、カード不足でも勝つ方法と使用率の高いデッキへの対策を解説。",
-    updatedAt: "2026-12-06",
-    thumbnail: "/images/decks/sazandora.webp",
+    updatedAt: "2026-12-09",
+    thumbnail: "/images/guides/rank-cant-win.webp",
     toc: [
       { href: "#check", label: "最初にやること" },
       { href: "#strong-deck", label: "強いデッキを使う" },
@@ -489,7 +489,7 @@ export const gameGuildGuides: GuideArticle[] = [
     description:
       "ポケポケのリセマラ当たりTier表（SS〜C）。ゲームウィズ等のパック別当たりと本サイト環境Tierを突き合わせた評価。終了ライン・おすすめパックも解説。",
     updatedAt: "2026-12-09",
-    thumbnail: "/images/decks/pikachu-df.webp",
+    thumbnail: "/images/guides/reroll-ranking.webp",
     lead:
       "リセマラは「どのパックで引くか」と「どのexが当たりか」のセットで意味があります。下のTier表は、ゲームウィズ（2026年12月9日更新）のパック別当たり一覧と、Game Guild のランクマTierを照合して格付けしています。",
     toc: [
