@@ -1,4 +1,5 @@
 import { gameGuildDecks } from "@/data/gameGuildDecks";
+import { gameGuildGuideInfoNav } from "@/data/gameGuildGuideNav";
 
 function MenuLink({ href, children }: { href: string; children: string }) {
   return (
@@ -25,18 +26,14 @@ export function GameGuildLeftSidebar() {
               攻略情報
             </div>
             <ul>
-              <MenuLink href="/pokemon-tcg-pocket/guides/tier-ranking">
-                最強デッキ Tierランキング
-              </MenuLink>
-              <MenuLink href="/pokemon-tcg-pocket/guides/reroll-ranking">
-                リセマラ当たりランキング
-              </MenuLink>
-              <MenuLink href="/pokemon-tcg-pocket/guides/rank-cant-win">
-                勝率を上げる手順
-              </MenuLink>
-              <MenuLink href="/pokemon-tcg-pocket/guides/lose-points">
-                負けやすいポイント
-              </MenuLink>
+              {gameGuildGuideInfoNav.map((item) => (
+                <MenuLink
+                  key={item.slug}
+                  href={`/pokemon-tcg-pocket/guides/${item.slug}`}
+                >
+                  {item.label}
+                </MenuLink>
+              ))}
             </ul>
 
             <div className="gg-side-menu__title is-m">

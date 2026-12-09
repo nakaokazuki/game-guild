@@ -25,13 +25,35 @@ import { GameGuildTierRanking } from "./GameGuildTierRanking";
 const rerollTierGroups = groupTierItems(rerollTierCards);
 const rerollPackTierGroups = groupTierItems(rerollTierPacks);
 
-function GuideCardRow({ cards, label }: { cards: string[]; label: string }) {
+function GuideCardRow({
+  cards,
+  label,
+  variant = "compact",
+}: {
+  cards: string[];
+  label: string;
+  variant?: "compact" | "gallery";
+}) {
   if (cards.length === 0) return null;
+  const isGallery = variant === "gallery";
   return (
-    <div className="gg-howto-cards gg-guide-card-row" aria-label={label}>
+    <div
+      className={
+        isGallery
+          ? "gg-howto-cards gg-guide-card-row gg-howto-cards--gallery"
+          : "gg-howto-cards gg-guide-card-row"
+      }
+      aria-label={label}
+    >
       {cards.map((name) => (
-        <div key={name} className="gg-howto-card">
+        <div
+          key={name}
+          className={isGallery ? "gg-howto-card gg-howto-card--gallery" : "gg-howto-card"}
+        >
           <GameGuildCardImage name={name} src={getCardImage(name)} />
+          {isGallery ? (
+            <span className="gg-howto-card__name">{name}</span>
+          ) : null}
         </div>
       ))}
     </div>
@@ -151,7 +173,13 @@ function GuideUsageRankList({ ranking }: { ranking: GuideUsageRanking }) {
   const linkLabel = ranking.linkLabel ?? "対策を見る";
   return (
     <div className="gg-usage-rank" aria-label={ranking.title}>
-      <p className="gg-usage-rank__title">{ranking.title}</p>
+      {ranking.id ? (
+        <h3 id={ranking.id} className="gg-usage-rank__title">
+          {ranking.title}
+        </h3>
+      ) : (
+        <p className="gg-usage-rank__title">{ranking.title}</p>
+      )}
       <ol className="gg-usage-rank__list">
         {ranking.items.map((item) => (
           <li key={item.rank} className="gg-usage-rank__item">
@@ -216,10 +244,14 @@ function GuideHowToSteps({
   steps,
   label,
   hideSummary = false,
+  numbered = true,
+  cardGrid = "compact",
 }: {
   steps: GuideSubSection[];
   label: string;
   hideSummary?: boolean;
+  numbered?: boolean;
+  cardGrid?: "compact" | "gallery";
 }) {
   return (
     <>
@@ -239,12 +271,20 @@ function GuideHowToSteps({
         {steps.map((step, i) => (
           <li key={step.id ?? step.heading}>
             <h3 id={step.id}>
-              {i + 1}.{step.heading}
+              {numbered ? `${i + 1}.` : null}
+              {step.heading}
             </h3>
             {step.paragraphs?.map((p) => (
               <p key={p.slice(0, 40)}>{p}</p>
             ))}
             {step.table ? <GuideDataTable table={step.table} /> : null}
+            {step.cards && step.cards.length > 0 ? (
+              <GuideCardRow
+                cards={step.cards}
+                label={step.heading}
+                variant={cardGrid}
+              />
+            ) : null}
             <GuideBulletList
               bullets={step.bullets}
               bulletItems={step.bulletItems}
@@ -341,6 +381,76 @@ export function GameGuildGuideArticle({ guide }: { guide: GuideArticle }) {
                 <h2 id={section.id}>
                   <span>{section.heading}</span>
                 </h2>
+                {section.youtubeEmbed ? (
+                  <div className="gg-guide-youtube-embed gg-guide-figure">
+                    <div className="gg-guide-youtube-embed__frame">
+                      <iframe
+                        src={`https://www.youtube-nocookie.com/embed/${section.youtubeEmbed.videoId}`}
+                        title={section.youtubeEmbed.title}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        allowFullScreen
+                        loading="lazy"
+                      />
+                    </div>
+                  </div>
+                ) : null}
+                {section.figureImage ? (
+                  <div
+                    className={
+                      section.figureImage.href
+                        ? "gg-hub-cover gg-hub-cover--pack-news gg-guide-figure gg-guide-figure--youtube"
+                        : "gg-hub-cover gg-hub-cover--pack-news gg-guide-figure"
+                    }
+                  >
+                    {section.figureImage.href ? (
+                      <a
+                        href={section.figureImage.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="gg-guide-youtube-thumb"
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={section.figureImage.src}
+                          alt={section.figureImage.alt}
+                          width={640}
+                          height={480}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <span className="gg-guide-youtube-thumb__play" aria-hidden="true" />
+                        <span className="gg-sr-only">
+                          公式YouTubeで予告映像を再生（新しいタブ）
+                        </span>
+                      </a>
+                    ) : (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={section.figureImage.src}
+                        alt={section.figureImage.alt}
+                        width={980}
+                        height={551}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    )}
+                  </div>
+                ) : null}
+                {section.dateHighlight ? (
+                  <div
+                    className="gg-guide-date-highlight"
+                    role="group"
+                    aria-label={section.dateHighlight.label}
+                  >
+                    <span className="gg-guide-date-highlight__label">
+                      {section.dateHighlight.label}
+                    </span>
+                    <span className="gg-guide-date-highlight__value">
+                      {section.dateHighlight.value}
+                    </span>
+                  </div>
+                ) : null}
                 {section.paragraphs?.map((p) => (
                   <p key={p.slice(0, 40)}>{p}</p>
                 ))}
@@ -378,16 +488,10 @@ export function GameGuildGuideArticle({ guide }: { guide: GuideArticle }) {
                       />
                     ))
                   : null}
-                {section.subsections && section.subsections.length > 0 ? (
-                  <GuideHowToSteps
-                    steps={section.subsections}
-                    label={section.heading}
-                    hideSummary={section.hideStepSummary}
-                  />
-                ) : null}
                 {section.usageRanking ? (
                   <GuideUsageRankList ranking={section.usageRanking} />
                 ) : null}
+                {section.table ? <GuideDataTable table={section.table} /> : null}
                 {section.showDeckTierRanking ? <GameGuildTierRanking /> : null}
                 {section.tierRankingFootnote ? (
                   <>
@@ -402,7 +506,15 @@ export function GameGuildGuideArticle({ guide }: { guide: GuideArticle }) {
                     />
                   </>
                 ) : null}
-                {section.table ? <GuideDataTable table={section.table} /> : null}
+                {section.subsections && section.subsections.length > 0 ? (
+                  <GuideHowToSteps
+                    steps={section.subsections}
+                    label={section.heading}
+                    hideSummary={section.hideStepSummary}
+                    numbered={section.subsectionNumbered !== false}
+                    cardGrid={section.cardGrid}
+                  />
+                ) : null}
                 <GuideBulletList
                   bullets={section.bullets}
                   bulletItems={section.bulletItems}

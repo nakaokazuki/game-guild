@@ -1,6 +1,9 @@
 import { gameGuildDecks, type GameGuildDeck } from "@/data/gameGuildDecks";
 
-const TIERS = ["SS", "S", "A", "B", "C"] as const;
+export const DECK_TIER_RANKS = ["SS", "S", "A", "B", "C"] as const;
+export type DeckTierRank = (typeof DECK_TIER_RANKS)[number];
+
+const TIERS = DECK_TIER_RANKS;
 
 const TIER_NUMBER: Record<(typeof TIERS)[number], number> = {
   SS: 1,
@@ -13,9 +16,11 @@ const TIER_NUMBER: Record<(typeof TIERS)[number], number> = {
 function TierBlock({
   tier,
   decks,
+  headingId,
 }: {
-  tier: (typeof TIERS)[number];
+  tier: DeckTierRank;
   decks: GameGuildDeck[];
+  headingId: string;
 }) {
   if (decks.length === 0) return null;
   const rows: GameGuildDeck[][] = [];
@@ -25,10 +30,10 @@ function TierBlock({
   return (
     <section
       className={`gg-tier-section gg-tier-section--${tier.toLowerCase()}`}
-      aria-labelledby={`tier-heading-${tier}`}
+      aria-labelledby={headingId}
     >
       <div
-        id={`tier-heading-${tier}`}
+        id={headingId}
         className={`gg-tier-heading gg-tier-heading--${tier.toLowerCase()}`}
       >
         <span className="gg-tier-heading__rank">{tier}</span>
@@ -78,15 +83,27 @@ function TierBlock({
   );
 }
 
+type GameGuildTierRankingProps = {
+  /** 表示する帯（省略時は SS〜C すべて） */
+  tiers?: readonly DeckTierRank[];
+  /** 見出し id の接頭辞（同一ページに複数表を置くとき用） */
+  idPrefix?: string;
+};
+
 /** SS〜C のデッキTier表（記事・TOP共通） */
-export function GameGuildTierRanking() {
+export function GameGuildTierRanking({
+  tiers = TIERS,
+  idPrefix = "",
+}: GameGuildTierRankingProps = {}) {
+  const headingPrefix = idPrefix ? `${idPrefix}-` : "";
   return (
     <div className="gg-tier-ranking">
-      {TIERS.map((tier) => (
+      {tiers.map((tier) => (
         <TierBlock
           key={tier}
           tier={tier}
           decks={gameGuildDecks.filter((d) => d.tier === tier)}
+          headingId={`${headingPrefix}tier-heading-${tier}`}
         />
       ))}
     </div>

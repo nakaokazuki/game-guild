@@ -705,7 +705,7 @@ const gameGuildDecksBase: DeckDefinition[] = [
     name: "メガリザードンYexデッキ",
     seoTitle: "【ポケポケ】メガリザードンYexデッキのレシピと評価｜炎メガ進化のおすすめ",
     shortName: "メガリザードンY",
-    tier: "S",
+    tier: "SS",
     energy: "炎",
     image: "/images/decks/mega-charizard-y.webp",
     updatedAt: UPDATED,

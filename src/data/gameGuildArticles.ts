@@ -3,6 +3,7 @@ import {
   counterTargetSlugList,
 } from "./gameGuildDeckCounterAccess";
 import { gameGuildDecks } from "./gameGuildDecks";
+import { gameGuildGuideInfoNav } from "./gameGuildGuideNav";
 import { gameGuildGuides } from "./gameGuildGuides";
 
 export type SiteArticleKind = "deck" | "counter" | "guide";
@@ -125,4 +126,17 @@ export function getHubSiteArticles(): SiteArticle[] {
   return getAllSiteArticles()
     .filter((article) => !HUB_EXCLUDE_HREFS.has(article.href))
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+}
+
+/** TOP「おすすめ記事」＝サイドバー「攻略情報」のガイドのみ（同じ並び順） */
+export function getGuideInfoSiteArticles(): SiteArticle[] {
+  const byHref = new Map(
+    getAllSiteArticles()
+      .filter((article) => article.href.startsWith("/pokemon-tcg-pocket/guides/"))
+      .map((article) => [article.href, article]),
+  );
+
+  return gameGuildGuideInfoNav
+    .map(({ slug }) => byHref.get(`/pokemon-tcg-pocket/guides/${slug}`))
+    .filter((article): article is SiteArticle => article != null);
 }

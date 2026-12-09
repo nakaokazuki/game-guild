@@ -37,6 +37,8 @@ export type GuideSubSection = {
   heading: string;
   paragraphs?: string[];
   bullets?: string[];
+  /** 見出し下に並べるカード名（画像は cardImages 参照） */
+  cards?: string[];
   bulletItems?: GuideBulletItem[];
   table?: GuideTable;
   links?: { href: string; label: string }[];
@@ -51,6 +53,8 @@ export type GuideUsageRankItem = {
 };
 
 export type GuideUsageRanking = {
+  /** 目次用 id を付けるときは h3 見出しとして表示 */
+  id?: string;
   title: string;
   /** ランキング行のリンク文言（省略時は「対策を見る」） */
   linkLabel?: string;
@@ -61,6 +65,8 @@ export type GuideSection = {
   heading: string;
   /** h2直前のラベル（例: 最初にやること） */
   badge?: string;
+  /** subsections のカード画像グリッド表示（gallery＝パック一覧向けの大きめ表示） */
+  cardGrid?: "compact" | "gallery";
   paragraphs?: string[];
   bullets?: string[];
   bulletItems?: GuideBulletItem[];
@@ -71,7 +77,15 @@ export type GuideSection = {
   subsections?: GuideSubSection[];
   /** subsections 冒頭の番号付き要約を出さない */
   hideStepSummary?: boolean;
+  /** false のとき h3 に連番を付けない（環境考察など） */
+  subsectionNumbered?: boolean;
   links?: { href: string; label: string }[];
+  /** 見出し直下に表示するバナー画像 */
+  figureImage?: { src: string; alt: string; href?: string };
+  /** 見出し直下に埋め込む YouTube（videoId は watch?v= の値） */
+  youtubeEmbed?: { videoId: string; title: string };
+  /** ラベル＋日時などの強調表示 */
+  dateHighlight?: { label: string; value: string };
   /** TOP Tier表と同じサムネイルグリッド（リセマラ当たり用） */
   rerollTierRanking?: boolean;
   /** リセマラおすすめパックTierグリッド */
@@ -102,6 +116,136 @@ export type GuideArticle = {
 /** ロングテール向けガイド記事（独自解説） */
 export const gameGuildGuides: GuideArticle[] = [
   {
+    slug: "ginkai-no-densetsu",
+    seoTitle:
+      "【ポケポケ】新パック「銀海の伝説」登場日・収録カード一覧【12月16日】",
+    title: "新パック「銀海の伝説」登場日・収録カード一覧",
+    description:
+      "ポケポケ拡張パック「銀海の伝説」の登場日時・テーマ・ルギアexほか収録カードとレンタルデッキを公開情報ベースで整理。12月16日（水）10時実装。",
+    updatedAt: "2026-12-09",
+    thumbnail: "/images/site/ginkai-no-densetsu.webp",
+    lead:
+      "拡張パック「銀海の伝説」は、島や海底洞窟を巡る冒険をテーマにルギアexをはじめ新カードが多数加入する新弾です。以下は公式発表・先行公開をもとに分かっている内容をまとめた記事です（実装前のため追記・修正がある場合があります）。",
+    toc: [
+      { href: "#release", label: "銀海の伝説の登場日時は？" },
+      { href: "#card-list", label: "収録カード一覧" },
+      { href: "#cards-mega-ex", label: "メガex" },
+      { href: "#cards-ex", label: "ex" },
+      { href: "#cards-pokemon", label: "ポケモン" },
+      { href: "#cards-goods", label: "グッズ" },
+      { href: "#cards-support", label: "サポート" },
+      { href: "#cards-stadium", label: "スタジアム" },
+      { href: "#rental", label: "レンタルデッキ" },
+      { href: "#related", label: "関連のおすすめ" },
+    ],
+    sections: [
+      {
+        id: "release",
+        heading: "銀海の伝説の登場日時は？",
+        youtubeEmbed: {
+          videoId: "1wDoVZlVVv0",
+          title: "【公式】『ポケポケ』拡張パック「銀海の伝説」",
+        },
+        dateHighlight: {
+          label: "登場日時",
+          value: "12月16日(水)10:00～",
+        },
+      },
+      {
+        id: "card-list",
+        heading: "収録カード一覧",
+        hideStepSummary: true,
+        subsectionNumbered: false,
+        cardGrid: "gallery",
+        paragraphs: [
+          "公式の日本語予告映像で確認されている新カード22枚を、日本語版カード画像つきで種類別に掲載しています（2026年12月時点）。パックの全収録枚数や下位進化の有無は、12月16日(水)配信後に判明する見込みです。",
+        ],
+        subsections: [
+          {
+            id: "cards-mega-ex",
+            heading: "メガex",
+            cards: ["メガマフォクシーex", "メガスターミーex"],
+          },
+          {
+            id: "cards-ex",
+            heading: "ex",
+            cards: ["ルギアex", "ポッチャマex"],
+          },
+          {
+            id: "cards-pokemon",
+            heading: "ポケモン",
+            cards: [
+              "ドラパルト",
+              "キレイハナ",
+              "アローラライチュウ",
+              "キングドラ",
+              "ロトム",
+              "ジーランス",
+              "シビビール",
+              "ヒドイデ",
+              "スナバァ",
+              "コソクムシ",
+              "コンパン",
+              "ヤレユータン",
+              "プルリル",
+              "ヤバチャ",
+            ],
+          },
+          {
+            id: "cards-goods",
+            heading: "グッズ",
+            cards: ["ぎんいろのはね"],
+          },
+          {
+            id: "cards-support",
+            heading: "サポート",
+            cards: ["若手調査員", "ギーマ"],
+          },
+          {
+            id: "cards-stadium",
+            heading: "スタジアム",
+            cards: ["しずんだ神殿"],
+          },
+        ],
+      },
+      {
+        id: "rental",
+        heading: "レンタルデッキ",
+        paragraphs: [
+          "パック登場に合わせ、銀海の伝説関連のレンタルデッキ3種がすべてのバトルで利用できます。次の拡張パック実装時に自動で入れ替わります。",
+        ],
+        table: {
+          headers: ["項目", "内容"],
+          rows: [
+            [
+              "利用可能デッキ",
+              "ルギアexデッキ／メガマフォクシーexデッキ／ギーマデッキ",
+            ],
+            ["利用期間", "2026/12/16 10:00 〜 2027/1/28 9:59"],
+          ],
+        },
+      },
+      {
+        id: "related",
+        heading: "関連のおすすめ",
+        links: [
+          {
+            href: "/pokemon-tcg-pocket",
+            label: "ポケポケ攻略TOP",
+          },
+          {
+            href: "/pokemon-tcg-pocket/guides/tier-ranking",
+            label: "最強デッキ Tierランキング",
+          },
+          {
+            href: "/pokemon-tcg-pocket/guides/reroll-ranking",
+            label: "リセマラ当たりランキング",
+          },
+        ],
+      },
+    ],
+  },
+  {
     slug: "tier-ranking",
     seoTitle:
       "【ポケポケ】最強デッキ Tierランキング【最新環境】｜SS〜Cのおすすめ",
@@ -114,7 +258,9 @@ export const gameGuildGuides: GuideArticle[] = [
       "使用率・勝率・対面傾向を踏まえたポケポケ最新環境の最強デッキTierです。サムネイルから各デッキのレシピ・評価記事へ移動できます。",
     toc: [
       { href: "#tier-table", label: "Tierランキング表" },
-      { href: "#how-to-use", label: "Tier表の見方" },
+      { href: "#deck-tier-criteria", label: "評価基準" },
+      { href: "#meta-outlook", label: "最新の環境考察" },
+      { href: "#meta-usage-top", label: "使用率上位デッキ" },
       { href: "#related", label: "関連のおすすめ" },
     ],
     sections: [
@@ -137,13 +283,70 @@ export const gameGuildGuides: GuideArticle[] = [
         },
       },
       {
-        id: "how-to-use",
-        heading: "Tier表の見方",
-        bullets: [
-          "SS：使用率・勝率ともに高く、環境の基準点になるデッキ",
-          "S：十分強いが、対面や事故率でSSより振れやすいデッキ",
-          "A以下：特定のメタや好み向き。完成度や相性を見て採用する",
+        id: "meta-outlook",
+        heading: "最新の環境考察",
+        paragraphs: [
+          "デュアルフュージョン（C1）以降のランクマは、メガ進化exの火力と悪・超の速攻が軸です。Game8・攻略大百科などが参考にするコミュニティ大会の使用率（Limitless Pocket など）でも、炎メガ・ドラゴンメガ・超タイプ・水軸が上位を占める傾向が続いています。",
+          "以下は大会帯のシェアと本サイトの Tier を突き合わせた「いま当たりやすい顔ぶれ」です。公式ランクマの勝率そのものではない点に留意してください。",
         ],
+        usageRanking: {
+          id: "meta-usage-top",
+          title: "使用率上位デッキ（コミュニティ大会帯の参考値）",
+          linkLabel: "攻略記事",
+          items: [
+            {
+              rank: 1,
+              name: "メガリザードンYex",
+              tier: "SS",
+              href: "/pokemon-tcg-pocket/decks/mega-charizard-y",
+              image: "/images/decks/mega-charizard-y.webp",
+            },
+            {
+              rank: 2,
+              name: "メガチルタリスex",
+              tier: "SS",
+              href: "/pokemon-tcg-pocket/decks/mega-altaria",
+              image: "/images/decks/mega-altaria.webp",
+            },
+            {
+              rank: 3,
+              name: "フーパex",
+              tier: "SS",
+              href: "/pokemon-tcg-pocket/decks/hoopa-ex",
+              image: "/images/decks/hoopa-ex.webp",
+            },
+            {
+              rank: 4,
+              name: "セグレイブ＆スイクンex",
+              tier: "S",
+              href: "/pokemon-tcg-pocket/decks/baxcalibur-suicune",
+              image: "/images/decks/baxcalibur-suicune.webp",
+            },
+            {
+              rank: 5,
+              name: "サザンドラ",
+              tier: "SS",
+              href: "/pokemon-tcg-pocket/decks/sazandora",
+              image: "/images/decks/sazandora.webp",
+            },
+          ],
+        },
+        table: {
+          caption: "いまの環境キーワード",
+          headers: ["キーワード", "内容"],
+          rows: [
+            [
+              "メガ進化ex",
+              "3ポイントリスクと高火力。メガリザードンY・メガチルタリスが代表格",
+            ],
+            ["悪・超速攻", "サザンドラ・ダークライ・フーパでテンポを取る構築が多い"],
+            [
+              "水・炎のS帯",
+              "セグ＆スイクン・エンテイexなど、メタ次第で伸びる第二集団",
+            ],
+            ["非exの強さ", "サザンドラのように打点1でも130連打で結果を残す型がある"],
+          ],
+        },
       },
       {
         id: "related",

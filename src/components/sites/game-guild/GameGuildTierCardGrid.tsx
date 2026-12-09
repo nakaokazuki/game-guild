@@ -125,12 +125,7 @@ function PackTierCell({ item }: { item: TierGridItem }) {
       className="gg-reroll-tier-pack__img"
     />
   );
-  return (
-    <div className="gg-reroll-tier-pack">
-      {img}
-      <p className="gg-reroll-tier-pack__name">{item.name}</p>
-    </div>
-  );
+  return <div className="gg-reroll-tier-pack">{img}</div>;
 }
 
 function CardTierCell({ item }: { item: TierGridItem }) {
