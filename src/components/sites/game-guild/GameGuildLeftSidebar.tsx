@@ -25,6 +25,9 @@ export function GameGuildLeftSidebar() {
               攻略情報
             </div>
             <ul>
+              <MenuLink href="/pokemon-tcg-pocket/guides/tier-ranking">
+                最強デッキ Tierランキング
+              </MenuLink>
               <MenuLink href="/pokemon-tcg-pocket/guides/rank-cant-win">
                 勝率を上げる手順
               </MenuLink>
