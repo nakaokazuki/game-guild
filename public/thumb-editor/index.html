@@ -89,7 +89,7 @@
     <section class="side-tabs mode-deck" id="deckSideTabs" role="tablist" aria-label="編集対象">
       <button type="button" class="tab is-active" data-side="left" id="leftSideTab">左カード</button>
       <button type="button" class="tab deck-split-only" data-side="right">右カード</button>
-      <button type="button" class="tab" data-side="title">タイトル帯</button>
+      <button type="button" class="tab" data-side="title">タイトル</button>
     </section>
 
     <section class="controls mode-deck" data-panel="left" aria-label="左カード">
@@ -162,21 +162,21 @@
       </div>
     </section>
 
-    <section class="controls mode-deck is-hidden" data-panel="title" aria-label="タイトル帯">
+    <section class="controls mode-deck is-hidden" data-panel="title" aria-label="タイトル">
       <label>
         デッキ名
         <input id="titleText" type="text" inputmode="text" autocomplete="off" />
       </label>
       <label>
-        黒帯の高さ <span id="bandVal"></span>
+        オレンジ背景の高さ <span id="bandVal"></span>
         <input id="bandHeight" type="range" min="36" max="120" step="1" />
       </label>
       <label>
-        黒帯の濃さ <span id="opacityVal"></span>
-        <input id="bandOpacity" type="range" min="20" max="90" step="1" />
+        オレンジ背景の濃さ <span id="opacityVal"></span>
+        <input id="bandOpacity" type="range" min="40" max="100" step="1" />
       </label>
       <label>
-        文字サイズ（帯に対する割合） <span id="fontVal"></span>
+        文字サイズ（背景に対する割合） <span id="fontVal"></span>
         <input id="fontRatio" type="range" min="40" max="90" step="1" />
       </label>
       <label>
