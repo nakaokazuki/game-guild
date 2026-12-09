@@ -52,6 +52,8 @@ export type GuideUsageRankItem = {
 
 export type GuideUsageRanking = {
   title: string;
+  /** ランキング行のリンク文言（省略時は「対策を見る」） */
+  linkLabel?: string;
   items: GuideUsageRankItem[];
 };
 
@@ -70,6 +72,16 @@ export type GuideSection = {
   /** subsections 冒頭の番号付き要約を出さない */
   hideStepSummary?: boolean;
   links?: { href: string; label: string }[];
+  /** TOP Tier表と同じサムネイルグリッド（リセマラ当たり用） */
+  rerollTierRanking?: boolean;
+  /** リセマラおすすめパックTierグリッド */
+  rerollPackTierRanking?: boolean;
+  /** リセマラTierグリッド直後の h3 注記 */
+  tierRankingFootnote?: {
+    id?: string;
+    heading: string;
+    paragraphs?: string[];
+  };
 };
 
 export type GuideArticle = {
@@ -244,6 +256,10 @@ export const gameGuildGuides: GuideArticle[] = [
         id: "related",
         heading: "関連のおすすめ",
         links: [
+          {
+            href: "/pokemon-tcg-pocket/guides/reroll-ranking",
+            label: "リセマラ当たりランキング｜終了ラインと狙うべきex",
+          },
           {
             href: "/pokemon-tcg-pocket/guides/rank-cant-win",
             label: "勝率を上げる手順｜ランクマッチで勝てない時の見直し方",
@@ -437,6 +453,144 @@ export const gameGuildGuides: GuideArticle[] = [
             ["サザンドラ", "グッズロックや展開阻害"],
           ],
         },
+      },
+      {
+        id: "related",
+        heading: "関連のおすすめ",
+        links: [
+          {
+            href: "/pokemon-tcg-pocket/guides/reroll-ranking",
+            label: "リセマラ当たりランキング｜終了ラインと狙うべきex",
+          },
+          {
+            href: "/pokemon-tcg-pocket/guides/lose-points",
+            label: "負けやすいポイント5選",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "reroll-ranking",
+    seoTitle:
+      "【ポケポケ】リセマラ当たりランキング｜終了ラインと狙うべきex",
+    title: "リセマラ当たりランキング｜終了ラインと狙うべきex",
+    description:
+      "ポケポケのリセマラ当たりTier表（SS〜C）。ゲームウィズ等のパック別当たりと本サイト環境Tierを突き合わせた評価。終了ライン・おすすめパックも解説。",
+    updatedAt: "2026-12-09",
+    thumbnail: "/images/decks/pikachu-df.webp",
+    lead:
+      "リセマラは「どのパックで引くか」と「どのexが当たりか」のセットで意味があります。下のTier表は、ゲームウィズ（2026年12月9日更新）のパック別当たり一覧と、Game Guild のランクマTierを照合して格付けしています。",
+    toc: [
+      { href: "#reroll-tier-table", label: "リセマラ当たりTier表" },
+      { href: "#pack-tier-table", label: "リセマラおすすめパックTier表" },
+      { href: "#stop-line", label: "終了ライン" },
+      { href: "#how-to", label: "やるべきか・時間の目安" },
+      { href: "#tutorial-pack", label: "チュートリアル固定枠" },
+      { href: "#related", label: "関連のおすすめ" },
+    ],
+    sections: [
+      {
+        id: "reroll-tier-table",
+        heading: "リセマラ当たりTier表【最新環境】",
+        rerollTierRanking: true,
+        tierRankingFootnote: {
+          id: "reroll-tier-criteria",
+          heading: "評価基準",
+          paragraphs: [
+            "たねexの即戦力・2進化の手間・コイン依存の少なさを軸にランク付けしています。",
+          ],
+        },
+      },
+      {
+        id: "pack-tier-table",
+        heading: "リセマラおすすめパックTier表【最新環境】",
+        rerollPackTierRanking: true,
+        tierRankingFootnote: {
+          id: "pack-tier-criteria",
+          heading: "評価基準",
+          paragraphs: [
+            "当たりカードの即戦力とリセマラの終了しやすさを踏まえて Tier 表に整理しています。",
+          ],
+        },
+      },
+      {
+        id: "stop-line",
+        heading: "リセマラ終了ライン",
+        paragraphs: [
+          "exを1種類でも2枚揃えば理想形ですが、絞ると確率は大きく下がるため、現実的には下表の妥協線が目安です。",
+        ],
+        bulletItems: [
+          {
+            text: "同じポケモンexを2枚（理想）",
+            detail:
+              "13パック程度でexが2枚出る確率は概ね30%近いが、同一exに絞ると数%まで下がるため、相当な根気が必要（ゲームウィズ）。",
+          },
+          {
+            text: "主軸ex1枚＋相性パーツ",
+            detail:
+              "デッキ中心のexに加え、たね・サポートまで引けたら大当たり。別パック収録のパーツはトレード前提になる場合あり。",
+          },
+          {
+            text: "ゴッドパック（レア封入）は内容次第",
+            detail:
+              "星1以上のみの5枚封入枠は超低確率。★2以上が少ない場合は続行も選択肢（ゲームウィズ）。",
+          },
+        ],
+        table: {
+          caption: "リセマラ終了ライン",
+          headers: ["引けたもの", "判断"],
+          rows: [
+            ["Tier表 SS の主軸ex 1枚", "終了推奨"],
+            ["Tier表 S の主軸ex 1枚＋汎用サポート", "終了可能"],
+            ["A以下のみ・主軸なし", "リセマラ推奨"],
+          ],
+        },
+      },
+      {
+        id: "how-to",
+        heading: "リセマラはやるべきか・時間の目安",
+        paragraphs: [
+          "ゲームウィズは「妥協しつつやっておくべき」とし、1回あたり約25分と記載しています。1日2パック無料のため、開始が1日遅れるごとに損が出る点から「1日以上かけない」ことも推奨されています。",
+        ],
+        bullets: [
+          "やり方・キープ手順はゲーム内ヘルプと任天堂アカウント連携の公式案内に従う",
+          "良い結果は連携アカウントに残し、別アカウントで再挑戦する",
+          "終了後はミッション・ひとりバトルでパック砂時計を稼ぎ、本サイトのデッキ記事で補完する",
+        ],
+      },
+      {
+        id: "tutorial-pack",
+        heading: "チュートリアル固定枠（最強の遺伝子）",
+        paragraphs: [
+          "ゲーム開始直後に「最強の遺伝子」から1パックを選ぶ枠は結果固定です。ゲームウィズは、ナッシーexが比較的強く、リザードンパック選択がおすすめとしています。",
+        ],
+        table: {
+          headers: ["選択", "固定の♦4相当", "チャレンジたね"],
+          rows: [
+            ["リザードン", "ナッシーex", "ヒトカゲ"],
+            ["ミュウツー", "ガラガラex", "フシギダネ"],
+            ["ピカチュウ", "ウインディex", "ゼニガメ"],
+          ],
+        },
+      },
+      {
+        id: "related",
+        heading: "関連のおすすめ",
+        links: [
+          {
+            href: "/pokemon-tcg-pocket#strong-cards",
+            label: "最強デッキ Tierランキング",
+          },
+          {
+            href: "/pokemon-tcg-pocket/guides/rank-cant-win",
+            label: "勝率を上げる手順｜ランクマッチで勝てない時の見直し方",
+          },
+          {
+            href: "/pokemon-tcg-pocket/guides/lose-points",
+            label: "負けやすいポイント5選",
+          },
+        ],
       },
     ],
   },

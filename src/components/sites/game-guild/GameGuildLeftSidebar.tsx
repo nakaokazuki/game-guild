@@ -28,6 +28,9 @@ export function GameGuildLeftSidebar() {
               <MenuLink href="/pokemon-tcg-pocket/guides/tier-ranking">
                 最強デッキ Tierランキング
               </MenuLink>
+              <MenuLink href="/pokemon-tcg-pocket/guides/reroll-ranking">
+                リセマラ当たりランキング
+              </MenuLink>
               <MenuLink href="/pokemon-tcg-pocket/guides/rank-cant-win">
                 勝率を上げる手順
               </MenuLink>

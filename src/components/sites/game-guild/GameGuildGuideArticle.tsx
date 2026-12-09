@@ -10,10 +10,20 @@ import type {
   GuideUsageRanking,
 } from "@/data/gameGuildGuides";
 import { getCardImage } from "@/data/cardImages";
+import { rerollTierCards } from "@/data/gameGuildRerollTierCards";
+import { rerollTierPacks } from "@/data/gameGuildRerollTierPacks";
 import { GameGuildArticleHero } from "./GameGuildArticleHero";
 import { GameGuildCardImage } from "./GameGuildCardImage";
 import { GameGuildCardSwapList } from "./GameGuildCardSwapList";
+import {
+  GameGuildTierCardGrid,
+  TIER_RANKS,
+  groupTierItems,
+} from "./GameGuildTierCardGrid";
 import { GameGuildTierRanking } from "./GameGuildTierRanking";
+
+const rerollTierGroups = groupTierItems(rerollTierCards);
+const rerollPackTierGroups = groupTierItems(rerollTierPacks);
 
 function GuideCardRow({ cards, label }: { cards: string[]; label: string }) {
   if (cards.length === 0) return null;
@@ -138,6 +148,7 @@ function GuideBulletList({
 }
 
 function GuideUsageRankList({ ranking }: { ranking: GuideUsageRanking }) {
+  const linkLabel = ranking.linkLabel ?? "対策を見る";
   return (
     <div className="gg-usage-rank" aria-label={ranking.title}>
       <p className="gg-usage-rank__title">{ranking.title}</p>
@@ -162,7 +173,7 @@ function GuideUsageRankList({ ranking }: { ranking: GuideUsageRanking }) {
               <span className="gg-usage-rank__name">{item.name}</span>
             </div>
             <a className="gg-usage-rank__link" href={item.href}>
-              対策を見る
+              {linkLabel}
             </a>
           </li>
         ))}
@@ -333,6 +344,50 @@ export function GameGuildGuideArticle({ guide }: { guide: GuideArticle }) {
                 {section.paragraphs?.map((p) => (
                   <p key={p.slice(0, 40)}>{p}</p>
                 ))}
+                {section.rerollTierRanking
+                  ? TIER_RANKS.map((tier) => (
+                      <GameGuildTierCardGrid
+                        key={tier}
+                        tier={tier}
+                        idPrefix="reroll-tier"
+                        layout="card"
+                        items={rerollTierGroups[tier].map((card) => ({
+                          key: card.id,
+                          name: card.name,
+                          image: card.image,
+                          href: card.href,
+                          linkAriaLabel: card.href
+                            ? `${card.name}デッキのレシピと評価`
+                            : undefined,
+                        }))}
+                      />
+                    ))
+                  : null}
+                {section.rerollPackTierRanking
+                  ? TIER_RANKS.map((tier) => (
+                      <GameGuildTierCardGrid
+                        key={tier}
+                        tier={tier}
+                        idPrefix="reroll-pack"
+                        layout="pack"
+                        items={rerollPackTierGroups[tier].map((pack) => ({
+                          key: pack.id,
+                          name: pack.name,
+                          image: pack.image,
+                        }))}
+                      />
+                    ))
+                  : null}
+                {section.tierRankingFootnote ? (
+                  <>
+                    <h3 id={section.tierRankingFootnote.id}>
+                      {section.tierRankingFootnote.heading}
+                    </h3>
+                    {section.tierRankingFootnote.paragraphs?.map((p) => (
+                      <p key={p.slice(0, 40)}>{p}</p>
+                    ))}
+                  </>
+                ) : null}
                 {section.subsections && section.subsections.length > 0 ? (
                   <GuideHowToSteps
                     steps={section.subsections}

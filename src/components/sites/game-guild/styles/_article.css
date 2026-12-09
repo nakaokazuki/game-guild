@@ -302,3 +302,59 @@
   border-radius: 0;
 }
 
+/* リセマラ当たりTier：カード画像・1行6枚 */
+.gg-site-root #gg-article-body .gg-tier-table.reroll-card-6col td {
+  width: 16.666%;
+  padding: 3px 2px;
+  vertical-align: top;
+}
+
+.gg-site-root .gg-reroll-tier-card {
+  margin: 0 auto;
+  max-width: 100%;
+}
+
+.gg-site-root .gg-reroll-tier-card__link {
+  display: block;
+  line-height: 0;
+}
+
+.gg-site-root .gg-reroll-tier-card__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #808080;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.gg-site-root .gg-reroll-tier-pack {
+  margin: 0 auto;
+  max-width: 100%;
+}
+
+.gg-site-root .gg-reroll-tier-pack__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #808080;
+  border-radius: 4px;
+  background: #fff;
+  object-fit: contain;
+}
+
+.gg-site-root .gg-reroll-tier-pack__name {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #333;
+  text-align: center;
+}
+
+/* リセマラおすすめパックTier：ブースター1行3枚 */
+.gg-site-root #gg-article-body .gg-tier-table.reroll-pack-3col td {
+  width: 33.333%;
+  padding: 4px 6px;
+  vertical-align: top;
+}
+

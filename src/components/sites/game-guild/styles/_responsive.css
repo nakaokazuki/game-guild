@@ -142,6 +142,22 @@
     padding: 2px;
   }
 
+  .gg-site-root #gg-article-body .gg-tier-table.reroll-card-6col td {
+    width: 16.666%;
+    min-width: 48px;
+    padding: 2px 1px;
+  }
+
+  .gg-site-root #gg-article-body .gg-tier-table.reroll-pack-3col td {
+    width: 33.333%;
+    min-width: 88px;
+    padding: 3px 4px;
+  }
+
+  .gg-site-root .gg-reroll-tier-pack__name {
+    font-size: 11px;
+  }
+
   .gg-site-root .gg-tier-heading__rank {
     font-size: 24px;
   }
