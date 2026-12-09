@@ -13,6 +13,7 @@ import { getCardImage } from "@/data/cardImages";
 import { GameGuildArticleHero } from "./GameGuildArticleHero";
 import { GameGuildCardImage } from "./GameGuildCardImage";
 import { GameGuildCardSwapList } from "./GameGuildCardSwapList";
+import { GameGuildTierRanking } from "./GameGuildTierRanking";
 
 function GuideCardRow({ cards, label }: { cards: string[]; label: string }) {
   if (cards.length === 0) return null;
@@ -342,6 +343,7 @@ export function GameGuildGuideArticle({ guide }: { guide: GuideArticle }) {
                 {section.usageRanking ? (
                   <GuideUsageRankList ranking={section.usageRanking} />
                 ) : null}
+                {section.showDeckTierRanking ? <GameGuildTierRanking /> : null}
                 {section.table ? <GuideDataTable table={section.table} /> : null}
                 <GuideBulletList
                   bullets={section.bullets}

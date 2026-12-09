@@ -25,11 +25,11 @@ const SITE_INFO_ARTICLES: SiteArticle[] = [
   {
     kind: "guide",
     href: "/pokemon-tcg-pocket",
-    title: "ポケポケ攻略TOP｜最強デッキランキング",
-    description: "最新環境のTier表とおすすめデッキへの導線。",
+    title: "ポケポケ攻略TOP｜おすすめデッキまとめ",
+    description: "攻略の見方とおすすめデッキレシピ一覧への導線。",
     thumbnail: DEFAULT_THUMB,
     publishedAt: SITE_LAUNCH,
-    updatedAt: SITE_LAUNCH,
+    updatedAt: "2026-12-09",
   },
   {
     kind: "guide",

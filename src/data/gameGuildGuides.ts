@@ -63,6 +63,8 @@ export type GuideSection = {
   bullets?: string[];
   bulletItems?: GuideBulletItem[];
   usageRanking?: GuideUsageRanking;
+  /** デッキTier表（SS〜C）をこの見出し下に表示 */
+  showDeckTierRanking?: boolean;
   table?: GuideTable;
   subsections?: GuideSubSection[];
   /** subsections 冒頭の番号付き要約を出さない */
@@ -86,6 +88,60 @@ export type GuideArticle = {
 
 /** ロングテール向けガイド記事（独自解説） */
 export const gameGuildGuides: GuideArticle[] = [
+  {
+    slug: "tier-ranking",
+    seoTitle:
+      "【ポケポケ】最強デッキ Tierランキング【最新環境】｜SS〜Cのおすすめ",
+    title: "ポケポケ最強デッキ Tierランキング【最新環境】",
+    description:
+      "ポケポケ最新環境の最強デッキTierランキング。使用率・勝率・対面傾向を踏まえたSS〜C表と、各デッキ記事への導線をまとめました。",
+    updatedAt: "2026-12-09",
+    thumbnail: "/images/decks/sazandora.webp",
+    lead:
+      "使用率・勝率・対面傾向を踏まえたポケポケ最新環境の最強デッキTierです。サムネイルから各デッキのレシピ・評価記事へ移動できます。",
+    toc: [
+      { href: "#tier-table", label: "Tierランキング表" },
+      { href: "#how-to-use", label: "Tier表の見方" },
+      { href: "#related", label: "関連のおすすめ" },
+    ],
+    sections: [
+      {
+        id: "tier-table",
+        heading: "Tierランキング表",
+        paragraphs: [
+          "現行環境で優先して触りたいデッキから順に並べています。まずはSS・S帯から立ち回りを覚えると、ランクマッチの勝率を上げやすいです。",
+        ],
+        showDeckTierRanking: true,
+      },
+      {
+        id: "how-to-use",
+        heading: "Tier表の見方",
+        bullets: [
+          "SS：使用率・勝率ともに高く、環境の基準点になるデッキ",
+          "S：十分強いが、対面や事故率でSSより振れやすいデッキ",
+          "A以下：特定のメタや好み向き。完成度や相性を見て採用する",
+        ],
+      },
+      {
+        id: "related",
+        heading: "関連のおすすめ",
+        links: [
+          {
+            href: "/pokemon-tcg-pocket/guides/rank-cant-win",
+            label: "勝率を上げる手順",
+          },
+          {
+            href: "/pokemon-tcg-pocket/guides/lose-points",
+            label: "負けやすいポイント5選",
+          },
+          {
+            href: "/pokemon-tcg-pocket#deck-list",
+            label: "おすすめデッキレシピ一覧",
+          },
+        ],
+      },
+    ],
+  },
   {
     slug: "lose-points",
     seoTitle:
@@ -231,7 +287,7 @@ export const gameGuildGuides: GuideArticle[] = [
                   "カード不足より先に、環境で勝っている構築に乗れているかを見ます。こだわり軸のまま連敗しているなら、Tier上位の完成度が高いデッキへ切り替えるのが最短です。",
                 links: [
                   {
-                    href: "/pokemon-tcg-pocket#strong-cards",
+                    href: "/pokemon-tcg-pocket/guides/tier-ranking",
                     label: "最強デッキ Tierランキング",
                   },
                 ],
