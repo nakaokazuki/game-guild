@@ -63,13 +63,15 @@ body {
   margin-bottom: 10px;
 }
 
-.template-tabs {
+.template-tabs,
+.layout-tabs {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
 
-.template-tab {
+.template-tab,
+.layout-tab {
   min-height: 48px;
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -79,10 +81,19 @@ body {
   font-weight: 700;
 }
 
-.template-tab.is-active {
+.template-tab.is-active,
+.layout-tab.is-active {
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
+}
+
+.deck-split-only.is-hidden {
+  display: none;
+}
+
+#deckSideTabs.is-single {
+  grid-template-columns: 1fr 1fr;
 }
 
 .mode-deck.is-hidden,
