@@ -37,11 +37,18 @@ const GUIDE_BASE = {
 /** @typedef {{id:string,name:string,src:string}} Card */
 /** @typedef {{slug:string,name:string,shortName:string,defaultLeft:string,defaultRight:string,pokemon:Card[]}} Deck */
 /** @typedef {"deck"|"guide"} TemplateId */
+/** @typedef {"split"|"single"} DeckLayout */
 
 const els = {
   deckSelect: document.getElementById("deckSelect"),
   leftCardSelect: document.getElementById("leftCardSelect"),
   rightCardSelect: document.getElementById("rightCardSelect"),
+  cardPickerTitle: document.getElementById("cardPickerTitle"),
+  leftCardLabel: document.getElementById("leftCardLabel"),
+  rightCardLabel: document.getElementById("rightCardLabel"),
+  leftSideTab: document.getElementById("leftSideTab"),
+  leftZoomLabel: document.getElementById("leftZoomLabel"),
+  deckSideTabs: document.getElementById("deckSideTabs"),
   titleText: document.getElementById("titleText"),
   bandHeight: document.getElementById("bandHeight"),
   bandOpacity: document.getElementById("bandOpacity"),
@@ -94,6 +101,8 @@ let rightCardId = "";
 let titleTouched = false;
 /** @type {TemplateId} */
 let template = "deck";
+/** @type {DeckLayout} */
+let deckLayout = "split";
 
 const pose = {
   leftOffsetX: DEFAULTS.leftOffsetX,
@@ -318,18 +327,45 @@ function drawSpeedLines(centerX, centerY, textWidth, fontSize) {
   }
 }
 
-function drawDeck() {
+function drawTitleBand(s) {
+  const bandTop = H - s.bandHeight;
+  ctx.fillStyle = `rgba(0,0,0,${s.bandOpacity})`;
+  ctx.fillRect(0, bandTop, W, s.bandHeight);
+
+  const fontSize = Math.max(18, Math.round(s.bandHeight * s.fontRatio));
+  ctx.fillStyle = "#ffffff";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.font = `${s.fontWeight} ${fontSize}px "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif`;
+  ctx.shadowColor = "rgba(0,0,0,0.55)";
+  ctx.shadowBlur = 2;
+  ctx.shadowOffsetY = 1;
+  ctx.fillText(s.title || "デッキ名", W / 2, bandTop + s.bandHeight / 2);
+  ctx.shadowColor = "transparent";
+  ctx.shadowBlur = 0;
+  ctx.shadowOffsetY = 0;
+}
+
+function drawDeckSingle(s) {
+  if (!leftImg) return;
+  drawCoverImage(
+    leftImg,
+    { x: W / 2, y: H * 0.38 },
+    s.leftZoom,
+    pose.leftOffsetX,
+    pose.leftOffsetY,
+    () => {
+      ctx.rect(0, 0, W, H);
+    },
+  );
+  drawTitleBand(s);
+}
+
+function drawDeckSplit(s) {
   if (!leftImg || !rightImg) return;
-  const s = stateFromControls();
   const { topX, bottomX, half } = slashAxis();
   const leftCenter = panelFaceCenter("left");
   const rightCenter = panelFaceCenter("right");
-
-  ctx.clearRect(0, 0, W, H);
-  ctx.fillStyle = "#0e0e14";
-  ctx.fillRect(0, 0, W, H);
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = "high";
 
   drawCoverImage(
     leftImg,
@@ -362,23 +398,23 @@ function drawDeck() {
   );
 
   drawSlash();
+  drawTitleBand(s);
+}
 
-  const bandTop = H - s.bandHeight;
-  ctx.fillStyle = `rgba(0,0,0,${s.bandOpacity})`;
-  ctx.fillRect(0, bandTop, W, s.bandHeight);
+function drawDeck() {
+  const s = stateFromControls();
 
-  const fontSize = Math.max(18, Math.round(s.bandHeight * s.fontRatio));
-  ctx.fillStyle = "#ffffff";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.font = `${s.fontWeight} ${fontSize}px "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif`;
-  ctx.shadowColor = "rgba(0,0,0,0.55)";
-  ctx.shadowBlur = 2;
-  ctx.shadowOffsetY = 1;
-  ctx.fillText(s.title || "デッキ名", W / 2, bandTop + s.bandHeight / 2);
-  ctx.shadowColor = "transparent";
-  ctx.shadowBlur = 0;
-  ctx.shadowOffsetY = 0;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = "#0e0e14";
+  ctx.fillRect(0, 0, W, H);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+
+  if (deckLayout === "single") {
+    drawDeckSingle(s);
+    return;
+  }
+  drawDeckSplit(s);
 }
 
 function drawGuide() {
@@ -550,6 +586,20 @@ function startDrag(evt) {
     };
     return;
   }
+  if (deckLayout === "single") {
+    if (!leftImg) return;
+    activeSide = "left";
+    setTab("left");
+    drag = {
+      kind: "deck",
+      side: "left",
+      startX: p.x,
+      startY: p.y,
+      originX: pose.leftOffsetX,
+      originY: pose.leftOffsetY,
+    };
+    return;
+  }
   if (!leftImg || !rightImg) return;
   const side = sideAtX(p.x);
   activeSide = side;
@@ -598,16 +648,58 @@ function endDrag() {
 }
 
 function setTab(side) {
-  activeSide = side;
+  const nextSide =
+    deckLayout === "single" && side === "right" ? "left" : side;
+  activeSide = nextSide;
   document.querySelectorAll(".mode-deck .tab").forEach((btn) => {
-    btn.classList.toggle("is-active", btn.getAttribute("data-side") === side);
+    btn.classList.toggle(
+      "is-active",
+      btn.getAttribute("data-side") === nextSide,
+    );
   });
   document.querySelectorAll(".mode-deck.controls[data-panel]").forEach((panel) => {
     panel.classList.toggle(
       "is-hidden",
-      panel.getAttribute("data-panel") !== side,
+      panel.getAttribute("data-panel") !== nextSide,
     );
   });
+}
+
+function setDeckLayout(next) {
+  deckLayout = next;
+  document.querySelectorAll(".layout-tab").forEach((btn) => {
+    const active = btn.getAttribute("data-deck-layout") === next;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-selected", active ? "true" : "false");
+  });
+  document.querySelectorAll(".deck-split-only").forEach((el) => {
+    el.classList.toggle("is-hidden", next === "single");
+  });
+  els.deckSideTabs?.classList.toggle("is-single", next === "single");
+  if (els.cardPickerTitle) {
+    els.cardPickerTitle.textContent =
+      next === "single" ? "カード" : "左右のカード";
+  }
+  if (els.leftCardLabel) {
+    els.leftCardLabel.textContent =
+      next === "single"
+        ? "カード（デッキ内ポケモン）"
+        : "左カード（デッキ内ポケモン）";
+  }
+  if (els.leftSideTab) {
+    els.leftSideTab.textContent = next === "single" ? "カード" : "左カード";
+  }
+  if (els.leftZoomLabel) {
+    els.leftZoomLabel.textContent = next === "single" ? "ズーム" : "左ズーム";
+  }
+  if (template === "deck") {
+    els.dragHint.textContent =
+      next === "single"
+        ? "ドラッグで位置調整"
+        : "左半分 / 右半分をドラッグで位置調整";
+    setTab(next === "single" ? "left" : activeSide);
+  }
+  draw();
 }
 
 function setGuideLineTab(line) {
@@ -640,13 +732,12 @@ function setTemplate(next) {
     el.classList.toggle("is-hidden", next !== "guide");
   });
   if (next === "deck") {
-    els.dragHint.textContent = "左半分 / 右半分をドラッグで位置調整";
-    setTab(activeSide);
+    setDeckLayout(deckLayout);
   } else {
     els.dragHint.textContent = "文字をドラッグ、または数値で位置調整";
     setGuideLineTab(activeGuideLine);
+    draw();
   }
-  draw();
 }
 
 function isLikelyMobile() {
@@ -757,6 +848,14 @@ function bind() {
     btn.addEventListener("click", () => {
       const next = btn.getAttribute("data-template") === "guide" ? "guide" : "deck";
       setTemplate(next);
+    });
+  });
+
+  document.querySelectorAll(".layout-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const next =
+        btn.getAttribute("data-deck-layout") === "single" ? "single" : "split";
+      setDeckLayout(next);
     });
   });
 
