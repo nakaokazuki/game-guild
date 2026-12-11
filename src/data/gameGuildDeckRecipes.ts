@@ -76,22 +76,20 @@ export const hybridRecipesBySlug: Record<string, DeckCard[]> = {
     { name: "ポケモンセンターのお姉さん", count: 1 },
   ],
 
-  // 出典: GameWith「エンテイexデッキ」（558500）※レシピ画像はサイト上JSのため Tier表掲載の Y＋エンテイ 型に近い Game8 リザードンY型へ寄せ済み要確認
+  // 出典: GameWith「エンテイexデッキ」（515392）メインレシピ（2026-12-11確認）
   "entei-ex": [
     { name: "エンテイex", count: 2 },
-    { name: "ヒトカゲ", count: 1 },
-    { name: "メガリザードンYex", count: 1 },
-    { name: "ふしぎなアメ", count: 2 },
+    { name: "ヒトカゲ", count: 2 },
+    { name: "リザード", count: 2 },
+    { name: "リザードン", count: 2 },
     { name: "モンスターボール", count: 2 },
+    { name: "フレイムパッチ", count: 2 },
+    { name: "しんかのきせき", count: 1 },
     { name: "博士の研究", count: 2 },
-    { name: "モノマネむすめ", count: 2 },
-    { name: "アカギ", count: 2 },
-    { name: "ナツメ", count: 1 },
-    { name: "レッド", count: 1 },
-    { name: "フレイムパッチ", count: 1 },
-    { name: "大きなマント", count: 1 },
-    { name: "ゴツゴツメット", count: 1 },
-    { name: "スピーダー", count: 1 },
+    { name: "ハルカ", count: 1 },
+    { name: "モノマネむすめ", count: 1 },
+    { name: "グリーンの挑発", count: 2 },
+    { name: "セレナの選択", count: 1 },
   ],
 
   // 出典: Game8 Tier2「ビークインex＆ツボツボex」（639708）
