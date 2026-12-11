@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { GameGuildShell } from "@/components/sites/game-guild/GameGuildShell";
 import { GameGuildDeckArticle } from "@/components/sites/game-guild/GameGuildDeckArticle";
 import { deckSlugList, getDeckBySlug } from "@/data/gameGuildDecks";
+import { withPokepokeTitlePrefix } from "@/lib/pageTitle";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -15,9 +16,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const deck = getDeckBySlug(slug);
-  if (!deck) return { title: "ポケポケ デッキ攻略" };
+  if (!deck) return { title: withPokepokeTitlePrefix("デッキ攻略") };
   return {
-    title: deck.seoTitle,
+    title: withPokepokeTitlePrefix(deck.seoTitle),
     description: deck.summary,
   };
 }

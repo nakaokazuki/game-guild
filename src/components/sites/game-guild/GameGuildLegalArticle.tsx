@@ -4,13 +4,13 @@ type LegalSection = {
   heading: string;
   paragraphs?: string[];
   bullets?: string[];
+  links?: { href: string; label: string }[];
 };
 
 type GameGuildLegalArticleProps = {
   title: string;
   updatedAt: string;
   lead: string;
-  thumbnail: string;
   sections: LegalSection[];
 };
 
@@ -18,7 +18,6 @@ export function GameGuildLegalArticle({
   title,
   updatedAt,
   lead,
-  thumbnail,
   sections,
 }: GameGuildLegalArticleProps) {
   return (
@@ -26,7 +25,6 @@ export function GameGuildLegalArticle({
       <div className="gg-panel gg-theme">
         <GameGuildArticleHero
           title={title}
-          thumbnail={thumbnail}
           updatedAt={updatedAt}
           author="Game Guild"
         />
@@ -46,6 +44,17 @@ export function GameGuildLegalArticle({
                   <ul>
                     {section.bullets.map((b) => (
                       <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                ) : null}
+                {section.links && section.links.length > 0 ? (
+                  <ul className="gg-guide-links">
+                    {section.links.map((link) => (
+                      <li key={link.href}>
+                        <a href={link.href} target="_blank" rel="noopener noreferrer">
+                          {link.label}
+                        </a>
+                      </li>
                     ))}
                   </ul>
                 ) : null}

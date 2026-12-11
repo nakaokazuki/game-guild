@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { GameGuildShell } from "@/components/sites/game-guild/GameGuildShell";
 import { GameGuildArticleHero } from "@/components/sites/game-guild/GameGuildArticleHero";
+import { SITE_CONTACT_EMAIL } from "@/lib/siteContact";
+import { withPokepokeTitlePrefix } from "@/lib/pageTitle";
 
 export const metadata: Metadata = {
-  title: "お問い合わせ｜ポケポケ攻略 Game Guild",
+  title: withPokepokeTitlePrefix("お問い合わせ｜Game Guild"),
   description:
     "Game Guild（ポケポケ攻略）へのお問い合わせ窓口です。記事の修正依頼・権利に関するご連絡などを受け付けます。",
 };
-
-const CONTACT_EMAIL = "contact.work0804@gmail.com";
 
 export default function ContactPage() {
   return (
@@ -17,8 +17,7 @@ export default function ContactPage() {
         <div className="gg-panel gg-theme">
           <GameGuildArticleHero
             title="お問い合わせ"
-            thumbnail="/images/decks/entei-ex.webp"
-            updatedAt="2026-12-05"
+            updatedAt="2026-12-09"
             author="Game Guild"
           />
 
@@ -33,7 +32,7 @@ export default function ContactPage() {
               </h2>
               <p>
                 メール：
-                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+                <a href={`mailto:${SITE_CONTACT_EMAIL}`}>{SITE_CONTACT_EMAIL}</a>
               </p>
               <p>
                 件名に「ポケポケ攻略」とご記載ください。内容を確認のうえ、数日以内に返信します（内容によりお時間をいただく場合があります）。

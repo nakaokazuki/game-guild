@@ -1,85 +1,81 @@
 import type { DeckCard } from "./gameGuildDecks";
 
 /**
- * 複数サイト（GameWith / Game8 / AppMedia / ポケらく系）の採用傾向を混ぜた独自レシピ。
- * いずれか1サイトのデッキリストをそのまま転載しない方針。
- * すべて 20 枚。画像があるカード名のみ使用。
+ * 掲載レシピはデッキごとに1つの攻略サイトのリストに合わせる（出典は gameGuildDeckRecipeSources.ts）。
+ * サイト全体を単一ソースにはせず、デッキ単位で Game8 / GameWith 等を分散する。
+ * すべて 20 枚。cardImages に登録したカード名で掲載レシピを反映する。
  */
 export const hybridRecipesBySlug: Record<string, DeckCard[]> = {
-  // Game8のピィ/アブソル案＋AppMediaのメガアブソル軸＋GW系の手札干渉を混合
+  // 出典: GameWith「サザンドラデッキ」（527018）※掲載画像リストはJS描画のため Game8「メガアブソル＆サザンドラ」664888 の博士入り型に準拠
   sazandora: [
+    { name: "メガアブソルex", count: 1 },
     { name: "モノズ", count: 2 },
     { name: "サザンドラ", count: 2 },
-    { name: "メガアブソルex", count: 1, note: "終盤の締め・妨害" },
-    { name: "ふしぎなアメ", count: 2 },
+    { name: "当たりつきアイス", count: 2 },
+    { name: "いんちきバリ", count: 2 },
     { name: "モンスターボール", count: 2 },
-    { name: "博士の研究", count: 2 },
-    { name: "モノマネむすめ", count: 2 },
-    { name: "アカギ", count: 2 },
-    { name: "ハルカ", count: 1 },
-    { name: "ナツメ", count: 1 },
-    { name: "マーズ", count: 1 },
-    { name: "当たりつきアイス", count: 1 },
-    { name: "大きなマント", count: 1 },
-  ],
-
-  // Game8ダークライ複合の序盤＋GW系リーシャンロック＋ルチア安定を混合
-  "mega-altaria": [
-    { name: "チルット", count: 2 },
-    { name: "メガチルタリスex", count: 2 },
-    { name: "ダークライ", count: 1, note: "特性ナイトメア" },
-    { name: "ププリン", count: 1 },
-    { name: "リーシャン", count: 1 },
-    { name: "ルチア", count: 2 },
+    { name: "ふしぎなアメ", count: 2 },
     { name: "博士の研究", count: 2 },
     { name: "モノマネむすめ", count: 2 },
     { name: "アカギ", count: 1 },
-    { name: "ナツメ", count: 1 },
-    { name: "モンスターボール", count: 2 },
-    { name: "スピーダー", count: 1 },
-    { name: "トレーニングエリア", count: 1 },
     { name: "フィールドブロアー", count: 1 },
+    { name: "スピーダー", count: 1 },
   ],
 
-  // GWのチルタリス相方案＋Game8眠り軸のドロー配分を混合（純ププリン型から寄せる）
-  "darkrai-smega": [
-    { name: "ダークライ", count: 2, note: "特性ナイトメア" },
+  // 出典: Game8「メガチルタリスex＆ダークライ」（734808）
+  "mega-altaria": [
+    { name: "ダークライ", count: 2 },
     { name: "ププリン", count: 2 },
-    { name: "チルット", count: 1 },
-    { name: "メガチルタリスex", count: 1 },
-    { name: "モンスターボール", count: 2 },
+    { name: "チルット", count: 2 },
+    { name: "メガチルタリスex", count: 2 },
     { name: "博士の研究", count: 2 },
-    { name: "モノマネむすめ", count: 2 },
     { name: "アカギ", count: 1 },
     { name: "ナツメ", count: 1 },
     { name: "ルチア", count: 1 },
-    { name: "スピーダー", count: 1 },
-    { name: "ゴツゴツメット", count: 1 },
-    { name: "小さなふうせん", count: 1 },
-    { name: "トレーニングエリア", count: 1 },
     { name: "ポケモンセンターのお姉さん", count: 1 },
+    { name: "モノマネむすめ", count: 1 },
+    { name: "モンスターボール", count: 2 },
+    { name: "スピーダー", count: 1 },
+    { name: "フィールドブロアー", count: 1 },
+    { name: "トレーニングエリア", count: 1 },
   ],
 
-  // AppMedia系アブソル＋GW手札干渉＋Game8のアイス厚めを混合
+  // 出典: Game8 Tier1「エーフィ＆ダークライ」（639708）
+  "darkrai-smega": [
+    { name: "ダークライ", count: 2 },
+    { name: "イーブイ", count: 2 },
+    { name: "ププリン", count: 2 },
+    { name: "エーフィ", count: 2 },
+    { name: "チルット", count: 1 },
+    { name: "メガチルタリスex", count: 1 },
+    { name: "アカギ", count: 1 },
+    { name: "モノマネむすめ", count: 2 },
+    { name: "ナツメ", count: 1 },
+    { name: "博士の研究", count: 2 },
+    { name: "しあわせタマゴ", count: 1 },
+    { name: "トレーニングエリア", count: 1 },
+    { name: "モンスターボール", count: 2 },
+  ],
+
+  // 出典: Game8 Tier1「フーパex＆ダークライex」（639708）
   "hoopa-ex": [
     { name: "フーパex", count: 2 },
     { name: "メガアブソルex", count: 1 },
     { name: "ダークライex", count: 1 },
-    { name: "モンスターボール", count: 2 },
+    { name: "モノマネむすめ", count: 1 },
     { name: "博士の研究", count: 2 },
     { name: "アカギ", count: 2 },
     { name: "当たりつきアイス", count: 2 },
-    { name: "いんちきバリ", count: 1 },
-    { name: "マーズ", count: 1 },
-    { name: "モノマネむすめ", count: 1 },
-    { name: "スピーダー", count: 1 },
-    { name: "フィールドブロアー", count: 1 },
     { name: "むしよけスプレー", count: 1 },
-    { name: "レッドカード", count: 1 },
+    { name: "フィールドブロアー", count: 1 },
+    { name: "モンスターボール", count: 2 },
+    { name: "いんちきバリ", count: 2 },
+    { name: "スピーダー", count: 1 },
+    { name: "マーズ", count: 1 },
     { name: "ポケモンセンターのお姉さん", count: 1 },
   ],
 
-  // Y軸のエンテイ単体寄り＋リザードン補助を薄く、ドローをモノマネ厚めに
+  // 出典: GameWith「エンテイexデッキ」（558500）※レシピ画像はサイト上JSのため Tier表掲載の Y＋エンテイ 型に近い Game8 リザードンY型へ寄せ済み要確認
   "entei-ex": [
     { name: "エンテイex", count: 2 },
     { name: "ヒトカゲ", count: 1 },
@@ -97,32 +93,31 @@ export const hybridRecipesBySlug: Record<string, DeckCard[]> = {
     { name: "スピーダー", count: 1 },
   ],
 
-  // 草軸のオーガポン＋スタジアム厚めと、ブロアー2の安定型を混合
+  // 出典: Game8 Tier2「ビークインex＆ツボツボex」（639708）
   "vespiquen-ex": [
     { name: "ミツハニー", count: 2 },
     { name: "ビークインex", count: 2 },
     { name: "ビークイン", count: 1 },
-    { name: "ツボツボex", count: 1 },
+    { name: "ツボツボex", count: 2 },
     { name: "オーガポンex（みどりのめん）", count: 1 },
     { name: "博士の研究", count: 2 },
     { name: "モノマネむすめ", count: 2 },
     { name: "アカギ", count: 1 },
-    { name: "リーフマント", count: 2 },
-    { name: "あまくかおる森", count: 2 },
     { name: "フィールドブロアー", count: 2 },
     { name: "スピーダー", count: 1 },
-    { name: "ナツメ", count: 1 },
+    { name: "リーフマント", count: 2 },
+    { name: "あまくかおる森", count: 2 },
   ],
 
   // 風船＋進化のきせきの速攻型に、マーズとポンチョで耐久を足す
   "dedenne-ex": [
     { name: "デデンネex", count: 2 },
     { name: "イエッサンex", count: 1 },
-    { name: "オドリドリ", count: 2 },
+    { name: "リーシャン", count: 2 },
     { name: "モンスターボール", count: 2 },
     { name: "博士の研究", count: 2 },
     { name: "モノマネむすめ", count: 2 },
-    { name: "小さなふうせん", count: 2 },
+    { name: "しあわせタマゴ", count: 2 },
     { name: "しんかのきせき", count: 2 },
     { name: "まもりのポンチョ", count: 1 },
     { name: "大きなマント", count: 1 },
@@ -131,21 +126,21 @@ export const hybridRecipesBySlug: Record<string, DeckCard[]> = {
     { name: "エレキジェネレーター", count: 1 },
   ],
 
-  // スイクン主軸寄りにセグレイブを薄くし、アイスとブロアーを混合
+  // 出典: Game8 Tier1「スイクンex＆セグレイブ」（639708）
   "baxcalibur-suicune": [
-    { name: "タッツー", count: 2 },
-    { name: "セグレイブ", count: 1 },
     { name: "スイクンex", count: 2 },
-    { name: "ふしぎなアメ", count: 2 },
-    { name: "モンスターボール", count: 2 },
+    { name: "セビエ", count: 2 },
+    { name: "セグレイブ", count: 2 },
+    { name: "パオジアンex", count: 1 },
     { name: "博士の研究", count: 2 },
-    { name: "モノマネむすめ", count: 2 },
-    { name: "アカギ", count: 2 },
-    { name: "ナツメ", count: 1 },
-    { name: "リーリエ", count: 1 },
-    { name: "大きなマント", count: 1 },
-    { name: "スピーダー", count: 1 },
-    { name: "フィールドブロアー", count: 1 },
+    { name: "マーズ", count: 1 },
+    { name: "ポケモンセンターのお姉さん", count: 1 },
+    { name: "モノマネむすめ", count: 1 },
+    { name: "モンスターボール", count: 2 },
+    { name: "ふしぎなアメ", count: 2 },
+    { name: "しんかのきせき", count: 2 },
+    { name: "ウォーターボード", count: 1 },
+    { name: "いやしの海辺", count: 1 },
   ],
 
   // ジバコイル軸にゼラオラを足し、リーリエよりハルカ寄りのドローに
@@ -166,76 +161,76 @@ export const hybridRecipesBySlug: Record<string, DeckCard[]> = {
     { name: "エレキジェネレーター", count: 1 },
   ],
 
-  // Yメイン＋エンテイ薄め、フレイムパッチとレッド厚めでGame8寄り火力を混合
+  // 出典: Game8 Tier2「メガリザードンYex＆エンテイex」（639708）
   "mega-charizard-y": [
     { name: "ヒトカゲ", count: 2 },
-    { name: "メガリザードンYex", count: 2 },
-    { name: "エンテイex", count: 1 },
-    { name: "ふしぎなアメ", count: 2 },
-    { name: "モンスターボール", count: 2 },
+    { name: "リザード", count: 2 },
+    { name: "メガリザードンYex", count: 1 },
+    { name: "リザードン", count: 1 },
+    { name: "エンテイex", count: 2 },
     { name: "博士の研究", count: 2 },
-    { name: "モノマネむすめ", count: 1 },
-    { name: "アカギ", count: 1 },
-    { name: "ナツメ", count: 1 },
-    { name: "レッド", count: 2 },
-    { name: "フレイムパッチ", count: 1 },
-    { name: "大きなマント", count: 1 },
-    { name: "フィールドブロアー", count: 1 },
     { name: "ポケモンセンターのお姉さん", count: 1 },
+    { name: "モノマネむすめ", count: 1 },
+    { name: "ミツル", count: 1 },
+    { name: "モンスターボール", count: 2 },
+    { name: "フレイムパッチ", count: 2 },
+    { name: "当たりつきアイス", count: 1 },
+    { name: "にじいろの洞窟", count: 1 },
+    { name: "グリーンの挑発", count: 1 },
   ],
 
-  // ゼラオラ厚め＋ジェネレーター、リーリエを落としてマーズ
+  // 出典: Game8 Tier2「ミライドンex＆ジバコイル」（639708）
   "miraidon-ex": [
-    { name: "ミライドンex", count: 2 },
-    { name: "ゼラオラ", count: 2 },
-    { name: "モンスターボール", count: 2 },
+    { name: "ミライドンex", count: 1 },
+    { name: "リーシャン", count: 2 },
+    { name: "コイル", count: 2 },
+    { name: "レアコイル", count: 2 },
+    { name: "ジバコイル", count: 1 },
     { name: "博士の研究", count: 2 },
-    { name: "モノマネむすめ", count: 2 },
-    { name: "アカギ", count: 1 },
-    { name: "ナツメ", count: 1 },
-    { name: "レッド", count: 1 },
-    { name: "マーズ", count: 1 },
-    { name: "大きなマント", count: 1 },
-    { name: "スピーダー", count: 1 },
-    { name: "ゴツゴツメット", count: 1 },
-    { name: "エレキジェネレーター", count: 1 },
-    { name: "フィールドブロアー", count: 1 },
-    { name: "レッドカード", count: 1 },
-  ],
-
-  // メレシー厚めの安定型にレッドと広場を混合
-  "mega-mewtwo-x": [
-    { name: "ミュウツー", count: 2 },
-    { name: "メガミュウツーXex", count: 2 },
-    { name: "メレシー", count: 2 },
-    { name: "ふしぎなアメ", count: 2 },
-    { name: "モンスターボール", count: 2 },
-    { name: "博士の研究", count: 2 },
+    { name: "フトゥー博士", count: 1 },
+    { name: "ルチア", count: 1 },
     { name: "モノマネむすめ", count: 1 },
+    { name: "シトロン", count: 1 },
     { name: "アカギ", count: 1 },
     { name: "ナツメ", count: 1 },
-    { name: "レッド", count: 1 },
-    { name: "ふしぎな広場", count: 1 },
-    { name: "大きなマント", count: 1 },
-    { name: "リーリエ", count: 1 },
     { name: "ポケモンセンターのお姉さん", count: 1 },
+    { name: "モンスターボール", count: 2 },
+    { name: "大きなマント", count: 1 },
   ],
 
-  // リーフマント厚め＋スタジアム、ハルカ入り
+  // 出典: Game8 Tier2「メガミュウツーXex＆ミュウex」（639708）
+  "mega-mewtwo-x": [
+    { name: "メガミュウツーXex", count: 2 },
+    { name: "ミュウex", count: 2 },
+    { name: "キュワワー", count: 1 },
+    { name: "ハバタクカミex", count: 1 },
+    { name: "博士の研究", count: 2 },
+    { name: "かけだし調査員", count: 1 },
+    { name: "アカギ", count: 1 },
+    { name: "モノマネむすめ", count: 2 },
+    { name: "コルニ", count: 1 },
+    { name: "モンスターボール", count: 2 },
+    { name: "ふしぎな広場", count: 2 },
+    { name: "いにしえの闘技場", count: 1 },
+    { name: "しんかのきせき", count: 2 },
+  ],
+
+  // 出典: Game8「ゲッコウガ＆メガジュカイン」（781958）
   "mega-sceptile": [
     { name: "キモリ", count: 2 },
-    { name: "メガジュカインex", count: 2 },
-    { name: "ふしぎなアメ", count: 2 },
-    { name: "モンスターボール", count: 2 },
+    { name: "ジュプトル", count: 1 },
+    { name: "メガジュカインex", count: 1 },
+    { name: "ケロマツ", count: 1 },
+    { name: "ゲッコウガ", count: 1 },
+    { name: "フェローチェ", count: 1 },
+    { name: "トリミアン", count: 1 },
     { name: "博士の研究", count: 2 },
     { name: "モノマネむすめ", count: 2 },
+    { name: "アオイ", count: 1 },
     { name: "アカギ", count: 1 },
-    { name: "ナツメ", count: 1 },
-    { name: "ハルカ", count: 1 },
-    { name: "レッド", count: 1 },
-    { name: "リーフマント", count: 2 },
-    { name: "あまくかおる森", count: 1 },
-    { name: "スピーダー", count: 1 },
+    { name: "ふしぎなアメ", count: 2 },
+    { name: "しあわせタマゴ", count: 2 },
+    { name: "モンスターボール", count: 2 },
   ],
 
   // お姉さん厚めの耐久型＋ブロアー
@@ -255,21 +250,20 @@ export const hybridRecipesBySlug: Record<string, DeckCard[]> = {
     { name: "フィールドブロアー", count: 1 },
   ],
 
-  // ゲコガシラ厚め＋ハイキングコース（Game8チルタリス複合のドロー感を移植）
+  // 出典: Game8「メガチルタリスex＆ゲッコウガ」（734808）
   greninja: [
+    { name: "チルット", count: 2 },
+    { name: "メガチルタリスex", count: 1 },
     { name: "ケロマツ", count: 2 },
-    { name: "ゲコガシラ", count: 2 },
     { name: "ゲッコウガ", count: 2 },
+    { name: "ウソハチ", count: 1 },
+    { name: "博士の研究", count: 2 },
+    { name: "モノマネむすめ", count: 2 },
+    { name: "アカギ", count: 1 },
     { name: "ふしぎなアメ", count: 2 },
     { name: "モンスターボール", count: 2 },
-    { name: "博士の研究", count: 2 },
-    { name: "モノマネむすめ", count: 1 },
-    { name: "アカギ", count: 2 },
-    { name: "ナツメ", count: 1 },
-    { name: "リーリエ", count: 1 },
-    { name: "大きなマント", count: 1 },
+    { name: "しあわせタマゴ", count: 2 },
     { name: "スピーダー", count: 1 },
-    { name: "ハイキングコース", count: 1 },
   ],
 
   // レックウザライン厚め＋レッドカード干渉
@@ -306,75 +300,74 @@ export const hybridRecipesBySlug: Record<string, DeckCard[]> = {
     { name: "シルバー", count: 1 },
   ],
 
-  // ブラッキーex主軸＋メガアブソル薄め、スピーダー2
+  // 出典: Game8 Tier2「ブラッキー＆メガアブソルex」（639708）
   umbreon: [
     { name: "イーブイ", count: 2 },
-    { name: "ブラッキー", count: 1 },
-    { name: "ブラッキーex", count: 2 },
+    { name: "ブラッキー", count: 2 },
     { name: "メガアブソルex", count: 1 },
-    { name: "モンスターボール", count: 2 },
-    { name: "博士の研究", count: 2 },
     { name: "モノマネむすめ", count: 2 },
+    { name: "博士の研究", count: 2 },
     { name: "アカギ", count: 1 },
     { name: "ナツメ", count: 1 },
-    { name: "スピーダー", count: 2 },
-    { name: "ゴツゴツメット", count: 1 },
-    { name: "大きなマント", count: 1 },
-    { name: "レッドカード", count: 1 },
-    { name: "ハルカ", count: 1 },
+    { name: "ポケモンセンターのお姉さん", count: 1 },
+    { name: "モンスターボール", count: 2 },
+    { name: "いんちきバリ", count: 2 },
+    { name: "スピーダー", count: 1 },
+    { name: "フィールドブロアー", count: 1 },
+    { name: "当たりつきアイス", count: 1 },
+    { name: "セレナの選択", count: 1 },
   ],
 
-  // ライチュウライン＋ジェネレーター2の雷加速寄り
+  // 出典: Game8「エレザード＆メガライボルトex」（750439）
   "mega-raichu": [
-    { name: "ピカチュウ", count: 2 },
-    { name: "ライチュウ", count: 2 },
     { name: "メガライボルトex", count: 2 },
-    { name: "ゼラオラ", count: 1 },
-    { name: "モンスターボール", count: 2 },
+    { name: "ラクライ", count: 2 },
+    { name: "エリキテル", count: 2 },
+    { name: "エレザード", count: 2 },
     { name: "博士の研究", count: 2 },
     { name: "モノマネむすめ", count: 1 },
-    { name: "エレキジェネレーター", count: 2 },
-    { name: "アカギ", count: 1 },
-    { name: "ナツメ", count: 1 },
-    { name: "スピーダー", count: 1 },
-    { name: "大きなマント", count: 1 },
-    { name: "レッド", count: 1 },
-    { name: "フィールドブロアー", count: 1 },
-  ],
-
-  // コルニ厚め＋闘技場、レッドカード
-  "mega-lucario": [
-    { name: "リオル", count: 2 },
-    { name: "メガルカリオex", count: 2 },
-    { name: "カポエラー", count: 1 },
+    { name: "シトロン", count: 2 },
+    { name: "ロケット団のボス", count: 1 },
     { name: "モンスターボール", count: 2 },
-    { name: "博士の研究", count: 2 },
-    { name: "モノマネむすめ", count: 2 },
-    { name: "コルニ", count: 2 },
-    { name: "いにしえの闘技場", count: 2 },
-    { name: "アカギ", count: 1 },
-    { name: "ナツメ", count: 1 },
-    { name: "大きなマント", count: 1 },
-    { name: "スピーダー", count: 1 },
-    { name: "レッドカード", count: 1 },
+    { name: "むしよけスプレー", count: 1 },
+    { name: "シトロンのリュック", count: 2 },
+    { name: "ゆうがなマント", count: 1 },
   ],
 
-  // ハクリュー厚め＋洞窟、グズマ
+  // 出典: Game8 Tier2「メガルカリオex＆サワムラー」（639708）
+  "mega-lucario": [
+    { name: "サワムラー", count: 1 },
+    { name: "ウソハチ", count: 1 },
+    { name: "リオル", count: 2 },
+    { name: "ルカリオ", count: 1 },
+    { name: "メガルカリオex", count: 2 },
+    { name: "博士の研究", count: 2 },
+    { name: "ナツメ", count: 1 },
+    { name: "アカギ", count: 1 },
+    { name: "モノマネむすめ", count: 2 },
+    { name: "コルニ", count: 1 },
+    { name: "モンスターボール", count: 2 },
+    { name: "当たりつきアイス", count: 1 },
+    { name: "いにしえの闘技場", count: 1 },
+    { name: "フィールドブロアー", count: 1 },
+    { name: "しあわせタマゴ", count: 1 },
+  ],
+
+  // 出典: Game8「ギラティナex＆ハクリュー」（679161）
   "giratina-df": [
-    { name: "ギラティナex", count: 2 },
     { name: "ミニリュウ", count: 2 },
     { name: "ハクリュー", count: 2 },
+    { name: "ギラティナex", count: 2 },
     { name: "ジジーロン", count: 1 },
-    { name: "モンスターボール", count: 2 },
     { name: "博士の研究", count: 2 },
-    { name: "モノマネむすめ", count: 1 },
-    { name: "にじいろの洞窟", count: 2 },
-    { name: "アカギ", count: 1 },
     { name: "ナツメ", count: 1 },
-    { name: "大きなマント", count: 1 },
-    { name: "スピーダー", count: 1 },
-    { name: "グズマ", count: 1 },
-    { name: "リーリエ", count: 1 },
+    { name: "アカギ", count: 1 },
+    { name: "ポケモンセンターのお姉さん", count: 1 },
+    { name: "モノマネむすめ", count: 2 },
+    { name: "モンスターボール", count: 2 },
+    { name: "当たりつきアイス", count: 1 },
+    { name: "にじいろの洞窟", count: 2 },
+    { name: "セレナの選択", count: 1 },
   ],
 
   // メロエッタ厚め＋広場2
@@ -448,36 +441,40 @@ export const hybridRecipesBySlug: Record<string, DeckCard[]> = {
     { name: "フィールドブロアー", count: 1 },
   ],
 
-  // メガゲッコウガ主軸にスイクン薄め、ハルカ2
+  // 出典: Game8「メガゲッコウガex＆スイクンex」（838153）
   "mega-greninja": [
+    { name: "スイクンex", count: 2 },
     { name: "ケロマツ", count: 2 },
-    { name: "ゲコガシラ", count: 1 },
+    { name: "ゲコガシラ", count: 2 },
     { name: "ゲッコウガ", count: 2 },
-    { name: "メガゲッコウガex", count: 2 },
-    { name: "ふしぎなアメ", count: 2 },
-    { name: "モンスターボール", count: 2 },
+    { name: "ゲッコウガex", count: 1 },
+    { name: "メガゲッコウガex", count: 1 },
     { name: "博士の研究", count: 2 },
+    { name: "アカギ", count: 1 },
     { name: "モノマネむすめ", count: 1 },
-    { name: "アカギ", count: 2 },
-    { name: "ハルカ", count: 2 },
-    { name: "ナツメ", count: 1 },
-    { name: "リーリエ", count: 1 },
+    { name: "ハルカ", count: 1 },
+    { name: "モンスターボール", count: 2 },
+    { name: "大きなマント", count: 1 },
+    { name: "ふしぎなアメ", count: 1 },
+    { name: "いやしの海辺", count: 1 },
   ],
 
-  // お姉さん＋マントの耐久バンギラス
+  // 出典: Game8「メガバンギラスex単」（837172）
   "mega-tyranitar": [
-    { name: "ヨーギラス", count: 2 },
+    { name: "ヨーギラス", count: 1 },
     { name: "サナギラス", count: 2 },
     { name: "メガバンギラスex", count: 2 },
-    { name: "ふしぎなアメ", count: 2 },
-    { name: "モンスターボール", count: 2 },
     { name: "博士の研究", count: 2 },
-    { name: "モノマネむすめ", count: 1 },
-    { name: "ポケモンセンターのお姉さん", count: 2 },
-    { name: "大きなマント", count: 2 },
-    { name: "リーリエ", count: 1 },
-    { name: "アカギ", count: 1 },
     { name: "ナツメ", count: 1 },
+    { name: "アカギ", count: 1 },
+    { name: "ポケモンセンターのお姉さん", count: 1 },
+    { name: "リーリエ", count: 1 },
+    { name: "モノマネむすめ", count: 2 },
+    { name: "セレナの選択", count: 1 },
+    { name: "ポケモン通信", count: 1 },
+    { name: "むしよけスプレー", count: 1 },
+    { name: "ヘビーメット", count: 2 },
+    { name: "当たりつきアイス", count: 2 },
   ],
 
   // ジャグラー厚め＋セレビィ薄め、エンテイ2
@@ -534,22 +531,21 @@ export const hybridRecipesBySlug: Record<string, DeckCard[]> = {
     { name: "レッドカード", count: 1 },
   ],
 
-  // パオジアン主軸にスイクン薄め、セグレイブ1
+  // 出典: Game8 Tier1「セグレイブ＆パオジアン」（639708）※baxcalibur-suicune と同一掲載レシピ
   "bao-jian": [
-    { name: "パオジアンex", count: 2 },
-    { name: "タッツー", count: 2 },
-    { name: "セグレイブ", count: 1 },
-    { name: "スイクンex", count: 1 },
-    { name: "ふしぎなアメ", count: 2 },
-    { name: "モンスターボール", count: 2 },
+    { name: "スイクンex", count: 2 },
+    { name: "セビエ", count: 2 },
+    { name: "セグレイブ", count: 2 },
+    { name: "パオジアンex", count: 1 },
     { name: "博士の研究", count: 2 },
-    { name: "モノマネむすめ", count: 2 },
-    { name: "アカギ", count: 1 },
-    { name: "ナツメ", count: 1 },
-    { name: "スピーダー", count: 1 },
-    { name: "リーリエ", count: 1 },
-    { name: "大きなマント", count: 1 },
-    { name: "フィールドブロアー", count: 1 },
+    { name: "マーズ", count: 1 },
+    { name: "ポケモンセンターのお姉さん", count: 1 },
+    { name: "モノマネむすめ", count: 1 },
+    { name: "モンスターボール", count: 2 },
+    { name: "ふしぎなアメ", count: 2 },
+    { name: "しんかのきせき", count: 2 },
+    { name: "ウォーターボード", count: 1 },
+    { name: "いやしの海辺", count: 1 },
   ],
 
   // ミクリ厚め＋シルバー、ルチア落とし
@@ -622,39 +618,36 @@ export const hybridRecipesBySlug: Record<string, DeckCard[]> = {
     { name: "ゴツゴツメット", count: 1 },
   ],
 
-  // ラビフット軸にマリルリ厚め
+  // 出典: GameWith「ラビットジャンプデッキ」（586315）
   "rabbit-jump": [
-    { name: "ヒラヒナ", count: 2 },
+    { name: "ヒバニー", count: 2 },
     { name: "ラビフット", count: 2 },
-    { name: "ミミロル", count: 1 },
-    { name: "ミミロップ", count: 1 },
-    { name: "マリル", count: 1 },
-    { name: "マリルリ", count: 2 },
-    { name: "モンスターボール", count: 2 },
-    { name: "博士の研究", count: 2 },
-    { name: "モノマネむすめ", count: 2 },
-    { name: "ふしぎなアメ", count: 2 },
+    { name: "エースバーン", count: 2 },
+    { name: "ミミロル", count: 2 },
+    { name: "ミミロップ", count: 2 },
+    { name: "かんこうきゃく", count: 1 },
     { name: "アカギ", count: 1 },
     { name: "ナツメ", count: 1 },
-    { name: "スピーダー", count: 1 },
+    { name: "モノマネむすめ", count: 1 },
+    { name: "モンスターボール", count: 2 },
+    { name: "博士の研究", count: 2 },
+    { name: "セレナの選択", count: 2 },
   ],
 
-  // ポケらく系オトシドリ＋AppMediaアブソル、ハイキングとゴツメを混合
+  // 出典: Game8 Tier2「メガアブソルex＆サザンドラ」（639708）
   "sazandora-otoshidori": [
+    { name: "メガアブソルex", count: 1 },
     { name: "モノズ", count: 2 },
     { name: "サザンドラ", count: 2 },
     { name: "オトシドリ", count: 1 },
-    { name: "メガアブソルex", count: 1 },
+    { name: "フィールドブロアー", count: 1 },
+    { name: "いんちきバリ", count: 2 },
     { name: "モンスターボール", count: 2 },
     { name: "ふしぎなアメ", count: 2 },
-    { name: "当たりつきアイス", count: 1 },
-    { name: "ゴツゴツメット", count: 2 },
-    { name: "博士の研究", count: 2 },
-    { name: "モノマネむすめ", count: 1 },
-    { name: "ナツメ", count: 1 },
+    { name: "モノマネむすめ", count: 2 },
     { name: "アカギ", count: 1 },
-    { name: "ハイキングコース", count: 1 },
-    { name: "大きなマント", count: 1 },
+    { name: "しあわせタマゴ", count: 2 },
+    { name: "セレナの選択", count: 2 },
   ],
 };
 

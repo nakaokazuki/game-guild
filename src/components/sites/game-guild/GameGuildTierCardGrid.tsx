@@ -26,6 +26,7 @@ export function GameGuildTierCardGrid({
   idPrefix = "tier",
   layout = "deck",
   columnsPerRow = 3,
+  tierLabel,
 }: {
   tier: TierRank;
   items: TierGridItem[];
@@ -33,6 +34,8 @@ export function GameGuildTierCardGrid({
   /** deck＝デッキサムネ横長3列 / card＝カード画像縦長6列 / pack＝パック画像6列 */
   layout?: TierGridLayout;
   columnsPerRow?: 3 | 6;
+  /** 指定時は Tier1 等の代わりに表示（銀海引く優先度など） */
+  tierLabel?: string;
 }) {
   if (items.length === 0) return null;
   const cols =
@@ -64,8 +67,14 @@ export function GameGuildTierCardGrid({
         className={`gg-tier-heading gg-tier-heading--${tier.toLowerCase()}`}
       >
         <span className="gg-tier-heading__rank">{tier}</span>
-        <span className="gg-tier-heading__label">
-          Tier{TIER_NUMBER[tier]}
+        <span
+          className={
+            tierLabel
+              ? "gg-tier-heading__label gg-tier-heading__label--desc"
+              : "gg-tier-heading__label"
+          }
+        >
+          {tierLabel ?? `Tier${TIER_NUMBER[tier]}`}
         </span>
       </div>
       <div className={tableClass}>

@@ -13,11 +13,22 @@ export type SiteArticle = {
   href: string;
   title: string;
   description: string;
-  thumbnail: string;
+  thumbnail?: string;
   publishedAt: string;
   updatedAt: string;
   tier?: "SS" | "S" | "A" | "B" | "C";
 };
+
+/** サイドバー「サイト情報」（運営・プライバシー・お問い合わせ） */
+export const SITE_INFO_PAGE_PATHS = new Set([
+  "/pokemon-tcg-pocket/about",
+  "/pokemon-tcg-pocket/privacy",
+  "/pokemon-tcg-pocket/contact",
+]);
+
+export function isSiteInfoPageArticle(article: SiteArticle): boolean {
+  return SITE_INFO_PAGE_PATHS.has(article.href);
+}
 
 const DEFAULT_THUMB = "/images/decks/sazandora.webp";
 const SITE_LAUNCH = "2026-12-05";
@@ -37,7 +48,6 @@ const SITE_INFO_ARTICLES: SiteArticle[] = [
     href: "/pokemon-tcg-pocket/about",
     title: "運営者情報",
     description: "Game Guild（ポケポケ攻略）の運営情報。",
-    thumbnail: "/images/decks/mega-altaria.webp",
     publishedAt: SITE_LAUNCH,
     updatedAt: SITE_LAUNCH,
   },
@@ -46,7 +56,6 @@ const SITE_INFO_ARTICLES: SiteArticle[] = [
     href: "/pokemon-tcg-pocket/privacy",
     title: "プライバシーポリシー",
     description: "個人情報の取り扱いに関する方針。",
-    thumbnail: "/images/decks/hoopa-ex.webp",
     publishedAt: SITE_LAUNCH,
     updatedAt: SITE_LAUNCH,
   },
@@ -55,7 +64,6 @@ const SITE_INFO_ARTICLES: SiteArticle[] = [
     href: "/pokemon-tcg-pocket/contact",
     title: "お問い合わせ",
     description: "サイトへの連絡先・問い合わせ方法。",
-    thumbnail: "/images/decks/entei-ex.webp",
     publishedAt: SITE_LAUNCH,
     updatedAt: SITE_LAUNCH,
   },

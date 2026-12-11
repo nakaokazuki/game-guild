@@ -60,7 +60,7 @@ export function GameGuildDeckArticle({ deck }: { deck: GameGuildDeck }) {
     <div className="gg-col-main">
       <div className="gg-panel gg-theme">
         <GameGuildArticleHero
-          title={deck.seoTitle.replace(/^【ポケポケ】/, "")}
+          title={deck.seoTitle}
           thumbnail={deck.image}
           updatedAt={deck.updatedAt}
         />

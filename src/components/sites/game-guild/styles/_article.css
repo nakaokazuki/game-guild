@@ -232,6 +232,13 @@
   letter-spacing: 0.02em;
 }
 
+.gg-site-root .gg-tier-heading__label--desc {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
 .gg-site-root .gg-tier-heading--ss {
   color: #e60012;
 }

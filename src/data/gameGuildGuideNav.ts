@@ -5,6 +5,10 @@ export const gameGuildGuideInfoNav = [
     label: "新パック「銀海の伝説」",
   },
   {
+    slug: "ginkai-pull-priority",
+    label: "銀海の伝説は引くべき？優先度",
+  },
+  {
     slug: "tier-ranking",
     label: "最強デッキ Tierランキング",
   },

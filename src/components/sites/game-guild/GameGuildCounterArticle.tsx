@@ -29,7 +29,7 @@ export function GameGuildCounterArticle({ data }: { data: DeckCounterPageData })
     <div className="gg-col-main">
       <div className="gg-panel gg-theme">
         <GameGuildArticleHero
-          title={seoTitle.replace(/^【ポケポケ】/, "")}
+          title={seoTitle}
           thumbnail={target.image}
           updatedAt={target.updatedAt}
         />

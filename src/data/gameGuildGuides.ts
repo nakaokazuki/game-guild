@@ -90,6 +90,16 @@ export type GuideSection = {
   rerollTierRanking?: boolean;
   /** リセマラおすすめパックTierグリッド */
   rerollPackTierRanking?: boolean;
+  /** 銀海の伝説・引く優先度（S〜B）カードTierグリッド */
+  ginkaiPullPriorityTierRanking?: boolean;
+  /** 引く優先度Tierグリッド直前の h3 */
+  pullPriorityTierHeading?: string;
+  /** セットで揃えるカード（本文中段） */
+  cardSetBundle?: { badge?: string; cards: string[]; caption?: string };
+  /** cardSetBundle の後に続く段落 */
+  paragraphsContinued?: string[];
+  /** h2 直下に中央揃えで並べるカード画像 */
+  headingCards?: string[];
   /** リセマラTierグリッド直後の h3 注記 */
   tierRankingFootnote?: {
     id?: string;
@@ -109,7 +119,6 @@ export type GuideArticle = {
   lead?: string;
   /** 冒頭の番号付き要約（回し方記事と同じ見た目） */
   summarySteps?: string[];
-  toc: { href: string; label: string }[];
   sections: (GuideSection & { id: string })[];
 };
 
@@ -126,18 +135,6 @@ export const gameGuildGuides: GuideArticle[] = [
     thumbnail: "/images/site/ginkai-no-densetsu.webp",
     lead:
       "拡張パック「銀海の伝説」は、島や海底洞窟を巡る冒険をテーマにルギアexをはじめ新カードが多数加入する新弾です。以下は公式発表・先行公開をもとに分かっている内容をまとめた記事です（実装前のため追記・修正がある場合があります）。",
-    toc: [
-      { href: "#release", label: "銀海の伝説の登場日時は？" },
-      { href: "#card-list", label: "収録カード一覧" },
-      { href: "#cards-mega-ex", label: "メガex" },
-      { href: "#cards-ex", label: "ex" },
-      { href: "#cards-pokemon", label: "ポケモン" },
-      { href: "#cards-goods", label: "グッズ" },
-      { href: "#cards-support", label: "サポート" },
-      { href: "#cards-stadium", label: "スタジアム" },
-      { href: "#rental", label: "レンタルデッキ" },
-      { href: "#related", label: "関連のおすすめ" },
-    ],
     sections: [
       {
         id: "release",
@@ -241,6 +238,144 @@ export const gameGuildGuides: GuideArticle[] = [
             href: "/pokemon-tcg-pocket/guides/reroll-ranking",
             label: "リセマラ当たりランキング",
           },
+          {
+            href: "/pokemon-tcg-pocket/guides/ginkai-pull-priority",
+            label: "銀海の伝説は引くべき？引く順番",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "ginkai-pull-priority",
+    seoTitle:
+      "【ポケポケ】銀海の伝説は引くべき？おすすめカードの優先度【12月16日】",
+    title: "銀海の伝説は引くべき？おすすめカードの優先度",
+    description:
+      "ポケポケ拡張パック「銀海の伝説」を引くべきか、誰向けか、しずんだ神殿・ポッチャマex・ルギアexなど引く順番を攻略サイトの事前評価を参考に整理。",
+    updatedAt: "2026-12-11",
+    thumbnail: "/images/site/ginkai-no-densetsu.webp",
+    sections: [
+      {
+        id: "verdict",
+        heading: "銀海の伝説は引くべき？",
+        paragraphs: [
+          "各SNSの事前評価では「環境を動かす主役はルギアex水デッキ」「環境全体に効くのはしずんだ神殿」という見方が多いです。ルギアexは「わだつみのあらし」で200ダメージを出せますが、使用後は自身のエネルギーをすべてトラッシュするため、専用グッズ「ぎんいろのはね」が実質セット扱いになります。",
+        ],
+        cardSetBundle: {
+          cards: ["ルギアex", "ぎんいろのはね"],
+          caption:
+            "わだつみのあらしのあとにトラッシュからエネルギーを戻す流れがルギア運用の前提。片方だけでは立ち回りが途切れやすい。",
+        },
+        paragraphsContinued: [
+          "課金目安の感覚として、「ルギアexを軸に水デッキを組みたい人は引く価値が高い」「まずレンタルで試してから判断」としています。コレクション目的なら表紙のルギア枠は別格ですが、強さだけを見るなら下の優先度表のS帯から狙うのがよいです。",
+        ],
+        pullPriorityTierHeading: "引く優先度",
+        ginkaiPullPriorityTierRanking: true,
+      },
+      {
+        id: "priority-cards",
+        heading: "環境に影響を与えるカード",
+        hideStepSummary: true,
+        subsectionNumbered: false,
+        cardGrid: "compact",
+        subsections: [
+          {
+            id: "pick-sunken-temple",
+            heading: "最優先格",
+            cards: ["しずんだ神殿"],
+            paragraphs: [
+              "お互いのベンチはワザ・特性のダメージを受けなくなるスタジアムです。ベンチ狙いがメタの上位にいる今の環境では、攻め側・守り側の双方が欲しがるカードです。自分のデッキがベンチダメージ型なら、相手が張ったときのスタジアム返し（フィールドブロアー等）もセットで考えてください。",
+            ],
+          },
+          {
+            id: "pick-piplup-lugia",
+            heading: "ポッチャマex・ルギアex・ぎんいろのはね",
+            cards: ["ポッチャマex", "ルギアex", "ぎんいろのはね"],
+            paragraphs: [
+              "ルギアexは下位ワザ「カッターウインド」50と「わだつみのあらし」200の二段構え。200は現環境でも最上位クラスの火力とされますが、エネトラッシュ後の再起動が課題です。ポッチャマexがベンチ加速、ぎんいろのはねがトラッシュ回収の役割を担うため、3枚をバランスよくデッキに含めることが必要です。",
+            ],
+          },
+          {
+            id: "pick-starmie-mega",
+            heading: "メガスターミーex・メガマフォクシーex",
+            cards: ["メガスターミーex", "メガマフォクシーex"],
+            paragraphs: [
+              "メガスターミーexは水メガの150連打枠。既にミロカロスexデッキなど水軸を回しているなら、新パックで火力を足す目的でも優先度が上がります。メガマフォクシーexはデュアルタイプのメガ進化exで、新規炎・超デッキの核としてレンタルデッキでも先行配信されています。",
+            ],
+            links: [
+              {
+                href: "/pokemon-tcg-pocket/decks/milotic-ex",
+                label: "ミロカロスexデッキ（現環境の水軸）",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "sunken-temple-weak-decks",
+        heading: "しずんだ神殿で弱体化するデッキ",
+        headingCards: ["しずんだ神殿"],
+        paragraphs: [
+          "しずんだ神殿が場にある間、お互いのベンチはワザ・特性によるダメージを受けません。ベンチ全体にダメージを飛ばす型や、削りからアカギでポイントを回収する型は、スタジアムが張られただけで勝ち筋が細くなります。",
+          "バトル場だけを攻める速攻デッキは影響が小さく、ベンチ狙いを軸にしている構築ほど、しずんだ神殿の引く優先を上げる理由になります。相手が張ったときはフィールドブロアーなどで返せるかも合わせて見てください。",
+        ],
+        usageRanking: {
+          id: "sunken-temple-weak-deck-list",
+          title: "代表例（ベンチへのダメージが勝ち筋の一部になる構築）",
+          linkLabel: "攻略記事",
+          items: [
+            {
+              rank: 1,
+              name: "フーパex",
+              tier: "SS",
+              href: "/pokemon-tcg-pocket/decks/hoopa-ex",
+              image: "/images/decks/hoopa-ex.webp",
+            },
+            {
+              rank: 2,
+              name: "ゲッコウガ",
+              tier: "A",
+              href: "/pokemon-tcg-pocket/decks/greninja",
+              image: "/images/decks/greninja.webp",
+            },
+            {
+              rank: 3,
+              name: "メガゲッコウガex",
+              tier: "C",
+              href: "/pokemon-tcg-pocket/decks/mega-greninja",
+              image: "/images/decks/mega-greninja.webp",
+            },
+            {
+              rank: 4,
+              name: "メガルカリオex",
+              tier: "B",
+              href: "/pokemon-tcg-pocket/decks/mega-lucario",
+              image: "/images/decks/mega-lucario.webp",
+            },
+          ],
+        },
+      },
+      {
+        id: "related",
+        heading: "関連のおすすめ",
+        links: [
+          {
+            href: "/pokemon-tcg-pocket/guides/ginkai-no-densetsu",
+            label: "銀海の伝説・登場日と収録カード一覧",
+          },
+          {
+            href: "/pokemon-tcg-pocket/guides/tier-ranking",
+            label: "最強デッキ Tierランキング",
+          },
+          {
+            href: "/pokemon-tcg-pocket/decks/milotic-ex",
+            label: "ミロカロスexデッキ（水メタの現状）",
+          },
+          {
+            href: "/pokemon-tcg-pocket/decks/hoopa-ex",
+            label: "フーパexデッキ（ベンチ狙いの代表）",
+          },
         ],
       },
     ],
@@ -256,13 +391,6 @@ export const gameGuildGuides: GuideArticle[] = [
     thumbnail: "/images/guides/tier-ranking.webp",
     lead:
       "使用率・勝率・対面傾向を踏まえたポケポケ最新環境の最強デッキTierです。サムネイルから各デッキのレシピ・評価記事へ移動できます。",
-    toc: [
-      { href: "#tier-table", label: "Tierランキング表" },
-      { href: "#deck-tier-criteria", label: "評価基準" },
-      { href: "#meta-outlook", label: "最新の環境考察" },
-      { href: "#meta-usage-top", label: "使用率上位デッキ" },
-      { href: "#related", label: "関連のおすすめ" },
-    ],
     sections: [
       {
         id: "tier-table",
@@ -379,15 +507,6 @@ export const gameGuildGuides: GuideArticle[] = [
     thumbnail: "/images/guides/lose-points.webp",
     lead:
       "構築や事故率を直しても勝率が戻らないときは、試合中のポイント管理を見直します。倒されてよい相手・残してはいけない相手を先に決めておくと、終盤の無理打ちが減ります。",
-    toc: [
-      { href: "#five-points", label: "負けやすいポイント5選" },
-      { href: "#point-calc", label: "ポイントの計算ズレ" },
-      { href: "#mega-early", label: "メガexの早出し" },
-      { href: "#bad-ex-trade", label: "不利なex交換" },
-      { href: "#switch-care", label: "ベンチ入れ替えへの無警戒" },
-      { href: "#bench-risk", label: "ベンチ晒しによる失点" },
-      { href: "#related", label: "関連のおすすめ" },
-    ],
     sections: [
       {
         id: "five-points",
@@ -491,17 +610,6 @@ export const gameGuildGuides: GuideArticle[] = [
       "ポケポケのランクマッチで勝てないときは、強いデッキ・負けやすいポイント・事故率の見直しに加え、カード不足でも勝つ方法と使用率の高いデッキへの対策を解説。",
     updatedAt: "2026-12-09",
     thumbnail: "/images/guides/rank-cant-win.webp",
-    toc: [
-      { href: "#check", label: "最初にやること" },
-      { href: "#strong-deck", label: "強いデッキを使う" },
-      { href: "#lose-points", label: "負けやすいポイントを把握する" },
-      { href: "#low-brick", label: "事故率を下げる" },
-      { href: "#few-cards", label: "カード不足でも勝つには" },
-      {
-        href: "#high-usage-counter",
-        label: "使用率の高いデッキの対策デッキを使う",
-      },
-    ],
     sections: [
       {
         id: "check",
@@ -695,14 +803,6 @@ export const gameGuildGuides: GuideArticle[] = [
     thumbnail: "/images/guides/reroll-ranking.webp",
     lead:
       "リセマラは「どのパックで引くか」と「どのexが当たりか」のセットで意味があります。下のTier表は、ゲームウィズ（2026年12月9日更新）のパック別当たり一覧と、Game Guild のランクマTierを照合して格付けしています。",
-    toc: [
-      { href: "#reroll-tier-table", label: "リセマラ当たりTier表" },
-      { href: "#pack-tier-table", label: "リセマラおすすめパックTier表" },
-      { href: "#stop-line", label: "終了ライン" },
-      { href: "#how-to", label: "やるべきか・時間の目安" },
-      { href: "#tutorial-pack", label: "チュートリアル固定枠" },
-      { href: "#related", label: "関連のおすすめ" },
-    ],
     sections: [
       {
         id: "reroll-tier-table",

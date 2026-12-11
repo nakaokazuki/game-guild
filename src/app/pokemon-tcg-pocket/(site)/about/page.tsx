@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
 import { GameGuildShell } from "@/components/sites/game-guild/GameGuildShell";
 import { GameGuildLegalArticle } from "@/components/sites/game-guild/GameGuildLegalArticle";
+import {
+  SITE_CONTACT_EMAIL,
+  SITE_HUB_URL,
+} from "@/lib/siteContact";
+import { withPokepokeTitlePrefix } from "@/lib/pageTitle";
 
 export const metadata: Metadata = {
-  title: "運営者情報｜ポケポケ攻略 Game Guild",
+  title: withPokepokeTitlePrefix("運営者情報｜Game Guild"),
   description:
     "Game Guild（ポケポケ攻略）の運営者情報です。サイトの目的・権利表記・連絡先について記載しています。",
 };
@@ -13,27 +18,34 @@ export default function AboutPage() {
     <GameGuildShell pankuzuTitle="運営者情報">
       <GameGuildLegalArticle
         title="運営者情報"
-        updatedAt="2026-12-05"
-        thumbnail="/images/decks/mega-altaria.webp"
+        updatedAt="2026-12-09"
         lead="本ページは、Game Guild（ポケポケ攻略）の運営に関する情報を公開するものです。"
         sections={[
           {
             heading: "サイト情報",
             bullets: [
               "サイト名：Game Guild（ポケポケ攻略）",
-              "URL：/pokemon-tcg-pocket",
+              `URL：${SITE_HUB_URL}`,
               "内容：ポケモンカードアプリ『Pokémon Trading Card Game Pocket』（ポケポケ）の攻略情報",
             ],
           },
           {
             heading: "運営者",
             bullets: [
-              "運営者名：Game Guild 編集部",
-              "公開責任者：サイト管理人",
-              "連絡先：お問い合わせページより受付",
+              "運営形態：個人による運営",
+              "サイト表記名：Game Guild",
+              "公開責任者：サイト運営者（本人）",
+              `連絡先メール：${SITE_CONTACT_EMAIL}`,
+              "連絡先ページ：/pokemon-tcg-pocket/contact",
             ],
             paragraphs: [
-              "個人情報の保護のため、住所・電話番号等の詳細は必要に応じて個別にご案内します。広告審査・権利者からの正式な照会には誠実に対応します。",
+              "広告掲載の審査、権利者からの正式な照会、プライバシーに関するお問い合わせには、上記メールまたはお問い合わせページより対応します。住所・電話番号は、法令上の請求や正式な照会があった場合に、メールにて個別にお伝えします。",
+            ],
+            links: [
+              {
+                href: "/pokemon-tcg-pocket/contact",
+                label: "お問い合わせページへ",
+              },
             ],
           },
           {

@@ -13,19 +13,29 @@ function formatUpdatedAt(isoDate: string): string {
 
 export function GameGuildArticleCard({ article }: { article: SiteArticle }) {
   const updatedLabel = formatUpdatedAt(article.updatedAt);
+  const hasThumb = Boolean(article.thumbnail);
 
   return (
-    <a href={article.href} className="gg-article-card">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        className="gg-article-card__thumb"
-        src={article.thumbnail}
-        alt=""
-        width={640}
-        height={360}
-        loading="lazy"
-        decoding="async"
-      />
+    <a
+      href={article.href}
+      className={
+        hasThumb
+          ? "gg-article-card"
+          : "gg-article-card gg-article-card--no-thumb"
+      }
+    >
+      {hasThumb ? (
+        /* eslint-disable-next-line @next/next/no-img-element */
+        <img
+          className="gg-article-card__thumb"
+          src={article.thumbnail}
+          alt=""
+          width={640}
+          height={360}
+          loading="lazy"
+          decoding="async"
+        />
+      ) : null}
       <span className="gg-article-card__title">{article.title}</span>
       <p className="gg-article-card__date">
         <span className="gg-article-card__date-label">更新:</span>{" "}

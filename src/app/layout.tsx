@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Noto_Sans_JP, Zen_Maru_Gothic } from "next/font/google";
+import { GameGuildAdSense } from "@/components/sites/game-guild/GameGuildAdSense";
 import "./globals.css";
 
 const notoSans = Noto_Sans_JP({
@@ -37,6 +38,7 @@ export default function RootLayout({
         className="min-h-full"
         style={{ fontFamily: "var(--font-pp-sans), 'Hiragino Sans', sans-serif" }}
       >
+        <GameGuildAdSense />
         {children}
       </body>
     </html>

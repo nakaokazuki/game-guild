@@ -21,27 +21,38 @@ import {
   groupTierItems,
 } from "./GameGuildTierCardGrid";
 import { GameGuildTierRanking } from "./GameGuildTierRanking";
+import { withPokepokeTitlePrefix } from "@/lib/pageTitle";
+import { GameGuildCardSetBundle } from "./GameGuildCardSetBundle";
+import {
+  ginkaiPullPriorityCards,
+  ginkaiPullPriorityTierLabels,
+} from "@/data/gameGuildGinkaiPullPriority";
 
 const rerollTierGroups = groupTierItems(rerollTierCards);
 const rerollPackTierGroups = groupTierItems(rerollTierPacks);
+const ginkaiPullPriorityGroups = groupTierItems(ginkaiPullPriorityCards);
 
 function GuideCardRow({
   cards,
   label,
   variant = "compact",
+  align = "start",
 }: {
   cards: string[];
   label: string;
   variant?: "compact" | "gallery";
+  align?: "start" | "center";
 }) {
   if (cards.length === 0) return null;
   const isGallery = variant === "gallery";
+  const alignClass =
+    align === "center" ? " gg-guide-card-row--center" : "";
   return (
     <div
       className={
         isGallery
-          ? "gg-howto-cards gg-guide-card-row gg-howto-cards--gallery"
-          : "gg-howto-cards gg-guide-card-row"
+          ? `gg-howto-cards gg-guide-card-row gg-howto-cards--gallery${alignClass}`
+          : `gg-howto-cards gg-guide-card-row${alignClass}`
       }
       aria-label={label}
     >
@@ -307,12 +318,16 @@ function GuideHowToSteps({
 
 export function GameGuildGuideArticle({ guide }: { guide: GuideArticle }) {
   const [tocOpen, setTocOpen] = useState(true);
+  const tocItems = guide.sections.map((section) => ({
+    href: `#${section.id}`,
+    label: section.heading,
+  }));
 
   return (
     <div className="gg-col-main">
       <div className="gg-panel gg-theme">
         <GameGuildArticleHero
-          title={guide.title}
+          title={withPokepokeTitlePrefix(guide.title)}
           thumbnail={guide.thumbnail}
           updatedAt={guide.updatedAt}
         />
@@ -361,7 +376,7 @@ export function GameGuildGuideArticle({ guide }: { guide: GuideArticle }) {
               </p>
               {tocOpen ? (
                 <ol className="toc_list">
-                  {guide.toc.map((item) => (
+                  {tocItems.map((item) => (
                     <li key={item.href}>
                       <a href={item.href}>{item.label}</a>
                     </li>
@@ -451,9 +466,48 @@ export function GameGuildGuideArticle({ guide }: { guide: GuideArticle }) {
                     </span>
                   </div>
                 ) : null}
+                {section.headingCards && section.headingCards.length > 0 ? (
+                  <GuideCardRow
+                    cards={section.headingCards}
+                    label={section.heading}
+                    variant={section.cardGrid ?? "compact"}
+                    align="center"
+                  />
+                ) : null}
                 {section.paragraphs?.map((p) => (
                   <p key={p.slice(0, 40)}>{p}</p>
                 ))}
+                {section.cardSetBundle ? (
+                  <GameGuildCardSetBundle
+                    badge={section.cardSetBundle.badge}
+                    cards={section.cardSetBundle.cards}
+                    caption={section.cardSetBundle.caption}
+                  />
+                ) : null}
+                {section.paragraphsContinued?.map((p) => (
+                  <p key={p.slice(0, 40)}>{p}</p>
+                ))}
+                {section.pullPriorityTierHeading ? (
+                  <h3 id={`${section.id}-pull-priority`}>
+                    {section.pullPriorityTierHeading}
+                  </h3>
+                ) : null}
+                {section.ginkaiPullPriorityTierRanking
+                  ? (["S", "A", "B"] as const).map((tier) => (
+                      <GameGuildTierCardGrid
+                        key={tier}
+                        tier={tier}
+                        idPrefix="ginkai-pull"
+                        layout="card"
+                        tierLabel={ginkaiPullPriorityTierLabels[tier]}
+                        items={ginkaiPullPriorityGroups[tier].map((card) => ({
+                          key: card.id,
+                          name: card.name,
+                          image: card.image,
+                        }))}
+                      />
+                    ))
+                  : null}
                 {section.rerollTierRanking
                   ? TIER_RANKS.map((tier) => (
                       <GameGuildTierCardGrid

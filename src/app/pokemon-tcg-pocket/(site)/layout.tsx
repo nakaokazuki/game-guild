@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import "@/components/sites/game-guild/styles/index.css";
+import { withPokepokeTitlePrefix } from "@/lib/pageTitle";
 
 export const metadata: Metadata = {
-  title: "ポケポケ攻略｜最強デッキ・ランクマ・パックおすすめ【最新】",
+  title: withPokepokeTitlePrefix(
+    "攻略｜最強デッキ・ランクマ・パックおすすめ【最新】",
+  ),
   description:
     "ポケポケ（ポケモンカードアプリ）の最新攻略。最強デッキのTier、ランクマのおすすめ構築、各デッキのレシピ・評価・対策をまとめて掲載。",
 };

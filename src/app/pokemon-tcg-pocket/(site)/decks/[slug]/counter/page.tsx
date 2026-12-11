@@ -8,6 +8,7 @@ import {
   counterTargetSlugList,
   getCounterPageData,
 } from "@/data/gameGuildDeckCounterAccess";
+import { withPokepokeTitlePrefix } from "@/lib/pageTitle";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -20,9 +21,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const data = getCounterPageData(slug);
-  if (!data) return { title: "ポケポケ 対策デッキ" };
+  if (!data) return { title: withPokepokeTitlePrefix("対策デッキ") };
   return {
-    title: buildCounterSeoTitle(data.target),
+    title: withPokepokeTitlePrefix(buildCounterSeoTitle(data.target)),
     description: buildCounterSummary(data.target),
   };
 }
