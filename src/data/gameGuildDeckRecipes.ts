@@ -41,6 +41,7 @@ export const hybridRecipesBySlug: Record<string, DeckCard[]> = {
   ],
 
   // 出典: Game8 Tier1「エーフィ＆ダークライ」（639708）
+  // エーフィは進撃パラドックス（B3a-020）のさいみんはどう版
   "darkrai-smega": [
     { name: "ダークライ", count: 2 },
     { name: "イーブイ", count: 2 },
