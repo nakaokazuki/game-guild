@@ -137,7 +137,7 @@ const gameGuildDecksBase: DeckDefinition[] = [
     image: "/images/decks/mega-altaria.webp",
     updatedAt: UPDATED,
     summary:
-      "ポケポケ最新環境のメガチルタリスデッキ攻略。レシピ・評価・対策と立ち位置の要点。ベンチ3体条件で2エネ130打点。ププリン＆ダークライの序盤ねむりとリーシャンロックを混ぜた複合構築。",
+      "ポケポケ最新環境のメガチルタリスデッキ攻略。レシピ・評価・対策と立ち位置の要点。ベンチ3体条件で2エネ130打点。ププリン＆ダークライの序盤ねむりとチルット展開を混ぜた複合構築。",
     scores: {
       immediacy: 8,
       stability: 7,
@@ -178,19 +178,19 @@ const gameGuildDecksBase: DeckDefinition[] = [
         body: "ねむり状態の相手に継続ダメージ。ベンチ運用が基本で、メガチルタリスの削りを助ける。",
       },
       {
-        name: "リーシャン",
-        role: "展開阻害",
-        body: "グッズロックでふしぎなアメ軸を止める。先行時の制圧力が特に高い。",
+        name: "スピーダー",
+        role: "入れ替え",
+        body: "疲弊したププリンやダークライを退避し、メガチルタリスへ繋ぐ。",
       },
       {
         name: "ルチア",
         role: "たねサーチ",
-        body: "HP50以下のたねを2枚サーチ。チルットやリーシャンの展開を一気に揃える。",
+        body: "HP50以下のたねを2枚サーチ。チルットやププリンの展開を一気に揃える。",
       },
     ],
     strengths: [
       "ベンチ条件が満たせれば序盤から高打点が出せる",
-      "ねむりとグッズロックで相手のテンポを二重に削れる",
+      "ねむりと展開速度で相手のテンポを二重に削れる",
       "弱点が一貫しにくく、相方の入れ替え余地が広い",
     ],
     weaknesses: [
@@ -256,9 +256,9 @@ const gameGuildDecksBase: DeckDefinition[] = [
         body: "手札を温存したまま回転し、ねむり札と進化札の再現性を上げる。",
       },
       {
-        name: "スピーダー",
-        role: "入れ替え",
-        body: "疲弊したププリンを退避し、メガチルタリスやダークライへ繋ぐ。",
+        name: "エーフィ",
+        role: "サブアタッカー",
+        body: "ねむりで稼いだ盤面から追加の点数を取り、メガチルタリスの負担を減らす。",
       },
     ],
     strengths: [
@@ -531,14 +531,14 @@ const gameGuildDecksBase: DeckDefinition[] = [
         body: "特性でバトル場を毎ターン20回復。打ち合いの交換比を稼ぐ。",
       },
       {
-        name: "オドリドリ",
-        role: "ex対策",
-        body: "exのワザダメージを防ぎ、デデンネが出せない対面の壁になる。",
+        name: "リーシャン",
+        role: "展開阻害",
+        body: "グッズロックで進化軸を止め、デデンネが出せない対面の壁にもなる。",
       },
       {
-        name: "小さなふうせん",
-        role: "どうぐ・逃げ",
-        body: "打点条件を満たしつつ、逃げコストを下げて入れ替えを楽にする。",
+        name: "まもりのポンチョ",
+        role: "どうぐ・耐久",
+        body: "打点条件を満たしつつ、被ダメを抑えて入れ替えを楽にする。",
       },
       {
         name: "しんかのきせき",
@@ -604,17 +604,17 @@ const gameGuildDecksBase: DeckDefinition[] = [
       {
         name: "ふしぎなアメ",
         role: "進化加速",
-        body: "タッツーからセグレイブへの最短進化。ロック対策が重要。",
+        body: "セビエからセグレイブへの最短進化。ロック対策が重要。",
       },
       {
-        name: "リーリエ",
-        role: "ドロー",
-        body: "必要なパーツを引き込み、エンジン完成の再現性を上げる。",
+        name: "ポケモンセンターのお姉さん",
+        role: "回復",
+        body: "エースを残し、エンジン完成後の手数を伸ばす。",
       },
       {
-        name: "スピーダー",
-        role: "入れ替え",
-        body: "エンジンが倒されそうなときに退避し、スイクンへ繋ぐ。",
+        name: "パオジアンex",
+        role: "サブ・狙撃",
+        body: "スイクン以外の勝ち筋として、ベンチ狙撃で点数を稼ぐ。",
       },
     ],
     strengths: [
@@ -669,7 +669,7 @@ const gameGuildDecksBase: DeckDefinition[] = [
         body: "高い耐久と安定した打点で長期戦を有利にする。無理な高打点レースを避ける。",
       },
       {
-        name: "ミライドンex",
+        name: "ゼラオラ",
         role: "加速・追加圧",
         body: "ジバコイルの準備を早め、追加の制圧力を出す。",
       },
@@ -692,7 +692,7 @@ const gameGuildDecksBase: DeckDefinition[] = [
     strengths: [
       "耐久が高く、長期戦で勝ちやすい",
       "進化後の安定感があり、ミスが少ない",
-      "ミライドン同梱で加速と勝ち筋が増える",
+      "ゼラオラ同梱で加速と勝ち筋が増える",
     ],
     weaknesses: [
       "超高速デッキに展開負けしやすい",
@@ -738,7 +738,7 @@ const gameGuildDecksBase: DeckDefinition[] = [
       {
         name: "メガリザードンYex",
         role: "メインアタッカー",
-        body: "高打点で試合を決める核。アメ経由の最速進化が勝敗を分ける。",
+        body: "高打点で試合を決める核。リザード経由の進化再現性が勝敗を分ける。",
       },
       {
         name: "エンテイex",
@@ -746,14 +746,14 @@ const gameGuildDecksBase: DeckDefinition[] = [
         body: "リザードン完成までの点数稼ぎとテンポ維持を担当する。",
       },
       {
-        name: "ふしぎなアメ",
-        role: "進化加速",
-        body: "ヒトカゲからメガリザードンへの最短ルート。最優先で確保する。",
+        name: "フレイムパッチ",
+        role: "エネ加速",
+        body: "交代後もすぐ殴れる状態を作り、フィニッシュを早める。",
       },
       {
-        name: "レッド",
-        role: "打点補強",
-        body: "ワンパンラインを作り、高耐久相手を仕留める。",
+        name: "ミツル",
+        role: "サポート",
+        body: "進化・手札の再現性を上げ、事故を減らす。",
       },
       {
         name: "モノマネむすめ",
@@ -814,19 +814,19 @@ const gameGuildDecksBase: DeckDefinition[] = [
         body: "エネルギー加速と打点で試合を進める雷の核。",
       },
       {
-        name: "ゼラオラ",
-        role: "サブ・加速",
-        body: "追加の雷圧と盤面補助。ミライドンの負担を減らす。",
+        name: "リーシャン",
+        role: "展開阻害",
+        body: "グッズロックで相手の進化を遅らせ、ミライドンの負担を減らす。",
       },
       {
-        name: "レッド",
-        role: "打点補強",
-        body: "確定ラインを伸ばし、高HP相手を仕留める。",
+        name: "ジバコイル",
+        role: "耐久・追加圧",
+        body: "高耐久で盤面を支え、確定ラインを伸ばす。",
       },
       {
-        name: "スピーダー",
-        role: "入れ替え",
-        body: "疲弊したアタッカーを退避し、後続へ繋ぐ。",
+        name: "大きなマント",
+        role: "耐久",
+        body: "疲弊したアタッカーを残し、後続へ繋ぐ。",
       },
       {
         name: "アカギ",
@@ -882,20 +882,20 @@ const gameGuildDecksBase: DeckDefinition[] = [
       {
         name: "メガミュウツーXex",
         role: "メインアタッカー",
-        body: "高打点で押し切る核。アメ経由の進化再現性が勝敗を分ける。",
+        body: "高打点で押し切る核。準備が整ってからの表出が勝敗を分ける。",
       },
       {
-        name: "メレシー",
+        name: "キュワワー",
         role: "サポート",
         body: "盤面補助と繋ぎ。悪・鋼受けを意識した運用の軸になる。",
       },
       {
-        name: "ふしぎなアメ",
-        role: "進化加速",
-        body: "ミュウツーからメガミュウツーへの最短ルート。",
+        name: "ミュウex",
+        role: "サブ・育成",
+        body: "ベンチでエネルギーと盤面を整え、フィニッシュを助ける。",
       },
       {
-        name: "レッド",
+        name: "コルニ",
         role: "打点補強",
         body: "ワンパンラインを作り、高耐久を仕留める。",
       },
@@ -907,7 +907,7 @@ const gameGuildDecksBase: DeckDefinition[] = [
     ],
     strengths: [
       "決まったときの打点が高い",
-      "メレシー同梱で補助プランが取れる",
+      "キュワワー同梱で補助プランが取れる",
       "特定対面では一方的に勝てる",
     ],
     weaknesses: [
@@ -962,19 +962,19 @@ const gameGuildDecksBase: DeckDefinition[] = [
         body: "キモリからの最速進化に必須。",
       },
       {
-        name: "リーフマント",
+        name: "しあわせタマゴ",
         role: "耐久",
         body: "草ポケモンの生存ターンを延ばす。",
       },
       {
-        name: "レッド",
-        role: "打点補強",
+        name: "アカギ",
+        role: "点数化",
         body: "確定ラインを伸ばしてきぜつを取り切る。",
       },
       {
-        name: "スピーダー",
-        role: "入れ替え",
-        body: "疲弊したアタッカーを退避する。",
+        name: "ゲッコウガ",
+        role: "補助・狙撃",
+        body: "削りと呼び出しでメガジュカインの負担を減らす。",
       },
     ],
     strengths: [
@@ -1110,9 +1110,9 @@ const gameGuildDecksBase: DeckDefinition[] = [
         body: "ケロマツからゲッコウガへの最短ルート。",
       },
       {
-        name: "ゲコガシラ",
-        role: "保険",
-        body: "アメが無いときの進化経路。枚数は絞る。",
+        name: "ケロマツ",
+        role: "進化元",
+        body: "ゲッコウガへの起点。アメと合わせて最速進化を狙う。",
       },
       {
         name: "モノマネむすめ",
@@ -1205,6 +1205,31 @@ const gameGuildDecksBase: DeckDefinition[] = [
   },
 ];
 
+function assertDeckContentMatchesRecipe(
+  slug: string,
+  recipe: DeckCard[],
+  howToPlay: HowToPlay,
+  keyRoles: KeyCardRole[],
+) {
+  const recipeNames = new Set(recipe.map((card) => card.name));
+  for (const step of howToPlay.steps) {
+    for (const card of step.cards) {
+      if (!recipeNames.has(card)) {
+        throw new Error(
+          `howToPlay card "${card}" is not in recipe for deck slug: ${slug}`,
+        );
+      }
+    }
+  }
+  for (const role of keyRoles) {
+    if (!recipeNames.has(role.name)) {
+      throw new Error(
+        `keyRole "${role.name}" is not in recipe for deck slug: ${slug}`,
+      );
+    }
+  }
+}
+
 function withHowToPlay(deck: DeckDefinition): GameGuildDeck {
   const howToPlay = howToPlayBySlug[deck.slug];
   if (!howToPlay) {
@@ -1214,6 +1239,7 @@ function withHowToPlay(deck: DeckDefinition): GameGuildDeck {
   if (!recipe) {
     throw new Error(`hybrid recipe missing for deck slug: ${deck.slug}`);
   }
+  assertDeckContentMatchesRecipe(deck.slug, recipe, howToPlay, deck.keyRoles);
   return { ...deck, recipe, howToPlay };
 }
 

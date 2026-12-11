@@ -119,9 +119,9 @@ export const gameGuildDecksExtra: DeckDefinition[] = [
         body: "たね相手への速攻と行動封じが強み。イーブイの最速進化から圧力をかける。",
       },
       {
-        name: "ブラッキーex",
-        role: "干渉",
-        body: "相手をバトル場へ引きずり出し、狙いを限定する。",
+        name: "いんちきバリ",
+        role: "打点補助",
+        body: "ブラッキーの削りをラインに合わせ、アカギ前の確定数を作る。",
       },
       {
         name: "メガアブソルex",
@@ -192,22 +192,22 @@ export const gameGuildDecksExtra: DeckDefinition[] = [
         body: "逃げ0と取得ポイント×追加打点が核。先に1点取ってから本領。",
       },
       {
-        name: "ライチュウ",
+        name: "ラクライ",
         role: "序盤アタッカー",
         body: "ポイント先行のために序盤から攻める。",
       },
       {
-        name: "エレキジェネレーター",
+        name: "シトロン",
         role: "加速",
-        body: "エネ加速が決まるとテンポが大きく跳ねる。",
+        body: "シトロンのリュックと合わせてテンポを跳ね上げる。",
       },
       {
-        name: "ゼラオラ",
+        name: "エレザード",
         role: "サブ",
         body: "雷軸の繋ぎと追加圧。",
       },
       {
-        name: "アカギ",
+        name: "ロケット団のボス",
         role: "サポート",
         body: "ベンチ狙いとポイント確定。",
       },
@@ -279,9 +279,9 @@ export const gameGuildDecksExtra: DeckDefinition[] = [
         body: "ベンチで育成しつつ序盤の繋ぎにも使う。",
       },
       {
-        name: "カポエラー",
-        role: "狙撃",
-        body: "ベンチ狙撃で逃げた相手を追う。",
+        name: "サワムラー",
+        role: "狙撃・繋ぎ",
+        body: "ベンチ狙撃や序盤の繋ぎで逃げた相手を追う。",
       },
     ],
     strengths: [
@@ -771,9 +771,9 @@ export const gameGuildDecksExtra: DeckDefinition[] = [
         body: "単騎耐久を支える。",
       },
       {
-        name: "ふしぎなアメ",
-        role: "進化",
-        body: "メガバンギラスexへの最短ルート。",
+        name: "ヨーギラス",
+        role: "進化元",
+        body: "サナギラス経由でメガバンギラスexへつなぐ起点。",
       },
       {
         name: "リーリエ",
@@ -1062,9 +1062,9 @@ export const gameGuildDecksExtra: DeckDefinition[] = [
         body: "セグレイブ最速立て。",
       },
       {
-        name: "アカギ",
+        name: "マーズ",
         role: "サポート",
-        body: "狙撃後のポイント確定。",
+        body: "手札干渉で相手の立て直しを遅らせる。",
       },
     ],
     strengths: [
@@ -1126,7 +1126,7 @@ export const gameGuildDecksExtra: DeckDefinition[] = [
       {
         name: "キバニア",
         role: "たね",
-        body: "ルチア／ミクリ対象として安定。",
+        body: "ミクリ対象として安定。",
       },
       {
         name: "シルバー",
@@ -1134,9 +1134,9 @@ export const gameGuildDecksExtra: DeckDefinition[] = [
         body: "アカギからエースを守る。",
       },
       {
-        name: "ルチア",
-        role: "サポート",
-        body: "展開の再現性を底上げ。",
+        name: "アカギ",
+        role: "点数化",
+        body: "削った相手を呼び出してポイントを確定する。",
       },
     ],
     strengths: [
@@ -1271,9 +1271,9 @@ export const gameGuildDecksExtra: DeckDefinition[] = [
         body: "エネ効率の良い削り役。",
       },
       {
-        name: "オドリドリ",
-        role: "メタ",
-        body: "exワザを受けない壁として機能。",
+        name: "リーリエ",
+        role: "耐久",
+        body: "手数を残し、不利対面でも粘る。",
       },
       {
         name: "アカギ",
@@ -1409,19 +1409,19 @@ export const gameGuildDecksExtra: DeckDefinition[] = [
         body: "1エネ攻撃でテンポを取る。",
       },
       {
-        name: "マリルリ",
+        name: "エースバーン",
         role: "高火力",
         body: "強化込みのフィニッシュ候補。",
       },
       {
-        name: "ふしぎなアメ",
-        role: "進化",
-        body: "展開速度を稼ぐ。",
+        name: "ヒバニー",
+        role: "進化元",
+        body: "ラビフット／エースバーンへの起点。",
       },
       {
-        name: "ヒラヒナ",
+        name: "ミミロル",
         role: "たね",
-        body: "ラビフットへの進化ルート。",
+        body: "ミミロップへの進化ルート。",
       },
     ],
     strengths: [
@@ -1472,7 +1472,7 @@ export const gameGuildDecksExtra: DeckDefinition[] = [
       {
         name: "サザンドラ",
         role: "メインアタッカー",
-        body: "実質低コスト130連打。自傷はアイスで管理。",
+        body: "実質低コスト130連打。自傷はしあわせタマゴで管理。",
       },
       {
         name: "オトシドリ",
@@ -1485,14 +1485,14 @@ export const gameGuildDecksExtra: DeckDefinition[] = [
         body: "序盤のサポートトラッシュで害悪圧。",
       },
       {
-        name: "当たりつきアイス",
-        role: "回復",
-        body: "自傷30の帳消し。",
+        name: "しあわせタマゴ",
+        role: "耐久",
+        body: "自傷30を相殺し、連打回数を落とさない。",
       },
       {
-        name: "ゴツゴツメット",
-        role: "どうぐ",
-        body: "接触削りでテンポを稼ぐ。",
+        name: "いんちきバリ",
+        role: "打点補助",
+        body: "ラインを合わせてアカギ前の確定数を作る。",
       },
     ],
     strengths: [
