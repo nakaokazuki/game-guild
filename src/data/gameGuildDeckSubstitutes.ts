@@ -45,10 +45,6 @@ export const pokemonSubstituteMap: Record<string, DeckPokemonSubstitute[]> = {
       to: "ゾロアークex",
       note: "同じ悪エネルギーで攻撃でき、たね依存の低い1進化で「悪のメインアタッカー不在」を代用できるため",
     },
-    {
-      to: "サザンドラ",
-      note: "同じ悪エネルギーで継続火力を出せるため。非ex連打でポイント負けしにくい点がダークライ不在時の代用になる",
-    },
   ],
   ダークライex: [
     {
@@ -86,12 +82,6 @@ export const pokemonSubstituteMap: Record<string, DeckPokemonSubstitute[]> = {
     {
       to: "リーシャン",
       note: "たねポケモンとして場を維持できるため。サザンドラ進化元の代わりにはならないが、初動のたね不足を補える",
-    },
-  ],
-  メガチルタリスex: [
-    {
-      to: "ジラーチ",
-      note: "同じ超エネルギーのたねとして展開でき、チルタリスが揃うまでの場持ち・展開補助を代用できるため",
     },
   ],
   ゲッコウガ: [
