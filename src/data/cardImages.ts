@@ -27,7 +27,7 @@ export const cardImageByName: Record<string, string> = {
   ウインディex: `${CARD_BASE}/a1_041.webp`,
   ウォーターボード: `${CARD_BASE}/a4a_067.webp`,
   ウソハチ: `${CARD_BASE}/b3_078.webp`,
-  エーフィ: `${CARD_BASE}/c1_060.webp`,
+  エーフィ: `${CARD_BASE}/b3a_020.webp`,
   エアームド: `${CARD_BASE}/b4_104.webp`,
   エースバーン: `${CARD_BASE}/b2_026.webp`,
   エリキテル: `${CARD_BASE}/a1_110.webp`,
