@@ -162,6 +162,7 @@ export const hybridRecipesBySlug: Record<string, DeckCard[]> = {
   ],
 
   // 出典: Game8 Tier2「メガリザードンYex＆エンテイex」（639708）
+  // ヒトカゲはシャイニングメガ（B2b-007）ほのおのしっぽ版、リザードは同（B2b-008）イグニッション版
   "mega-charizard-y": [
     { name: "ヒトカゲ", count: 2 },
     { name: "リザード", count: 2 },
