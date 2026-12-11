@@ -50,7 +50,7 @@ export const recipeSourceBySlug: Record<string, DeckRecipeSource> = {
   "entei-ex": {
     site: "gamewith",
     siteLabel: GAMEWITH,
-    pageUrl: "https://gamewith.jp/pokemon-tcg-pocket/558500",
+    pageUrl: "https://gamewith.jp/pokemon-tcg-pocket/515392",
     deckNameOnSource: "エンテイexデッキ",
   },
   "vespiquen-ex": {

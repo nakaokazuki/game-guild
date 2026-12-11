@@ -243,7 +243,7 @@ export const deckCounterByTargetSlug: Record<string, DeckCounterGuide> = {
     whyHard: [
       "序盤から終盤までエンテイ自身が殴れる",
       "特性ドローでベンチ育成と手札が同時に進む",
-      "メガリザードンY等へのバトンが強い",
+      "リザードンラインへのバトンで終盤も押し切れる",
     ],
     breakPoints: [
       "水タイプや高耐久で弱点・粘り勝ちを取る",
