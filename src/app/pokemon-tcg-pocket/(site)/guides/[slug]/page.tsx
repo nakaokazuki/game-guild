@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { GameGuildShell } from "@/components/sites/game-guild/GameGuildShell";
 import { GameGuildGuideArticle } from "@/components/sites/game-guild/GameGuildGuideArticle";
+import { GameGuildArticleJsonLd } from "@/components/sites/game-guild/GameGuildArticleJsonLd";
 import { getGuideBySlug, guideSlugList } from "@/data/gameGuildGuides";
-import { SITE_URL } from "@/lib/siteUrl";
+import { buildArticleMetadata } from "@/lib/buildArticleMetadata";
 import { withPokepokeTitlePrefix } from "@/lib/pageTitle";
 
 type PageProps = {
@@ -14,27 +15,24 @@ export function generateStaticParams() {
   return guideSlugList.map((slug) => ({ slug }));
 }
 
+function guideArticleMeta(
+  slug: string,
+  guide: NonNullable<ReturnType<typeof getGuideBySlug>>,
+) {
+  return buildArticleMetadata({
+    seoTitle: guide.seoTitle,
+    description: guide.description,
+    imagePath: guide.thumbnail,
+    canonicalPath: `/pokemon-tcg-pocket/guides/${slug}`,
+    updatedAt: guide.updatedAt,
+  });
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const guide = getGuideBySlug(slug);
   if (!guide) return { title: withPokepokeTitlePrefix("攻略ガイド") };
-  const thumbUrl = `${SITE_URL}${guide.thumbnail}`;
-  const title = withPokepokeTitlePrefix(guide.seoTitle);
-  return {
-    title,
-    description: guide.description,
-    openGraph: {
-      title,
-      description: guide.description,
-      images: [{ url: thumbUrl, width: 1280, height: 720 }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description: guide.description,
-      images: [thumbUrl],
-    },
-  };
+  return guideArticleMeta(slug, guide).metadata;
 }
 
 export default async function GuidePage({ params }: PageProps) {
@@ -42,9 +40,14 @@ export default async function GuidePage({ params }: PageProps) {
   const guide = getGuideBySlug(slug);
   if (!guide) notFound();
 
+  const { jsonLd } = guideArticleMeta(slug, guide);
+
   return (
-    <GameGuildShell pankuzuTitle={guide.title}>
-      <GameGuildGuideArticle guide={guide} />
-    </GameGuildShell>
+    <>
+      <GameGuildArticleJsonLd data={jsonLd} />
+      <GameGuildShell pankuzuTitle={guide.title}>
+        <GameGuildGuideArticle guide={guide} />
+      </GameGuildShell>
+    </>
   );
 }

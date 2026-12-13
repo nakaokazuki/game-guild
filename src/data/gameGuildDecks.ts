@@ -1,3 +1,4 @@
+import { truncateMetaDescription } from "@/lib/metaDescription";
 import { gameGuildDecksExtra } from "./gameGuildDecksExtra";
 import { howToPlayBySlug } from "./gameGuildDeckHowTo";
 import {
@@ -34,6 +35,8 @@ export type GameGuildDeck = {
   image: string;
   updatedAt: string;
   summary: string;
+  /** 検索結果・OG用（未設定時は getDeckMetaDescription で生成） */
+  metaDescription?: string;
   /** 検索向けの表示・metaタイトル */
   seoTitle: string;
   scores: {
@@ -1254,6 +1257,13 @@ export const deckSlugList = gameGuildDecks.map((d) => d.slug);
 
 export function getDeckBySlug(slug: string): GameGuildDeck | undefined {
   return gameGuildDecks.find((d) => d.slug === slug);
+}
+
+/** 本文 `summary` とは別の、SERP・OG 用の短い説明 */
+export function getDeckMetaDescription(deck: GameGuildDeck): string {
+  if (deck.metaDescription?.trim()) return deck.metaDescription.trim();
+  const hook = `【${deck.tier}】${deck.shortName}デッキのレシピ・評価・対策。${deck.energy}軸。`;
+  return truncateMetaDescription(`${hook}${deck.summary}`);
 }
 
 const TIER_RANK: Record<GameGuildDeck["tier"], number> = {

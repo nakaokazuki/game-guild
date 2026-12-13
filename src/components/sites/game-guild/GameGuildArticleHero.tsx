@@ -16,7 +16,7 @@ export function GameGuildArticleHero({
   return (
     <div className="gg-article-hero">
       <div className="gg-article-top">
-        <span className="_title">{title}</span>
+        <h1 className="_title">{title}</h1>
         <div className="_info">
           {metaLeft ? (
             <span className="_text">{metaLeft}</span>

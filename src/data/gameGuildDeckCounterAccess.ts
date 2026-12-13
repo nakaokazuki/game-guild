@@ -42,3 +42,8 @@ export function buildCounterSeoTitle(target: GameGuildDeck): string {
 export function buildCounterSummary(target: GameGuildDeck): string {
   return `ポケポケで${target.shortName}デッキに勝つための対策デッキ攻略。崩し方・おすすめ構築・立ち回りを独自解説。`;
 }
+
+/** 本文リードとは別の、SERP・OG 用 */
+export function buildCounterMetaDescription(target: GameGuildDeck): string {
+  return `【${target.tier}】${target.shortName}デッキの対策デッキ・勝ち筋・おすすめ構築を解説。ランクマ向けの立ち回り要点。`;
+}
