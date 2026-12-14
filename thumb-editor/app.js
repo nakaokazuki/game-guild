@@ -4,26 +4,16 @@ const SLASH_SKEW = 78;
 const SLASH_WIDTH = 14;
 
 const DEFAULTS = {
-  bandHeight: 56,
-  bandOpacity: 92,
-  fontRatio: 62,
-  fontWeight: 700,
+  bandHeight: 61,
+  bandOpacity: 58,
+  fontRatio: 67,
+  fontWeight: 600,
   leftZoom: 163,
   rightZoom: 163,
   leftOffsetX: 0,
   leftOffsetY: 0,
   rightOffsetX: 0,
   rightOffsetY: 0,
-};
-
-/** タイトル背景（オレンジ角丸） */
-const TITLE_BADGE = {
-  fill: "#FF8A00",
-  text: "#ffffff",
-  padXRatio: 0.72,
-  padYRatio: 0.38,
-  radiusRatio: 0.42,
-  bottomMargin: 18,
 };
 
 const GUIDE_DEFAULTS = {
@@ -103,8 +93,6 @@ let leftImg = null;
 let rightImg = null;
 /** @type {HTMLImageElement | null} */
 let guideBgImg = null;
-/** @type {HTMLImageElement | null} */
-let deckFrameImg = null;
 /** @type {string} */
 let leftCardId = "";
 /** @type {string} */
@@ -340,42 +328,22 @@ function drawSpeedLines(centerX, centerY, textWidth, fontSize) {
 }
 
 function drawTitleBand(s) {
-  const title = s.title || "デッキ名";
+  const bandTop = H - s.bandHeight;
+  ctx.fillStyle = `rgba(0,0,0,${s.bandOpacity})`;
+  ctx.fillRect(0, bandTop, W, s.bandHeight);
+
   const fontSize = Math.max(18, Math.round(s.bandHeight * s.fontRatio));
-  ctx.font = `${s.fontWeight} ${fontSize}px "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif`;
+  ctx.fillStyle = "#ffffff";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  const textW = ctx.measureText(title).width;
-  const padX = Math.max(16, fontSize * TITLE_BADGE.padXRatio);
-  const padY = Math.max(8, fontSize * TITLE_BADGE.padYRatio);
-  const boxW = Math.min(W - 24, textW + padX * 2);
-  const boxH = Math.max(s.bandHeight * 0.9, fontSize + padY * 2);
-  const boxX = (W - boxW) / 2;
-  const boxY = H - TITLE_BADGE.bottomMargin - boxH;
-  const radius = Math.min(boxH * TITLE_BADGE.radiusRatio, boxW / 2);
-
-  ctx.save();
-  ctx.fillStyle = TITLE_BADGE.fill;
-  ctx.globalAlpha = Math.max(0.2, Math.min(1, s.bandOpacity));
-  ctx.beginPath();
-  ctx.roundRect(boxX, boxY, boxW, boxH, radius);
-  ctx.fill();
-  ctx.globalAlpha = 1;
-
-  ctx.fillStyle = TITLE_BADGE.text;
-  ctx.shadowColor = "rgba(0,0,0,0.35)";
+  ctx.font = `${s.fontWeight} ${fontSize}px "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif`;
+  ctx.shadowColor = "rgba(0,0,0,0.55)";
   ctx.shadowBlur = 2;
   ctx.shadowOffsetY = 1;
-  ctx.fillText(title, W / 2, boxY + boxH / 2);
+  ctx.fillText(s.title || "デッキ名", W / 2, bandTop + s.bandHeight / 2);
   ctx.shadowColor = "transparent";
   ctx.shadowBlur = 0;
   ctx.shadowOffsetY = 0;
-  ctx.restore();
-}
-
-function drawDeckFrame() {
-  if (!deckFrameImg) return;
-  ctx.drawImage(deckFrameImg, 0, 0, W, H);
 }
 
 function drawDeckSingle(s) {
@@ -390,7 +358,6 @@ function drawDeckSingle(s) {
       ctx.rect(0, 0, W, H);
     },
   );
-  drawDeckFrame();
   drawTitleBand(s);
 }
 
@@ -431,7 +398,6 @@ function drawDeckSplit(s) {
   );
 
   drawSlash();
-  drawDeckFrame();
   drawTitleBand(s);
 }
 
@@ -1001,13 +967,11 @@ function bind() {
 }
 
 async function main() {
-  const [deckRes, bg, frame] = await Promise.all([
+  const [deckRes, bg] = await Promise.all([
     fetch("./decks.json"),
     loadImage("./assets/guide-bg.webp").catch(() => null),
-    loadImage("./assets/deck-frame.png").catch(() => null),
   ]);
   guideBgImg = bg;
-  deckFrameImg = frame;
   decks = await deckRes.json();
   if (!decks.length) throw new Error("デッキ一覧が空です");
   fillDeckSelect();
