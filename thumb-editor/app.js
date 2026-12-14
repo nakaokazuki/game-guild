@@ -245,9 +245,19 @@ function findCardInDeck(deck, id) {
   return deck.pokemon.find((c) => c.id === id) ?? null;
 }
 
+function displayedCardTitle() {
+  if (!currentDeck) return "";
+  const leftName = findCardInDeck(currentDeck, leftCardId)?.name ?? "";
+  if (deckLayout === "single") return leftName;
+  const rightName = findCardInDeck(currentDeck, rightCardId)?.name ?? "";
+  if (!rightName || rightName === leftName) return leftName;
+  if (!leftName) return rightName;
+  return `${leftName}＆${rightName}`;
+}
+
 function syncTitleFromDeck() {
   if (titleTouched || !currentDeck) return;
-  els.titleText.value = currentDeck.name;
+  els.titleText.value = displayedCardTitle();
 }
 
 function drawCoverImage(img, center, zoom, offsetX, offsetY, clipPath) {
@@ -529,6 +539,7 @@ async function setSideCard(side, id, { resetPose = true } = {}) {
     }
   }
   syncOffsetInputs();
+  syncTitleFromDeck();
   draw();
 }
 
@@ -538,13 +549,14 @@ async function selectDeck(slug) {
   currentDeck = deck;
   els.deckSelect.value = deck.slug;
   titleTouched = false;
-  syncTitleFromDeck();
   fillCardSelects(deck);
   applyDefaults();
   await Promise.all([
     setSideCard("left", deck.defaultLeft, { resetPose: true }),
     setSideCard("right", deck.defaultRight, { resetPose: true }),
   ]);
+  syncTitleFromDeck();
+  draw();
 }
 
 function canvasPoint(evt) {
@@ -699,6 +711,7 @@ function setDeckLayout(next) {
         : "左半分 / 右半分をドラッグで位置調整";
     setTab(next === "single" ? "left" : activeSide);
   }
+  syncTitleFromDeck();
   draw();
 }
 
@@ -946,12 +959,14 @@ function bind() {
     }
     if (!currentDeck) return;
     titleTouched = false;
-    syncTitleFromDeck();
     applyDefaults();
     void Promise.all([
       setSideCard("left", currentDeck.defaultLeft, { resetPose: true }),
       setSideCard("right", currentDeck.defaultRight, { resetPose: true }),
-    ]);
+    ]).then(() => {
+      syncTitleFromDeck();
+      draw();
+    });
   });
   els.downloadBtn.addEventListener("click", () => {
     void downloadPng().catch((err) => {
