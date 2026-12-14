@@ -64,8 +64,8 @@ function cardRank(name: string) {
   return score;
 }
 
-function resolveCardFile(name: string): string | undefined {
-  const rel = getCardImage(name);
+function resolveCardFile(name: string, deckSlug?: string): string | undefined {
+  const rel = getCardImage(name, deckSlug);
   if (!rel) return undefined;
   return path.join(root, "public", rel.replace(/^\//, ""));
 }
@@ -73,10 +73,10 @@ function resolveCardFile(name: string): string | undefined {
 function pickTwoCards(deck: (typeof gameGuildDecks)[number]): [string, string] {
   const fromRoles = deck.keyRoles
     .map((k) => k.name)
-    .filter((n) => resolveCardFile(n) && isPokemon(n));
+    .filter((n) => resolveCardFile(n, deck.slug) && isPokemon(n));
   const fromRecipe = deck.recipe
     .map((c) => c.name)
-    .filter((n) => resolveCardFile(n) && isPokemon(n));
+    .filter((n) => resolveCardFile(n, deck.slug) && isPokemon(n));
   const left = fromRoles[0] ?? fromRecipe[0];
   if (!left) throw new Error(`No pokemon cards for ${deck.slug}`);
 
@@ -299,8 +299,8 @@ async function maskedPanel(
 
 async function renderDeck(deck: (typeof gameGuildDecks)[number]) {
   const [leftName, rightName] = pickTwoCards(deck);
-  const leftFile = resolveCardFile(leftName);
-  const rightFile = resolveCardFile(rightName);
+  const leftFile = resolveCardFile(leftName, deck.slug);
+  const rightFile = resolveCardFile(rightName, deck.slug);
   if (!leftFile || !rightFile) {
     throw new Error(`Missing card file for ${deck.slug}`);
   }
@@ -344,7 +344,14 @@ async function main() {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   console.log(`decks: ${gameGuildDecks.length}`);
   console.log(`title font: ${FONT_FAMILY} (${path.relative(root, FONT_FILE)})`);
-  for (const deck of gameGuildDecks) {
+  const onlySlug = process.argv[2];
+  const decks = onlySlug
+    ? gameGuildDecks.filter((deck) => deck.slug === onlySlug)
+    : gameGuildDecks;
+  if (onlySlug && decks.length === 0) {
+    throw new Error(`Unknown deck slug: ${onlySlug}`);
+  }
+  for (const deck of decks) {
     const { outPath, names } = await renderDeck(deck);
     console.log(
       `✓ ${deck.slug} ← ${names[0]} / ${names[1]} → ${path.relative(root, outPath)}`,

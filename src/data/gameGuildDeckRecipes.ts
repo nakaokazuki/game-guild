@@ -250,20 +250,21 @@ export const hybridRecipesBySlug: Record<string, DeckCard[]> = {
     { name: "フィールドブロアー", count: 1 },
   ],
 
-  // 出典: Game8「メガチルタリスex＆ゲッコウガ」（734808）
+  // メガゲッコウガex軸。ケロマツ／ゲコガシラはデュアルフュージョンのノーマル
   greninja: [
-    { name: "チルット", count: 2 },
-    { name: "メガチルタリスex", count: 1 },
     { name: "ケロマツ", count: 2 },
+    { name: "ゲコガシラ", count: 2 },
     { name: "ゲッコウガ", count: 2 },
-    { name: "ウソハチ", count: 1 },
-    { name: "博士の研究", count: 2 },
-    { name: "モノマネむすめ", count: 2 },
-    { name: "アカギ", count: 1 },
-    { name: "ふしぎなアメ", count: 2 },
+    { name: "メガゲッコウガex", count: 2 },
+    { name: "ルージュラ", count: 1 },
+    { name: "ウッウ", count: 1 },
     { name: "モンスターボール", count: 2 },
-    { name: "しあわせタマゴ", count: 2 },
-    { name: "スピーダー", count: 1 },
+    { name: "ふしぎなアメ", count: 1 },
+    { name: "当たりつきアイス", count: 1 },
+    { name: "ウォーターボート", count: 1 },
+    { name: "博士の研究", count: 2 },
+    { name: "アカギ", count: 1 },
+    { name: "モノマネむすめ", count: 2 },
   ],
 
   // レックウザライン厚め＋レッドカード干渉

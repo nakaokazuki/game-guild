@@ -12,11 +12,13 @@ export type CardSwapItem = {
 function SwapCard({
   name,
   showName = true,
+  deckSlug,
 }: {
   name: string;
   showName?: boolean;
+  deckSlug?: string;
 }) {
-  const src = getCardImage(name);
+  const src = getCardImage(name, deckSlug);
   return (
     <div className="gg-guide-swap__card">
       <GameGuildCardImage name={name} src={src} />
@@ -28,25 +30,27 @@ function SwapCard({
 function SwapRow({
   swap,
   showNames = true,
+  deckSlug,
 }: {
   swap: CardSwapItem;
   showNames?: boolean;
+  deckSlug?: string;
 }) {
   const isKeep = swap.from === swap.to;
   return (
     <div className="gg-guide-swap">
       {isKeep ? (
         <>
-          <SwapCard name={swap.from} showName={showNames} />
+          <SwapCard name={swap.from} showName={showNames} deckSlug={deckSlug} />
           <span className="gg-guide-swap__keep">残す</span>
         </>
       ) : (
         <>
-          <SwapCard name={swap.from} showName={showNames} />
+          <SwapCard name={swap.from} showName={showNames} deckSlug={deckSlug} />
           <span className="gg-guide-swap__arrow" aria-hidden="true">
             →
           </span>
-          <SwapCard name={swap.to} showName={showNames} />
+          <SwapCard name={swap.to} showName={showNames} deckSlug={deckSlug} />
         </>
       )}
       {swap.note ? (
@@ -63,11 +67,13 @@ export function GameGuildCardSwapList({
   swaps,
   label,
   exampleCaption,
+  deckSlug,
 }: {
   swaps: CardSwapItem[];
   label: string;
   /** 指定時は「例」枠で表示し、カード名は出さない */
   exampleCaption?: string;
+  deckSlug?: string;
 }) {
   if (swaps.length === 0) return null;
   const showNames = !exampleCaption;
@@ -78,6 +84,7 @@ export function GameGuildCardSwapList({
           key={`${swap.from}-${swap.to}-${swap.note ?? ""}`}
           swap={swap}
           showNames={showNames}
+          deckSlug={deckSlug}
         />
       ))}
     </div>

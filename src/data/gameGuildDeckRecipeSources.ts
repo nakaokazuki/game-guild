@@ -111,7 +111,7 @@ export const recipeSourceBySlug: Record<string, DeckRecipeSource> = {
     site: "game8",
     siteLabel: GAME8,
     pageUrl: "https://game8.jp/pokemon-tcg-pocket/734808",
-    deckNameOnSource: "メガチルタリスex＆ゲッコウガ",
+    deckNameOnSource: "メガゲッコウガex＆ゲッコウガ",
   },
   "mega-rayquaza": {
     site: "game8",

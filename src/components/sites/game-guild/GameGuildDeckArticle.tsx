@@ -142,7 +142,7 @@ export function GameGuildDeckArticle({ deck }: { deck: GameGuildDeck }) {
             <div className="gg-recipe-grid" aria-label={`${deck.name}のカード構成（横5×縦4）`}>
               {deck.recipe.flatMap((c) =>
                 Array.from({ length: c.count }, (_, i) => {
-                  const src = getCardImage(c.name);
+                  const src = getCardImage(c.name, deck.slug);
                   return (
                     <div key={`${c.name}-${i}`} className="gg-recipe-card">
                       <GameGuildCardImage name={c.name} src={src} />
@@ -188,7 +188,7 @@ export function GameGuildDeckArticle({ deck }: { deck: GameGuildDeck }) {
             </h2>
             <div className="gg-key-roles">
               {deck.keyRoles.map((card) => {
-                const src = getCardImage(card.name);
+                const src = getCardImage(card.name, deck.slug);
                 return (
                   <article key={card.name} className="gg-key-role">
                     <div className="gg-key-role__media">
@@ -229,7 +229,7 @@ export function GameGuildDeckArticle({ deck }: { deck: GameGuildDeck }) {
                       aria-label={`${step.title}で使うカード`}
                     >
                       {step.cards.map((name) => {
-                        const src = getCardImage(name);
+                        const src = getCardImage(name, deck.slug);
                         return (
                           <div key={`${step.title}-${name}`} className="gg-howto-card">
                             <GameGuildCardImage name={name} src={src} />
@@ -254,6 +254,7 @@ export function GameGuildDeckArticle({ deck }: { deck: GameGuildDeck }) {
                 <GameGuildCardSwapList
                   swaps={substitutes}
                   label={`${label}のポケモン代用例`}
+                  deckSlug={deck.slug}
                 />
               </>
             ) : null}

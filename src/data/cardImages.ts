@@ -26,6 +26,7 @@ export const cardImageByName: Record<string, string> = {
   イーブイ: `${CARD_BASE}/a1_206.webp`,
   ウインディex: `${CARD_BASE}/a1_041.webp`,
   ウォーターボード: `${CARD_BASE}/a4a_067.webp`,
+  ウォーターボート: `${CARD_BASE}/a4a_067.webp`,
   ウソハチ: `${CARD_BASE}/b3_078.webp`,
   エーフィ: `${CARD_BASE}/b3a_020.webp`,
   エアームド: `${CARD_BASE}/b4_104.webp`,
@@ -150,6 +151,8 @@ export const cardImageByName: Record<string, string> = {
   メロエッタ: `${CARD_BASE}/b2_070.webp`,
   モノズ: `${CARD_BASE}/b1_155.webp`,
   モノマネむすめ: `${CARD_BASE}/b1_225.webp`,
+  ルージュラ: `${CARD_BASE}/c1_036.webp`,
+  ウッウ: `${CARD_BASE}/b2_045.webp`,
   モンスターボール: `${CARD_BASE}/pa_005.webp`,
   ヨーギラス: `${CARD_BASE}/a2a_039.webp`,
   ライチュウ: `${CARD_BASE}/b2b_023.webp`,
@@ -203,6 +206,18 @@ export const cardImageByName: Record<string, string> = {
   ギーマ: `${CARD_BASE}/c2/grimsley.webp`,
 };
 
-export function getCardImage(name: string): string | undefined {
+/** 同名でもデッキによって採用プリントが違うカード */
+const cardImageByDeck: Record<string, Record<string, string>> = {
+  greninja: {
+    ケロマツ: `${CARD_BASE}/c1_040.webp`,
+    ゲコガシラ: `${CARD_BASE}/c1_041.webp`,
+  },
+};
+
+export function getCardImage(name: string, deckSlug?: string): string | undefined {
+  if (deckSlug) {
+    const scoped = cardImageByDeck[deckSlug]?.[name];
+    if (scoped) return scoped;
+  }
   return cardImageByName[name];
 }
