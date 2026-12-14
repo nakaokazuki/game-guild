@@ -1063,7 +1063,9 @@ const gameGuildDecksBase: DeckDefinition[] = [
   {
     slug: "greninja",
     name: "ゲッコウガデッキ",
-    seoTitle: "【ポケポケ】ゲッコウガデッキのレシピと評価・対策｜水アグロのおすすめ構築",
+    seoTitle: "【ポケポケ】ゲッコウガデッキのレシピと評価｜メガゲッコウガex入り水構築",
+    metaDescription:
+      "ゲッコウガとメガゲッコウガexのデッキレシピ。ゲコガシラから進化し、みずしゅりけんの削りと退却封じで点数を取る水構築。回し方と対策も解説。",
     shortName: "ゲッコウガ",
     tier: "A",
     energy: "水",
